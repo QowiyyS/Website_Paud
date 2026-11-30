@@ -18,7 +18,9 @@
                 </div>
                 <div class="min-w-0">
                     <p class="truncate text-xs font-black tracking-wide text-white leading-tight">PAUD HAQQUL YAQIN</p>
-                    <p class="mt-0.5 text-[9px] font-bold tracking-widest text-orange-400">PANEL ADMINISTRASI</p>
+                    <p class="mt-0.5 text-[9px] font-bold tracking-widest text-orange-400">
+                        {{ auth()->user()->isAdmin() ? 'PANEL ADMINISTRASI' : 'PANEL PENDIDIK' }}
+                    </p>
                 </div>
             </a>
         </div>
@@ -26,19 +28,28 @@
         <!-- NAVIGASI LURUS KE BAWAH -->
         <nav class="flex-1 overflow-y-auto px-3 py-5">
             @php
-                $raporMenungguCount = \App\Models\HeadRaport::where('status_rapor', 'diajukan')->count();
-                $pendaftaranBaruCount = \App\Models\Pendaftaran::where('status', 'menunggu')->count();
-                $menu = [
-                    ['label' => 'Dashboard', 'url' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard'), 'badge' => null],
-                    ['label' => 'Pendaftaran Masuk', 'url' => route('admin.pendaftaran.index'), 'active' => request()->routeIs('admin.pendaftaran.*'), 'badge' => $pendaftaranBaruCount],
-                    ['label' => 'Data Siswa (KB & TK)', 'url' => route('admin.anak.index'), 'active' => request()->routeIs('admin.anak.*'), 'badge' => null],
-                    ['label' => 'Akun & Relasi Wali', 'url' => route('admin.pengguna.index'), 'active' => request()->routeIs('admin.pengguna.*'), 'badge' => null],
-                    ['label' => 'Guru & Staf', 'url' => route('admin.guru.index'), 'active' => request()->routeIs('admin.guru.*'), 'badge' => null],
-                    ['label' => 'Periode Rapor', 'url' => route('admin.periode.index'), 'active' => request()->routeIs('admin.periode.*'), 'badge' => null],
-                    ['label' => 'Pengesahan Rapor', 'url' => route('admin.rapor.index'), 'active' => request()->routeIs('admin.rapor.*'), 'badge' => $raporMenungguCount],
-                    ['label' => 'Rapor Triwulan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
-                    ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
-                ];
+                $isAdmin = auth()->user()->isAdmin();
+                if ($isAdmin) {
+                    $raporMenungguCount = \App\Models\HeadRaport::where('status_rapor', 'diajukan')->count();
+                    $pendaftaranBaruCount = \App\Models\Pendaftaran::where('status', 'menunggu')->count();
+                    $menu = [
+                        ['label' => 'Dashboard', 'url' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard'), 'badge' => null],
+                        ['label' => 'Pendaftaran Masuk', 'url' => route('admin.pendaftaran.index'), 'active' => request()->routeIs('admin.pendaftaran.*'), 'badge' => $pendaftaranBaruCount],
+                        ['label' => 'Data Siswa (KB & TK)', 'url' => route('admin.anak.index'), 'active' => request()->routeIs('admin.anak.*'), 'badge' => null],
+                        ['label' => 'Akun & Relasi Wali', 'url' => route('admin.pengguna.index'), 'active' => request()->routeIs('admin.pengguna.*'), 'badge' => null],
+                        ['label' => 'Guru & Staf', 'url' => route('admin.guru.index'), 'active' => request()->routeIs('admin.guru.*'), 'badge' => null],
+                        ['label' => 'Periode Rapor', 'url' => route('admin.periode.index'), 'active' => request()->routeIs('admin.periode.*'), 'badge' => null],
+                        ['label' => 'Pengesahan Rapor', 'url' => route('admin.rapor.index'), 'active' => request()->routeIs('admin.rapor.*'), 'badge' => $raporMenungguCount],
+                        ['label' => 'Rapor Triwulan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
+                        ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
+                    ];
+                } else {
+                    $menu = [
+                        ['label' => 'Dashboard', 'url' => route('guru.dashboard'), 'active' => request()->routeIs('guru.dashboard'), 'badge' => null],
+                        ['label' => 'Rapor Triwulan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
+                        ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
+                    ];
+                }
             @endphp
             <ul class="flex flex-col space-y-1">
                 @foreach($menu as $item)

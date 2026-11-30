@@ -10,8 +10,8 @@
 
         <!-- NOTIFIKASI -->
         @if(session('error'))
-            <div class="mb-5 rounded-[2rem] bg-red-50 p-4 text-xs font-extrabold text-red-700 border-2 border-red-200 shadow-sm flex items-center gap-2">
-                <span>⚠️</span> {{ session('error') }}
+            <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                {{ session('error') }}
             </div>
         @endif
 
@@ -19,10 +19,8 @@
         <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-3xl shadow-sm ring-1 ring-orange-200">
-                        👶
-                    </div>
                     <div>
+
                         <span class="rounded-full bg-orange-100 px-3 py-1 text-[10px] font-black text-orange-800 uppercase tracking-wider">
                             {{ $rapor->periode->nama_periode }} • T.A {{ $rapor->periode->tahun_ajaran }}
                         </span>
@@ -35,15 +33,15 @@
                     <span class="text-[11px] font-extrabold text-slate-400 block uppercase tracking-wider mb-1">Status Rapor:</span>
                     @if($rapor->status_rapor === 'diterbitkan')
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-4 py-1.5 text-xs font-black text-emerald-800 uppercase shadow-sm">
-                            <span>✓</span> Diterbitkan (Terpublikasi)
+                            Diterbitkan (Terpublikasi)
                         </span>
                     @elseif($rapor->status_rapor === 'diajukan')
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-black text-blue-800 uppercase shadow-sm">
-                            <span>⏳</span> Menunggu Pengesahan Kepsek
+                            Menunggu Pengesahan Kepsek
                         </span>
                     @elseif($rapor->status_rapor === 'perlu_revisi')
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-4 py-1.5 text-xs font-black text-amber-800 uppercase shadow-sm">
-                            <span>⚠️</span> Perlu Revisi
+                            Perlu Revisi
                         </span>
                     @else
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-4 py-1.5 text-xs font-black text-slate-600 uppercase shadow-sm">
@@ -56,15 +54,15 @@
             <!-- KOTAK WEWENANG & PETUNJUK -->
             <div class="mt-6 rounded-2xl border-2 p-5 text-xs leading-relaxed {{ $user->isAdmin() ? 'border-blue-200 bg-blue-50/70 text-blue-950' : 'border-orange-200 bg-orange-50/70 text-orange-950' }}">
                 @if($user->isAdmin())
-                    <p class="font-black flex items-center gap-1.5 text-blue-900 text-sm">
-                        <span>👑</span> Wewenang Kepala Sekolah:
+                    <p class="font-black text-blue-900 text-sm">
+                        Wewenang Kepala Sekolah
                     </p>
                     <p class="mt-1 text-slate-700">
                         Anda dapat memeriksa serta mengoreksi narasi penilaian anak ini. Anda memiliki hak tunggal untuk menekan tombol <strong>"Setujui & Publikasikan Rapor"</strong> agar laporan langsung dapat dilihat dan dicetak oleh orang tua/wali murid, atau meminta revisi jika masih memerlukan perbaikan guru.
                     </p>
                 @else
-                    <p class="font-black flex items-center gap-1.5 text-orange-900 text-sm">
-                        <span>👩‍🏫</span> Wewenang Guru / Pendidik:
+                    <p class="font-black text-orange-900 text-sm">
+                        Wewenang Guru / Pendidik
                     </p>
                     <p class="mt-1 text-slate-700">
                         Anda dapat mengedit catatan perkembangan anak ini. Sesuai kebijakan PAUD Haqqul Yaqin, <strong>guru tidak dapat mempublikasikan rapor langsung ke wali murid</strong>. Silakan tekan <strong>"Ajukan ke Kepala Sekolah"</strong> agar disahkan.
@@ -130,7 +128,7 @@
                                 name="aksi"
                                 value="revisi"
                                 class="rounded-full bg-amber-50 border-2 border-amber-300 px-5 py-3 text-xs font-extrabold text-amber-800 hover:bg-amber-100 active:scale-95 transition cursor-pointer">
-                                ⚠️ Minta Guru Revisi
+                                Minta Guru Revisi
                             </button>
 
                             <button
@@ -138,8 +136,7 @@
                                 name="aksi"
                                 value="terbitkan"
                                 class="rounded-full bg-emerald-600 px-6 py-3 text-xs font-extrabold text-white shadow-md shadow-emerald-300 hover:bg-emerald-700 active:scale-95 transition cursor-pointer flex items-center gap-2">
-                                <span>✓</span>
-                                <span>Setujui & Publikasikan Rapor</span>
+                                Setujui & Publikasikan Rapor
                             </button>
 
                         @else
@@ -157,8 +154,7 @@
                                 name="aksi"
                                 value="ajukan"
                                 class="rounded-full bg-blue-600 px-6 py-3 text-xs font-extrabold text-white shadow-md shadow-blue-300 hover:bg-blue-700 active:scale-95 transition cursor-pointer flex items-center gap-2">
-                                <span>📤</span>
-                                <span>Ajukan ke Kepala Sekolah</span>
+                                Ajukan ke Kepala Sekolah
                             </button>
                         @endif
                     </div>
