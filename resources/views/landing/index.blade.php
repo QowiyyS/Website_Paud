@@ -248,9 +248,9 @@
             <!-- JUDUL SECTION -->
             <div class="mx-auto max-w-3xl text-center">
 
-                <span class="inline-block rounded-lg bg-[#FFE5CC] px-5 py-2 text-3xl font-bold text-[#E87924] md:text-4xl lg:text-5xl">
+                <!-- <span class="inline-block rounded-lg bg-[#FFE5CC] px-5 py-2 text-3xl font-bold text-[#E87924] md:text-4xl lg:text-5xl">
                     Tentang Kami
-                </span>
+                </span> -->
 
                 <h2 class="mt-5 text-3xl font-extrabold leading-tight text-blue-950 sm:text-4xl">
                     Setiap Anak Berhak Mendapatkan Awal yang Baik
@@ -461,9 +461,9 @@
             <!-- JUDUL SECTION -->
             <div class="text-center">
 
-                <span class="inline-block rounded-lg bg-[#FFE5CC] px-5 py-2 text-3xl font-bold text-[#E87924] md:text-4xl lg:text-5xl">
+                <!-- <span class="inline-block rounded-lg bg-[#FFE5CC] px-5 py-2 text-3xl font-bold text-[#E87924] md:text-4xl lg:text-5xl">
                     Program Pendidikan
-                </span>
+                </span> -->
 
                 <h2 class="mt-5 text-3xl font-extrabold text-blue-950 sm:text-4xl">
                     Pilihan Program untuk Si Kecil
@@ -694,19 +694,19 @@
 
                 <!-- DESKRIPSI -->
                 <p class="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-[#45677D] sm:text-sm">
-                    Pilih metode pendaftaran sesuai kenyamanan Anda: isi formulir online langsung atau unduh dokumen formulir PDF untuk pendaftaran offline di sekolah.
+                    Isi formulir secara online. Setelah dikirim, data masuk ke admin untuk diverifikasi. Cetak bukti pendaftaran dan serahkan berkas pendukung langsung ke sekolah.
                 </p>
 
                 <!-- PILIHAN PENDAFTARAN -->
-                <div class="relative mx-auto mt-5 grid max-w-2xl -translate-y-2 grid-cols-1 gap-4 text-left sm:-translate-y-3 sm:grid-cols-2">
+                <div class="relative mx-auto mt-5 max-w-2xl text-left">
 
-                    <!-- MODE 1: ONLINE -->
+                    <!-- SATU ALUR: ONLINE -->
                     <div class="group flex flex-col justify-between rounded-2xl border-2 border-orange-300 bg-white/95 p-4 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-5">
 
                         <div>
                             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                                 <span class="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-orange-700">
-                                    ✨ Mode Online
+                                    ✨ Satu Alur Online
                                 </span>
 
                                 <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700">
@@ -715,7 +715,7 @@
                             </div>
 
                             <h3 class="text-base font-extrabold text-blue-950 sm:text-lg">
-                                Isi Formulir Online
+                                Isi Formulir Pendaftaran
                             </h3>
 
                             <p class="mt-2 text-xs leading-relaxed text-slate-600">
@@ -738,56 +738,13 @@
                             <a
                                 href="{{ route('pendaftaran.create') }}"
                                 class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF8A24] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:bg-[#F47B12]">
-                                Isi Formulir Online
+                                Isi Formulir Pendaftaran
                                 <span aria-hidden="true">→</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- MODE 2: OFFLINE -->
-                    <div class="group flex flex-col justify-between rounded-2xl border-2 border-sky-200 bg-white/95 p-4 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-5">
-
-                        <div>
-                            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                <span class="inline-flex items-center rounded-full bg-sky-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-sky-800">
-                                    📄 Mode Offline
-                                </span>
-
-                                <span class="rounded-full border border-sky-200 bg-sky-50 px-2 py-1 text-[9px] font-bold text-sky-700">
-                                    Dokumen PDF
-                                </span>
-                            </div>
-
-                            <h3 class="text-base font-extrabold text-[#245477] sm:text-lg">
-                                Unduh Formulir PDF
-                            </h3>
-
-                            <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                                Unduh formulir pendaftaran resmi, cetak dan isi dengan pulpen di rumah, lalu bawa berkas fisik ke sekolah.
-                            </p>
-
-                            <ul class="mt-3 space-y-2 text-[11px] font-medium text-slate-600">
-                                <li class="flex items-start gap-2">
-                                    <span class="font-bold text-sky-600">✓</span>
-                                    <span>Format dokumen resmi siap cetak ukuran A4</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-bold text-sky-600">✓</span>
-                                    <span>Serahkan berkas saat kunjungan ke sekolah</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mt-5 border-t border-sky-100 pt-3">
-                            <a
-                                href="{{ asset('documents/formulir_pendaftaran.pdf') }}"
-                                target="_blank"
-                                download="formulir_pendaftaran_paud_haqqul_yaqin.pdf"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#245477] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:bg-[#1b415d]">
-                                Unduh Formulir (PDF)
-                                <span aria-hidden="true">⬇</span>
-                            </a>
-                        </div>
+/div>
                     </div>
 
                 </div>
@@ -1071,3 +1028,6 @@
 </script>
 
 @endsection
+
+
+

@@ -20,12 +20,6 @@
             </a>
 
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="{{ asset('documents/formulir_pendaftaran.pdf') }}"
-                   target="_blank"
-                   download="formulir_pendaftaran_paud_haqqul_yaqin.pdf"
-                   class="inline-flex items-center gap-1.5 rounded-full border border-orange-300 bg-white px-3.5 py-1.5 text-xs font-bold text-orange-700 shadow-sm transition hover:bg-orange-50">
-                    <span>⬇ Unduh Formulir PDF (Offline)</span>
-                </a>
                 <a href="{{ route('landing') }}" class="inline-flex items-center gap-1 rounded-full bg-blue-900 px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-950">
                     <span>← Kembali</span>
                 </a>
@@ -502,3 +496,6 @@ function salinAlamatAyahKeIbu() {
 }
 </script>
 @endsection
+
+
+

@@ -30,8 +30,10 @@ class PendaftaranController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('nama_lengkap', 'like', "%{$search}%")
                     ->orWhere('nomor_registrasi', 'like', "%{$search}%")
-                    ->orWhere('nama_wali', 'like', "%{$search}%")
-                    ->orWhere('nomor_hp', 'like', "%{$search}%");
+                    ->orWhere('nama_ayah', 'like', "%{$search}%")
+                    ->orWhere('nama_ibu', 'like', "%{$search}%")
+                    ->orWhere('no_hp_ayah', 'like', "%{$search}%")
+                    ->orWhere('no_hp_ibu', 'like', "%{$search}%");
             });
         }
 
@@ -56,7 +58,7 @@ class PendaftaranController extends Controller
     {
         // Format teks WhatsApp untuk admin menghubungi orang tua
         $namaAnak = $pendaftaran->nama_lengkap;
-        $namaWali = $pendaftaran->nama_wali;
+        $namaWali = $pendaftaran->nama_wali_utama;
         $programLabel = $pendaftaran->program === 'KB' ? 'Kelompok Bermain (KB)' : 'Taman Kanak-Kanak (TK)';
 
         $pesanWa = "Halo Bapak/Ibu {$namaWali},\n\n"
@@ -64,7 +66,7 @@ class PendaftaranController extends Controller
             . "Status pendaftaran ananda saat ini: *" . strtoupper($pendaftaran->status) . "*.\n\n"
             . "Terima kasih.";
 
-        $waUrl = 'https://wa.me/' . $pendaftaran->nomor_hp . '?text=' . rawurlencode($pesanWa);
+        $waUrl = 'https://wa.me/' . $pendaftaran->kontak_utama . '?text=' . rawurlencode($pesanWa);
 
         return view('admin.pendaftaran.show', compact('pendaftaran', 'waUrl'));
     }
