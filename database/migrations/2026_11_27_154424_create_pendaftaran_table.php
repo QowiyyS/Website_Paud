@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pendaftaran', function (Blueprint $table) {
             $table->id('id_pendaftaran');
             $table->string('nomor_registrasi')->unique();
-            $table->string('jalur')->default('online'); // online, offline
+            $table->string('jalur')->default('online'); // online only
             $table->string('program'); // KB, TK
 
             // 1. IDENTITAS SISWA (SESUAI DOKUMEN RESMI FORMULIR PENDAFTARAN)

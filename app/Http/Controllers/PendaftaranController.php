@@ -21,7 +21,11 @@ class PendaftaranController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = Validator::make($request->all(), [
+        $input = collect($request->all())->map(function ($value) {
+            return is_string($value) && (trim($value) === '' || trim($value) === '-') ? null : $value;
+        })->all();
+
+        $validated = Validator::make($input, [
             // Pilihan Program
             'program' => 'required|in:KB,TK',
 
