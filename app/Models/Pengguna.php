@@ -21,6 +21,7 @@ class Pengguna extends Authenticatable
         'nama_lengkap',
         'password_hash',
         'peran',
+        'tanda_tangan_path',
     ];
 
     protected $hidden = [

@@ -46,23 +46,35 @@
     <!-- LEMBAR RAPOR RESMI (A4 STYLE) -->
     <div class="relative z-10 mx-auto max-w-4xl bg-white p-8 sm:p-14 shadow-xl rounded-[2.5rem] ring-1 ring-orange-200/80 print:shadow-none print:border-none print:ring-0 print:p-0 print:rounded-none">
 
-        <!-- KOP SURAT PAUD -->
-        <div class="flex items-center justify-between border-b-4 border-orange-400 pb-5">
-            <div class="flex items-center gap-4">
-                <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD" class="h-16 w-16 sm:h-20 sm:w-20 object-contain">
-                <div>
-                    <h1 class="text-base sm:text-xl font-black tracking-wide text-blue-950 uppercase leading-tight">
-                        PAUD HAQQUL YAQIN
+        <!-- KOP SURAT YAYASAN -->
+        <div class="border-b-4 border-double border-slate-900 pb-2 print:border-slate-900">
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div class="w-16 shrink-0 sm:w-20">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah" class="h-16 w-16 object-contain sm:h-20 sm:w-20">
+                </div>
+
+                <div class="min-w-0 flex-1 text-center text-slate-900">
+                    <h1 class="text-sm font-black uppercase leading-tight tracking-wide sm:text-xl">
+                        YAYASAN HIDAYATULLAH HAQQUL YAQIN
                     </h1>
-                    <p class="text-xs font-extrabold text-orange-500 uppercase tracking-widest mt-0.5">
-                        Kelompok Bermain & Taman Kanak-Kanak
+                    <p class="mt-1 text-[9px] font-semibold leading-tight sm:text-xs">
+                        SK. Menkumham RI No. : AHU-0015025.AH.01.04. Tahun 2024
                     </p>
-                    <p class="text-[11px] text-slate-500 mt-0.5 font-medium">
-                        Izin Operasional Lembaga PAUD • Akreditasi Terdaftar
+                    <p class="text-[9px] font-semibold leading-tight sm:text-xs">
+                        Alamat : Jl. Cempaka, No. 15, Salakan, Mertoyudan,
+                    </p>
+                    <p class="text-[9px] font-semibold leading-tight sm:text-xs">
+                        Kec. Mertoyudan, Kabupaten Magelang
                     </p>
                 </div>
+
+                <div class="w-16 shrink-0 sm:w-20">
+                    <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-16 w-16 object-contain sm:h-20 sm:w-20">
+                </div>
             </div>
-            <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-16 w-16 sm:h-20 sm:w-20 object-contain hidden sm:block">
+            <p class="mt-2 text-center text-[8px] font-semibold text-slate-900 sm:text-[11px]">
+                Web: www.haqqul yaqin.or.id&nbsp;&nbsp; WhatsApp : 081328865303&nbsp;&nbsp; Email : humas@haqqulyaqin.or.id
+            </p>
         </div>
 
         <!-- JUDUL LAPORAN -->
@@ -115,15 +127,24 @@
         </div>
 
         <!-- KOLOM TANDA TANGAN GURU & KEPALA SEKOLAH -->
-        <div class="mt-14 pt-6 border-t-2 border-orange-200">
+         @php
+             $isKb = str_contains(strtoupper($rapor->anak->kelompok ?? ''), 'KB');
+             $namaGuru = $isKb ? 'Miss Tata' : 'Miss Dewi';
+             $penyetuju = $rapor->penyetuju;
+         @endphp
+        <div class="mt-14 pt-6">
             <div class="grid grid-cols-2 text-center text-xs">
                 <!-- TANDA TANGAN GURU -->
                 <div>
                     <p class="text-slate-500 font-semibold">Guru Pendamping Kelas,</p>
                     <div class="h-20 flex items-center justify-center">
-                        <span class="text-slate-300 italic text-[11px]">[ Tanda Tangan ]</span>
+                        @if($isKb)
+                             <img src="{{ asset('images/ttd-miss-tata.png') }}" alt="Tanda tangan Miss Tata" class="h-20 max-w-[180px] object-contain">
+                         @else
+                             <span class="text-slate-300 italic text-[11px]">[ Tanda Tangan ]</span>
+                         @endif
                     </div>
-                    <p class="font-black text-blue-950 underline text-sm">{{ $rapor->pembuat->nama_lengkap ?? 'Guru Kelas' }}</p>
+                    <p class="font-black text-blue-950 underline text-sm">{{ $namaGuru }}</p>
                     <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Pendidik PAUD Haqqul Yaqin</p>
                 </div>
 
@@ -133,16 +154,14 @@
                         Mengetahui,<br>
                         <strong>Kepala Sekolah PAUD Haqqul Yaqin</strong>
                     </p>
-                    <div class="h-16 flex items-center justify-center">
+                    <div class="h-20 flex items-center justify-center">
                         @if($rapor->status_rapor === 'diterbitkan' && $rapor->disetujui_oleh)
-                            <div class="rounded-full border-2 border-emerald-400 bg-emerald-50 px-4 py-1.5 text-[10px] font-black text-emerald-800 uppercase tracking-widest shadow-sm">
-                                ✓ TELAH DISETUJUI & DISAHKAN
-                            </div>
+                            <img src="{{ asset($penyetuju?->tanda_tangan_path ?: 'images/ttd-bu-nurva.jpeg') }}" alt="Tanda tangan kepala sekolah" class="h-20 max-w-[180px] object-contain">
                         @else
                             <span class="text-slate-300 italic text-[11px]">[ Belum Disahkan ]</span>
                         @endif
                     </div>
-                    <p class="font-black text-blue-950 underline text-sm">{{ $rapor->penyetuju->nama_lengkap ?? 'Hj. Nurul Khotimah' }}</p>
+                    <p class="font-black text-blue-950 underline text-sm">{{ $penyetuju->nama_lengkap ?? 'Bu Nurva' }}</p>
                     <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Kepala Sekolah PAUD Haqqul Yaqin</p>
                 </div>
             </div>

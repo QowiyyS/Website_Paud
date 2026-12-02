@@ -25,8 +25,11 @@ class PenggunaSeeder extends Seeder
                 'nama_lengkap'  => 'Hj. Nurul Khotimah (Kepala Sekolah)',
                 'password_hash' => Hash::make('admin123'),
                 'peran'         => 'admin',
+                'tanda_tangan_path' => 'images/ttd-bu-nurva.jpeg',
             ]
         );
+
+        $admin->update(['tanda_tangan_path' => 'images/ttd-bu-nurva.jpeg']);
 
         // 2. Buat Akun Guru
         $guru1 = Pengguna::firstOrCreate(
