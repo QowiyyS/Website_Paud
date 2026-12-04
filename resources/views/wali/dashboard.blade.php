@@ -17,8 +17,8 @@
             <a href="{{ route('landing') }}" class="group relative flex shrink-0 items-center gap-3">
                 <span class="absolute -right-1 -top-2 text-lg text-orange-400 transition group-hover:rotate-45">✦</span>
                 <div class="flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-blue-100">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-10 w-10 scale-150 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-10 w-10 object-contain">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-10 w-10 object-contain">
                 </div>
                 <div>
                     <h1 class="text-base font-black tracking-wide text-blue-800 leading-tight">PAUD HAQQUL YAQIN</h1>
@@ -68,7 +68,7 @@
                     </div>
 
                     <h2 class="mt-4 text-2xl sm:text-3xl font-black text-blue-950 leading-tight">
-                        Selamat Datang, <span class="text-orange-500">{{ $wali->nama_lengkap }}</span>!
+                        Selamat Datang, <span class="text-orange-500">{{ in_array(strtolower($wali->hubungan ?? ''), ['ibu', 'bapak', 'ayah']) ? ucfirst(strtolower($wali->hubungan)) . ' ' : '' }}{{ $wali->nama_lengkap }}</span>!
                     </h2>
 
                     <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -93,17 +93,18 @@
 
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                 @forelse($anakList as $anak)
-                    <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80 transition duration-300 hover:shadow-md">
+                    <a href="{{ route('wali.anak.show', $anak->id_anak) }}" class="block rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-400">
                         <div class="flex items-center gap-4">
                             <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-3xl shadow-sm ring-1 ring-orange-200">
                                 {{ $anak->jenis_kelamin === 'L' ? '👦' : '👧' }}
                             </div>
                             <div>
-                                <span class="rounded-full bg-blue-100 px-3 py-0.5 text-[10px] font-extrabold text-blue-800 uppercase tracking-wider">
+                                <span class="rounded-full bg-blue-100 px-3 py-0.5 text-[10px] font-extrabold text-blue-950 uppercase tracking-wider">
                                     {{ $anak->kelompok }}
                                 </span>
                                 <h4 class="mt-1 text-lg font-black text-blue-950">{{ $anak->nama_anak }}</h4>
-                                <p class="text-xs text-slate-500 font-mono">NIS: {{ $anak->nis }} • {{ $anak->alamat }}</p>
+                                <p class="text-xs font-semibold text-slate-700 font-mono">NIS: {{ $anak->nis }}</p>
+                                <p class="text-xs text-slate-600">{{ $anak->alamat }}</p>
                             </div>
                         </div>
 
@@ -147,7 +148,7 @@
                                 <p class="text-xs text-slate-400 font-semibold italic py-2">Belum ada rapor triwulan untuk tahun ajaran ini.</p>
                             @endif
                         </div>
-                    </div>
+                    </a>
                 @empty
                     <div class="col-span-full rounded-[2.5rem] border-2 border-dashed border-orange-200 bg-white p-10 text-center">
                         <div class="text-4xl mb-2">👶</div>

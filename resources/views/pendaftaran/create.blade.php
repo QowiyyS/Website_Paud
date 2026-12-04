@@ -10,8 +10,8 @@
         <div class="mx-auto flex max-w-5xl items-center justify-between">
             <a href="{{ route('landing') }}" class="group flex items-center gap-3">
                 <div class="flex items-center gap-1.5 rounded-xl bg-white px-2 py-1.5 shadow-sm ring-1 ring-blue-100">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-9 w-9 scale-150 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-9 w-9 object-contain">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-9 w-9 object-contain">
                 </div>
                 <div>
                     <h1 class="text-xs font-black tracking-wide text-blue-900 sm:text-sm">PAUD HAQQUL YAQIN</h1>
@@ -450,15 +450,14 @@
                     </span>
                 </label>
 
-                <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-orange-200 pt-4">
+                <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-orange-200 pt-6">
                     <a href="{{ route('landing') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800 transition">
                         ← Batal & Kembali
                     </a>
 
                     <button type="submit"
-                            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF8A24] px-7 py-3 text-sm font-extrabold text-white shadow-md shadow-orange-500/25 transition duration-300 hover:bg-[#F47B12] hover:shadow-lg cursor-pointer">
-                        <span>Kirim Formulir Pendaftaran Sekarang</span>
-                        <span aria-hidden="true">→</span>
+                            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF8A24] px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-orange-500/25 transition duration-300 hover:bg-[#F47B12] hover:shadow-lg cursor-pointer">
+                        <span>Kirim Formulir</span>
                     </button>
                 </div>
             </div>

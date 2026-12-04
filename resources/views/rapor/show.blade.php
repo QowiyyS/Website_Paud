@@ -17,9 +17,9 @@
 
         <div class="flex items-center gap-3">
             @if($user->isAdmin() || $user->isGuru())
-                <a href="{{ route('rapor.edit', $rapor->id_rapor) }}" class="rounded-full bg-blue-50 px-5 py-2.5 text-xs font-extrabold text-blue-700 ring-1 ring-blue-200 hover:bg-blue-100 transition">
-                    ✏️ Edit Rapor Ini
-                </a>
+            <a href="{{ route('rapor.edit', $rapor->id_rapor) }}" class="rounded-full bg-blue-50 px-5 py-2.5 text-xs font-extrabold text-blue-700 ring-1 ring-blue-200 hover:bg-blue-100 transition">
+                ✏️ Edit Rapor Ini
+            </a>
             @endif
 
             <button onclick="window.print()" class="rounded-full bg-orange-500 px-6 py-2.5 text-xs font-extrabold text-white shadow-md shadow-orange-300 hover:bg-orange-600 active:scale-95 transition cursor-pointer flex items-center gap-2">
@@ -30,17 +30,17 @@
 
     <!-- NOTIFIKASI STATUS PUBLIKASI UNTUK GURU / KEPSEK -->
     @if(!$user->isWali() && $rapor->status_rapor !== 'diterbitkan')
-        <div class="relative z-10 mx-auto max-w-4xl mb-6 rounded-[2rem] bg-amber-50 p-5 border-2 border-amber-300 text-xs text-amber-900 print:hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
-            <div>
-                <span class="font-black text-sm">Status Rapor: {{ strtoupper($rapor->status_rapor) }}</span>
-                <p class="mt-0.5 text-amber-800">Rapor ini belum dipublikasikan oleh Kepala Sekolah, sehingga belum dapat dilihat oleh akun wali murid.</p>
-            </div>
-            @if($user->isAdmin())
-                <a href="{{ route('rapor.edit', $rapor->id_rapor) }}" class="shrink-0 rounded-full bg-emerald-600 px-5 py-2 font-extrabold text-white shadow-sm hover:bg-emerald-700 transition">
-                    Setujui & Publikasikan Sekarang →
-                </a>
-            @endif
+    <div class="relative z-10 mx-auto max-w-4xl mb-6 rounded-[2rem] bg-amber-50 p-5 border-2 border-amber-300 text-xs text-amber-900 print:hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+        <div>
+            <span class="font-black text-sm">Status Rapor: {{ strtoupper($rapor->status_rapor) }}</span>
+            <p class="mt-0.5 text-amber-800">Rapor ini belum dipublikasikan oleh Kepala Sekolah, sehingga belum dapat dilihat oleh akun wali murid.</p>
         </div>
+        @if($user->isAdmin())
+        <a href="{{ route('rapor.edit', $rapor->id_rapor) }}" class="shrink-0 rounded-full bg-emerald-600 px-5 py-2 font-extrabold text-white shadow-sm hover:bg-emerald-700 transition">
+            Setujui & Publikasikan Sekarang →
+        </a>
+        @endif
+    </div>
     @endif
 
     <!-- LEMBAR RAPOR RESMI (A4 STYLE) -->
@@ -72,9 +72,16 @@
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-16 w-16 object-contain sm:h-20 sm:w-20">
                 </div>
             </div>
+<<<<<<< HEAD
             <p class="mt-2 text-center text-[8px] font-semibold text-slate-900 sm:text-[11px]">
                 Web: www.haqqul yaqin.or.id&nbsp;&nbsp; WhatsApp : 081328865303&nbsp;&nbsp; Email : humas@haqqulyaqin.or.id
             </p>
+=======
+            <img
+                src="{{ asset('images/logo-yayasan.png') }}"
+                alt="Logo Yayasan Hidayatullah Haqqul Yaqin"
+                class="h-16 w-16 sm:h-20 sm:w-20 scale-150 object-contain">
+>>>>>>> 188d991 (Memperbarui fitur wali murid dan tampilan PAUD)
         </div>
 
         <!-- JUDUL LAPORAN -->
@@ -112,17 +119,17 @@
         <!-- URAIAN PERKEMBANGAN (4 ASPEK) -->
         <div class="mt-8 space-y-6">
             @foreach($rapor->bagian as $bagian)
-                <div class="rounded-2xl border-2 border-orange-100 p-5 sm:p-6 bg-white">
-                    <h3 class="text-xs font-black uppercase tracking-wider text-blue-950 border-b border-orange-100 pb-2.5 mb-3 flex items-center gap-2.5">
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white shadow-sm">
-                            {{ $bagian->urutan }}
-                        </span>
-                        <span>{{ $bagian->judul_bagian }}</span>
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line text-justify font-normal">
-                        {{ $bagian->isi_narasi }}
-                    </p>
-                </div>
+            <div class="rounded-2xl border-2 border-orange-100 p-5 sm:p-6 bg-white">
+                <h3 class="text-xs font-black uppercase tracking-wider text-blue-950 border-b border-orange-100 pb-2.5 mb-3 flex items-center gap-2.5">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white shadow-sm">
+                        {{ $bagian->urutan }}
+                    </span>
+                    <span>{{ $bagian->judul_bagian }}</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line text-justify font-normal">
+                    {{ $bagian->isi_narasi }}
+                </p>
+            </div>
             @endforeach
         </div>
 
@@ -156,9 +163,15 @@
                     </p>
                     <div class="h-20 flex items-center justify-center">
                         @if($rapor->status_rapor === 'diterbitkan' && $rapor->disetujui_oleh)
+<<<<<<< HEAD
                             <img src="{{ asset($penyetuju?->tanda_tangan_path ?: 'images/ttd-bu-nurva.jpeg') }}" alt="Tanda tangan kepala sekolah" class="h-20 max-w-[180px] object-contain">
+=======
+                        <div class="rounded-full border-2 border-emerald-400 bg-emerald-50 px-4 py-1.5 text-[10px] font-black text-emerald-800 uppercase tracking-widest shadow-sm">
+                            ✓ TELAH DISETUJUI & DISAHKAN
+                        </div>
+>>>>>>> 188d991 (Memperbarui fitur wali murid dan tampilan PAUD)
                         @else
-                            <span class="text-slate-300 italic text-[11px]">[ Belum Disahkan ]</span>
+                        <span class="text-slate-300 italic text-[11px]">[ Belum Disahkan ]</span>
                         @endif
                     </div>
                     <p class="font-black text-blue-950 underline text-sm">{{ $penyetuju->nama_lengkap ?? 'Bu Nurva' }}</p>

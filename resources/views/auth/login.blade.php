@@ -17,8 +17,8 @@
             <!-- LOGO & IDENTITAS -->
             <div class="text-center">
                 <a href="{{ route('landing') }}" class="inline-flex items-center gap-2">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-12 w-12 scale-150 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD" class="h-12 w-12 object-contain">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-12 w-12 object-contain">
                 </a>
 
                 <h2 class="mt-4 text-2xl font-black tracking-tight text-blue-950 sm:text-3xl">

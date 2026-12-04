@@ -13,8 +13,8 @@
         <div class="border-b border-blue-900/80 px-5 py-5">
             <a href="{{ route('landing') }}" class="flex items-center gap-3">
                 <div class="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2 py-1.5 shadow-sm">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-8 w-8 scale-150 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-8 w-8 object-contain">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-8 w-8 object-contain">
                 </div>
                 <div class="min-w-0">
                     <p class="truncate text-xs font-black tracking-wide text-white leading-tight">PAUD HAQQUL YAQIN</p>

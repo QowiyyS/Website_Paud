@@ -15,16 +15,25 @@
                 ✦
             </span>
 
+            <!-- LOGO YAYASAN DAN PAUD -->
             <div class="flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-blue-100">
-                <img
-                    src="{{ asset('images/logo-paud.png') }}"
-                    alt="Logo PAUD Haqqul Yaqin"
-                    class="h-12 w-12 object-contain">
 
-                <img
-                    src="{{ asset('images/logo-yayasan.png') }}"
-                    alt="Logo Yayasan Hidayatullah Haqqul Yaqin"
-                    class="h-12 w-12 object-contain">
+                <!-- LOGO YAYASAN -->
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center">
+                    <img
+                        src="{{ asset('images/logo-yayasan.png') }}"
+                        alt="Logo Yayasan Hidayatullah Haqqul Yaqin"
+                        class="h-12 w-12 scale-125 object-contain">
+                </div>
+
+                <!-- LOGO PAUD -->
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center">
+                    <img
+                        src="{{ asset('images/logo-paud.png') }}"
+                        alt="Logo PAUD Haqqul Yaqin"
+                        class="h-12 w-12 object-contain">
+                </div>
+
             </div>
 
             <div>
@@ -188,7 +197,7 @@
 
 
         <!-- PEMBATAS GELOMBANG HERO -->
-        <!-- DILETAKKAN LANGSUNG DI DALAM SECTION, DI LUAR CONTAINER KONTEN -->
+        <!-- GARIS ORANYE DAN KUNING SUDAH DIHILANGKAN -->
         <div class="pointer-events-none absolute bottom-0 left-1/2 z-20 w-screen max-w-none -translate-x-1/2 overflow-hidden leading-none">
 
             <svg
@@ -206,28 +215,6 @@
                    L1440 150 L0 150 Z"
                     fill="#FFF8ED" />
 
-                <!-- GARIS ORANYE MELENGKUNG -->
-                <path
-                    d="M0 85
-                   C120 85 175 105 250 65
-                   C310 32 285 0 250 8
-                   C210 18 220 65 270 88
-                   C320 112 390 116 470 112"
-                    fill="none"
-                    stroke="#F97316"
-                    stroke-width="10"
-                    stroke-linecap="round" />
-
-                <!-- GARIS KUNING -->
-                <path
-                    d="M470 112
-                   C720 105 900 72 1080 45
-                   C1220 25 1340 18 1440 12"
-                    fill="none"
-                    stroke="#FBBF24"
-                    stroke-width="9"
-                    stroke-linecap="round" />
-
             </svg>
 
         </div>
@@ -236,7 +223,7 @@
 
 
     <!-- ================= TENTANG KAMI ================= -->
-    <section id="tentang" class="relative overflow-hidden bg-[#FFF8ED] px-6 pb-36 pt-20 lg:pt-24 scroll-mt-24">
+    <section id="tentang" class="relative overflow-hidden bg-[#FFF8ED] px-6 pb-36 pt-14 lg:pb-40 lg:pt-16 scroll-mt-24">
 
         <!-- DEKORASI BACKGROUND -->
         <div class="pointer-events-none absolute -left-20 top-20 h-56 w-56 rounded-full bg-blue-200/40"></div>
@@ -268,7 +255,7 @@
 
 
             <!-- KARTU KEUNGGULAN -->
-            <div class="mt-14 grid gap-8 md:grid-cols-3">
+            <div class="mt-10 grid gap-6 md:grid-cols-3">
 
                 <!-- KARTU 1: PENUH KEPEDULIAN -->
                 <div class="group overflow-hidden rounded-[2rem] bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
@@ -370,8 +357,6 @@
                     </div>
 
                 </div>
-
-
                 <!-- KARTU 3: MENDUKUNG POTENSI -->
                 <div class="group overflow-hidden rounded-[2rem] bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
 
@@ -436,10 +421,10 @@
 
                 <path
                     d="M0 35
-               C180 95 300 95 480 55
-               C660 15 790 15 960 55
-               C1140 100 1300 95 1440 35
-               L1440 120 L0 120 Z"
+                C180 95 300 95 480 55
+                C660 15 790 15 960 55
+                C1140 100 1300 95 1440 35
+                L1440 120 L0 120 Z"
                     fill="#FFFFFF" />
 
             </svg>
@@ -447,16 +432,14 @@
 
     </section>
 
-
-
     <!-- ================= PROGRAM PENDIDIKAN ================= -->
-    <section id="program" class="relative overflow-hidden bg-white px-6 pb-36 pt-20 lg:pt-24 scroll-mt-24">
+    <section id="program" class="relative overflow-hidden bg-white px-6 pb-36 pt-14 lg:pb-40 lg:pt-16 scroll-mt-24">
 
         <!-- ORNAMEN -->
         <div class="pointer-events-none absolute -left-16 top-20 h-40 w-40 rounded-full bg-orange-100"></div>
         <div class="pointer-events-none absolute -right-16 bottom-10 h-48 w-48 rounded-full bg-blue-100"></div>
 
-        <div class="relative mx-auto max-w-7xl">
+        <div class="relative z-10 mx-auto max-w-7xl">
 
             <!-- JUDUL SECTION -->
             <div class="text-center">
@@ -478,7 +461,7 @@
 
 
             <!-- KARTU PROGRAM -->
-            <div class="mt-14 grid gap-8 md:grid-cols-2">
+            <div class="mt-10 grid gap-6 md:grid-cols-2">
 
                 <!-- ================= PROGRAM KB ================= -->
                 <div class="overflow-hidden rounded-[2rem] bg-orange-50 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
@@ -595,8 +578,7 @@
 
 
         <!-- GELOMBANG PEMBATAS PROGRAM - PENDAFTARAN -->
-        <div class="pointer-events-none absolute bottom-0 left-0 z-20 w-full overflow-hidden leading-none">
-
+        <div class="pointer-events-none absolute bottom-0 left-0 z-0 w-full overflow-hidden leading-none">
             <svg
                 class="block h-24 w-full md:h-32"
                 viewBox="0 0 1440 120"
@@ -616,7 +598,6 @@
         </div>
 
     </section>
-
 
 
 
@@ -684,74 +665,88 @@
                     vector-effect="non-scaling-stroke" />
             </svg>
 
+
+
             <!-- ISI BANNER -->
-            <div class="relative z-10 px-8 py-12 text-center sm:px-12 sm:py-14 lg:px-16">
+            <div class="relative z-10 flex flex-col items-center px-8 pb-16 pt-16 text-center sm:px-12 sm:pb-20 sm:pt-16 lg:px-16">
 
                 <!-- JUDUL -->
-                <h2 class="mx-auto max-w-xl text-xl font-extrabold leading-tight text-[#245477] sm:text-2xl lg:text-3xl">
+
+                <h2 class="mx-auto max-w-none whitespace-nowrap text-center text-base font-extrabold leading-tight text-[#245477] sm:text-xl lg:text-2xl">
                     Mulai Perjalanan Belajar Si Kecil Bersama Kami
                 </h2>
 
+
                 <!-- DESKRIPSI -->
-                <p class="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-[#45677D] sm:text-sm">
+                <p class="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#45677D] sm:text-sm">
                     Isi formulir secara online. Setelah dikirim, data masuk ke admin untuk diverifikasi. Cetak bukti pendaftaran dan serahkan berkas pendukung langsung ke sekolah.
                 </p>
 
-                <!-- PILIHAN PENDAFTARAN -->
-                <div class="relative mx-auto mt-5 max-w-2xl text-left">
+                <!-- KOTAK PENDAFTARAN -->
+                <div class="mx-auto mt-5 w-full max-w-lg text-left">
 
-                    <!-- SATU ALUR: ONLINE -->
-                    <div class="group flex flex-col justify-between rounded-2xl border-2 border-orange-300 bg-white/95 p-4 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-5">
+                    <div class="rounded-xl border-2 border-orange-300 bg-white/95 p-4 shadow-sm sm:p-5">
 
-                        <div>
-                            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                <span class="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-orange-700">
-                                    ✨ Satu Alur Online
-                                </span>
+                        <!-- LABEL -->
+                        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
 
-                                <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700">
-                                    Praktis & Cepat
-                                </span>
-                            </div>
+                            <span class="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-orange-700">
+                                ✨ Satu Alur Online
+                            </span>
 
-                            <h3 class="text-base font-extrabold text-blue-950 sm:text-lg">
-                                Isi Formulir Pendaftaran
-                            </h3>
+                            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700">
+                                Praktis & Cepat
+                            </span>
 
-                            <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                                Isi data calon siswa secara langsung di website tanpa perlu mencetak berkas. Nomor registrasi diterbitkan setelah pendaftaran berhasil.
-                            </p>
-
-                            <ul class="mt-3 space-y-2 text-[11px] font-medium text-slate-600">
-                                <li class="flex items-start gap-2">
-                                    <span class="font-bold text-emerald-500">✓</span>
-                                    <span>Pengisian formulir melalui HP atau komputer</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-bold text-emerald-500">✓</span>
-                                    <span>Konfirmasi pendaftaran melalui WhatsApp</span>
-                                </li>
-                            </ul>
                         </div>
 
-                        <div class="mt-5 border-t border-orange-100 pt-3">
+                        <!-- JUDUL KARTU -->
+                        <h3 class="text-base font-extrabold text-blue-950">
+                            Isi Formulir Pendaftaran
+                        </h3>
+                        <!-- DESKRIPSI KARTU -->
+                        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                            Isi data calon siswa secara langsung di website tanpa perlu mencetak berkas. Nomor registrasi diterbitkan setelah pendaftaran berhasil.
+                        </p>
+
+                        <!-- KEUNGGULAN -->
+                        <ul class="mt-3 space-y-1.5 text-[11px] font-medium text-slate-600">
+
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-emerald-500">✓</span>
+                                <span>Pengisian formulir melalui HP atau komputer</span>
+                            </li>
+
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-emerald-500">✓</span>
+                                <span>Konfirmasi pendaftaran melalui WhatsApp</span>
+                            </li>
+
+                        </ul>
+
+                        <!-- TOMBOL -->
+                        <div class="mt-3 border-t border-orange-100 pt-3">
+
                             <a
                                 href="{{ route('pendaftaran.create') }}"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF8A24] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:bg-[#F47B12]">
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF8A24] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:bg-[#F47B12]">
+
                                 Isi Formulir Pendaftaran
                                 <span aria-hidden="true">→</span>
-                            </a>
-                        </div>
-                    </div>
 
-/div>
+                            </a>
+
+                        </div>
+
                     </div>
 
                 </div>
+
             </div>
+
+
         </div>
     </section>
-
 
 </main>
 
@@ -1026,8 +1021,3 @@
 
     });
 </script>
-
-@endsection
-
-
-

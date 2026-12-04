@@ -90,4 +90,6 @@ Route::middleware(['auth', 'peran:guru,admin_guru,admin'])->prefix('guru')->name
 // Hanya bisa diakses oleh 'walimurid'
 Route::middleware(['auth', 'peran:walimurid'])->prefix('wali')->name('wali.')->group(function () {
     Route::get('/dashboard', [WaliController::class, 'index'])->name('dashboard');
+    Route::get('/anak/{id}', [WaliController::class, 'showAnak'])->name('anak.show');
+    Route::put('/anak/{id}', [WaliController::class, 'updateAnak'])->name('anak.update');
 });
