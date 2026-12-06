@@ -134,22 +134,22 @@
         </div>
 
         <!-- KOLOM TANDA TANGAN GURU & KEPALA SEKOLAH -->
-         @php
-             $isKb = str_contains(strtoupper($rapor->anak->kelompok ?? ''), 'KB');
-             $namaGuru = $isKb ? 'Miss Tata' : 'Miss Dewi';
-             $penyetuju = $rapor->penyetuju;
-         @endphp
+        @php
+            $isKb = str_contains(strtoupper($rapor->anak->kelompok ?? ''), 'KB');
+            $namaGuru = $isKb ? 'Miss Tata' : 'Miss Dewi';
+            $penyetuju = $rapor->penyetuju;
+        @endphp
         <div class="mt-14 pt-6">
             <div class="grid grid-cols-2 text-center text-xs">
                 <!-- TANDA TANGAN GURU -->
                 <div>
                     <p class="text-slate-500 font-semibold">Guru Pendamping Kelas,</p>
-                    <div class="h-20 flex items-center justify-center">
+                    <div class="mx-auto flex h-20 w-[180px] items-center justify-center">
                         @if($isKb)
-                             <img src="{{ asset('images/ttd-miss-tata.png') }}" alt="Tanda tangan Miss Tata" class="h-20 max-w-[180px] object-contain">
-                         @else
-                             <span class="text-slate-300 italic text-[11px]">[ Tanda Tangan ]</span>
-                         @endif
+                            <img src="{{ asset('images/ttd-miss-tata.png') }}" alt="Tanda tangan Miss Tata" class="h-20 w-[180px] object-contain object-center">
+                        @else
+                            <img src="{{ asset('images/ttd-miss-dewi.jpg') }}" alt="Tanda tangan Miss Dewi" class="h-20 w-[180px] scale-[0.9] object-contain object-center">
+                        @endif
                     </div>
                     <p class="font-black text-blue-950 underline text-sm">{{ $namaGuru }}</p>
                     <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Pendidik PAUD Haqqul Yaqin</p>
@@ -161,8 +161,9 @@
                         Mengetahui,<br>
                         <strong>Kepala Sekolah PAUD Haqqul Yaqin</strong>
                     </p>
-                    <div class="h-20 flex items-center justify-center">
+                    <div class="mx-auto flex h-20 w-[180px] items-center justify-center">
                         @if($rapor->status_rapor === 'diterbitkan' && $rapor->disetujui_oleh)
+<<<<<<< HEAD
 <<<<<<< HEAD
                             <img src="{{ asset($penyetuju?->tanda_tangan_path ?: 'images/ttd-bu-nurva.jpeg') }}" alt="Tanda tangan kepala sekolah" class="h-20 max-w-[180px] object-contain">
 =======
@@ -170,6 +171,9 @@
                             ✓ TELAH DISETUJUI & DISAHKAN
                         </div>
 >>>>>>> 188d991 (Memperbarui fitur wali murid dan tampilan PAUD)
+=======
+                            <img src="{{ asset($penyetuju?->tanda_tangan_path ?: 'images/ttd-bu-nurva.jpeg') }}" alt="Tanda tangan kepala sekolah" class="h-20 w-[180px] scale-110 object-contain object-center">
+>>>>>>> 25fe4d4 (Perbarui tanda tangan rapor)
                         @else
                         <span class="text-slate-300 italic text-[11px]">[ Belum Disahkan ]</span>
                         @endif
