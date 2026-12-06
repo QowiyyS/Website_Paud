@@ -17,7 +17,7 @@
             <!-- LOGO & IDENTITAS -->
             <div class="text-center">
                 <a href="{{ route('landing') }}" class="inline-flex items-center gap-2">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-12 w-12 scale-150 object-contain">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-12 w-12 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD" class="h-12 w-12 object-contain">
                 </a>
 
@@ -125,17 +125,17 @@
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <div class="rounded-xl bg-blue-50 p-2.5 border border-blue-100">
                     <p class="font-bold text-blue-800">1. Admin (Kepsek)</p>
-                    <p class="text-[11px] text-slate-600">User: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-blue-600">admin</code></p>
+                    <p class="text-[11px] text-slate-600">User: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-blue-600">a001</code></p>
                     <p class="text-[11px] text-slate-600">Pass: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-blue-600">admin123</code></p>
                 </div>
                 <div class="rounded-xl bg-emerald-50 p-2.5 border border-emerald-100">
                     <p class="font-bold text-emerald-800">2. Guru / Staff</p>
-                    <p class="text-[11px] text-slate-600">User: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-emerald-600">guru</code></p>
+                    <p class="text-[11px] text-slate-600">User: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-emerald-600">g001 dst</code></p>
                     <p class="text-[11px] text-slate-600">Pass: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-emerald-600">guru123</code></p>
                 </div>
                 <div class="rounded-xl bg-orange-50 p-2.5 border border-orange-100">
                     <p class="font-bold text-orange-800">3. Wali Murid</p>
-                    <p class="text-[11px] text-slate-600">User: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-orange-600">wali</code></p>
+                    <p class="text-[11px] text-slate-600">User: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-orange-600">w001 dst</code></p>
                     <p class="text-[11px] text-slate-600">Pass: <code class="bg-white px-1 py-0.5 rounded font-mono font-bold text-orange-600">wali123</code></p>
                 </div>
             </div>

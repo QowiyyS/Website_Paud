@@ -34,15 +34,13 @@
                     @csrf
                     <input type="hidden" name="id_pengguna" value="{{ $pengguna->id_pengguna }}">
 
-                    <div>
-                        <label for="id_anak" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Pilih Siswa <span class="text-red-500">*</span></label>
-                        <select name="id_anak" id="id_anak" required
-                                class="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-4 py-2.5 text-xs font-semibold text-blue-950 focus:outline-none focus:ring-2 focus:ring-orange-300">
-                            <option value="">-- Pilih Anak Didik --</option>
-                            @foreach($anakTersedia as $anak)
-                                <option value="{{ $anak->id_anak }}">[{{ $anak->kelompok }}] {{ $anak->nama_anak }} (NIS: {{ $anak->nis }})</option>
-                            @endforeach
-                        </select>
+                    <div class="relative">
+                        <label for="cari_anak" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Pilih Siswa <span class="text-red-500">*</span></label>
+                        <input type="hidden" name="id_anak" id="id_anak" required>
+                        <input type="search" id="cari_anak" autocomplete="off" placeholder="Ketik nama, NIS, atau kelompok..."
+                               class="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-4 py-2.5 text-xs font-semibold text-blue-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-300">
+                        <div id="daftar_anak" class="absolute left-0 right-0 top-[4.5rem] z-30 hidden max-h-56 overflow-y-auto rounded-xl border border-orange-200 bg-white p-1 shadow-lg"></div>
+                        <p id="hasil_cari_anak" class="mt-1 text-[11px] text-slate-400">Ketik untuk mencari siswa.</p>
                     </div>
 
                     <div>
@@ -130,5 +128,50 @@
         </div>
 
     </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const input = document.getElementById('cari_anak');
+        const hidden = document.getElementById('id_anak');
+        const daftar = document.getElementById('daftar_anak');
+        const hasil = document.getElementById('hasil_cari_anak');
+        const siswa = @json($anakTersedia->map(fn ($anak) => [
+            'id' => $anak->id_anak,
+            'label' => "[{$anak->kelompok}] {$anak->nama_anak} (NIS: {$anak->nis})",
+        ])->values());
+
+        const render = () => {
+            const kata = input.value.trim().toLowerCase();
+            const cocok = siswa.filter((anak) => anak.label.toLowerCase().includes(kata));
+
+            daftar.innerHTML = cocok.length
+                ? cocok.map((anak) => `<button type="button" data-id="${anak.id}" data-label="${anak.label.replace(/"/g, '&quot;')}" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-blue-950 hover:bg-orange-50">${anak.label}</button>`).join('')
+                : '<p class="px-3 py-2 text-xs text-slate-400">Siswa tidak ditemukan.</p>';
+
+            daftar.classList.toggle('hidden', !kata);
+            hasil.textContent = kata ? `${cocok.length} siswa ditemukan` : 'Ketik untuk mencari siswa.';
+        };
+
+        input.addEventListener('input', () => {
+            hidden.value = '';
+            render();
+        });
+
+        daftar.addEventListener('click', (event) => {
+            const pilihan = event.target.closest('[data-id]');
+            if (!pilihan) return;
+            hidden.value = pilihan.dataset.id;
+            input.value = pilihan.dataset.label;
+            daftar.classList.add('hidden');
+            hasil.textContent = 'Siswa terpilih.';
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('#cari_anak') && !event.target.closest('#daftar_anak')) {
+                daftar.classList.add('hidden');
+            }
+        });
+    });
+</script>
 
 @endsection

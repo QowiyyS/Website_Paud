@@ -76,6 +76,7 @@ Route::middleware(['auth', 'peran:admin,admin_guru'])->prefix('admin')->name('ad
     Route::post('rapor/{id_rapor}/setujui', [RaporAdminController::class, 'setujui'])->name('rapor.setujui');
     Route::post('rapor/{id_rapor}/terbitkan', [RaporAdminController::class, 'terbitkan'])->name('rapor.terbitkan');
     Route::post('rapor/{id_rapor}/buka-ulang', [RaporAdminController::class, 'bukaUlang'])->name('rapor.buka-ulang');
+    Route::delete('rapor/{id_rapor}', [RaporAdminController::class, 'destroy'])->name('rapor.destroy');
 });
 
 

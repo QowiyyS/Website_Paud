@@ -48,6 +48,11 @@ class BodyRaport extends Model
         );
     }
 
+    public function dokumentasi(): HasMany
+    {
+        return $this->hasMany(DokumentasiRaport::class, 'id_blok', 'id_blok');
+    }
+
     /**
      * Relasi bagian rapor dengan riwayat perubahan.
      */

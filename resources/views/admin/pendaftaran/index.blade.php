@@ -5,31 +5,27 @@
 
 @section('panel-content')
 
-    <!-- KARTU STATISTIK PENDAFTARAN -->
-    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 mb-6">
-        <div class="rounded-2xl border border-orange-200/80 bg-white p-4 shadow-sm">
+    <!-- RINGKASAN PENDAFTARAN -->
+    <div class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm">
             <p class="text-[10px] font-black uppercase tracking-wider text-slate-500">Total Pendaftar</p>
-            <p class="mt-1 text-2xl font-black text-blue-950">{{ $stats['total'] }}</p>
+            <p class="mt-2 text-3xl font-black text-blue-950">{{ $stats['total'] }}</p>
+            <p class="mt-1 text-xs text-slate-400">Seluruh formulir masuk</p>
         </div>
-        <div class="rounded-2xl border border-amber-300 bg-amber-50/60 p-4 shadow-sm">
+        <div class="rounded-2xl border border-amber-300 bg-amber-50/60 p-5 shadow-sm">
             <p class="text-[10px] font-black uppercase tracking-wider text-amber-700">Menunggu</p>
-            <p class="mt-1 text-2xl font-black text-amber-900">{{ $stats['menunggu'] }}</p>
+            <p class="mt-2 text-3xl font-black text-amber-900">{{ $stats['menunggu'] }}</p>
+            <p class="mt-1 text-xs text-amber-700/70">Perlu diverifikasi</p>
         </div>
-        <div class="rounded-2xl border border-emerald-300 bg-emerald-50/60 p-4 shadow-sm">
+        <div class="rounded-2xl border border-emerald-300 bg-emerald-50/60 p-5 shadow-sm">
             <p class="text-[10px] font-black uppercase tracking-wider text-emerald-700">Diterima</p>
-            <p class="mt-1 text-2xl font-black text-emerald-900">{{ $stats['diterima'] }}</p>
+            <p class="mt-2 text-3xl font-black text-emerald-900">{{ $stats['diterima'] }}</p>
+            <p class="mt-1 text-xs text-emerald-700/70">Pendaftar diterima</p>
         </div>
-        <div class="rounded-2xl border border-rose-300 bg-rose-50/60 p-4 shadow-sm">
+        <div class="rounded-2xl border border-rose-300 bg-rose-50/60 p-5 shadow-sm">
             <p class="text-[10px] font-black uppercase tracking-wider text-rose-700">Ditolak</p>
-            <p class="mt-1 text-2xl font-black text-rose-900">{{ $stats['ditolak'] }}</p>
-        </div>
-        <div class="rounded-2xl border border-blue-200 bg-blue-50/60 p-4 shadow-sm">
-            <p class="text-[10px] font-black uppercase tracking-wider text-blue-700">Program KB</p>
-            <p class="mt-1 text-2xl font-black text-blue-950">{{ $stats['kb'] }}</p>
-        </div>
-        <div class="rounded-2xl border border-purple-200 bg-purple-50/60 p-4 shadow-sm">
-            <p class="text-[10px] font-black uppercase tracking-wider text-purple-700">Program TK</p>
-            <p class="mt-1 text-2xl font-black text-purple-950">{{ $stats['tk'] }}</p>
+            <p class="mt-2 text-3xl font-black text-rose-900">{{ $stats['ditolak'] }}</p>
+            <p class="mt-1 text-xs text-rose-700/70">Pendaftar ditolak</p>
         </div>
     </div>
 
@@ -46,18 +42,22 @@
     @endif
 
     <!-- FILTER & PENCARIAN -->
-    <div class="rounded-3xl border border-orange-200/80 bg-white p-5 shadow-sm mb-6">
-        <form method="GET" action="{{ route('admin.pendaftaran.index') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
+    <div class="mb-6 rounded-3xl border border-orange-200/80 bg-white p-5 shadow-sm">
+        <div class="mb-4">
+            <h3 class="text-sm font-black text-blue-950">Cari dan filter pendaftaran</h3>
+            <p class="mt-1 text-xs text-slate-500">Gunakan kata kunci atau status untuk menemukan formulir.</p>
+        </div>
+        <form method="GET" action="{{ route('admin.pendaftaran.index') }}" class="grid grid-cols-1 items-end gap-4 lg:grid-cols-[minmax(0,1fr)_220px_auto]">
             <!-- PENCARIAN -->
-            <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Cari Nama / No. Registrasi / No. HP</label>
+            <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Cari Nama / No. Registrasi / No. HP</label>
                 <input type="text" name="q" value="{{ request('q') }}" placeholder="Ketik kata kunci..."
                        class="w-full rounded-xl border border-orange-200 bg-orange-50/20 px-3.5 py-2 text-xs font-semibold text-blue-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-300">
             </div>
 
             <!-- FILTER STATUS -->
             <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Status Verifikasi</label>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Status Verifikasi</label>
                 <select name="status" class="w-full rounded-xl border border-orange-200 bg-orange-50/20 px-3.5 py-2 text-xs font-semibold text-blue-950 focus:outline-none focus:ring-2 focus:ring-orange-300">
                     <option value="">Semua Status</option>
                     <option value="menunggu" {{ request('status') === 'menunggu' ? 'selected' : '' }}>Menunggu</option>
@@ -66,24 +66,16 @@
                 </select>
             </div>
 
-            <!-- FILTER PROGRAM -->
-            <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Program</label>
-                <div class="flex gap-2">
-                    <select name="program" class="w-full rounded-xl border border-orange-200 bg-orange-50/20 px-3.5 py-2 text-xs font-semibold text-blue-950 focus:outline-none focus:ring-2 focus:ring-orange-300">
-                        <option value="">Semua Program</option>
-                        <option value="KB" {{ request('program') === 'KB' ? 'selected' : '' }}>KB (Kelompok Bermain)</option>
-                        <option value="TK" {{ request('program') === 'TK' ? 'selected' : '' }}>TK (Taman Kanak-Kanak)</option>
-                    </select>
-                    <button type="submit" class="rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 transition">
-                        Filter
-                    </button>
-                    @if(request()->hasAny(['q', 'status', 'program']))
-                        <a href="{{ route('admin.pendaftaran.index') }}" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 transition flex items-center">
-                            Reset
-                        </a>
-                    @endif
-                </div>
+            <!-- AKSI FILTER -->
+            <div class="flex gap-2">
+                <button type="submit" class="flex-1 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-orange-600">
+                    Terapkan
+                </button>
+                @if(request()->hasAny(['q', 'status']))
+                    <a href="{{ route('admin.pendaftaran.index') }}" class="flex items-center rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100">
+                        Reset
+                    </a>
+                @endif
             </div>
         </form>
     </div>
@@ -102,8 +94,7 @@
                         <tr>
                             <th class="px-5 py-3">No. Registrasi</th>
                             <th class="px-5 py-3">Nama Calon Siswa</th>
-                            <th class="px-5 py-3">Program</th>
-                            <th class="px-5 py-3">Orang Tua / Kontak</th>
+                                                        <th class="px-5 py-3">Orang Tua / Kontak</th>
                             <th class="px-5 py-3">Tgl Daftar</th>
                             <th class="px-5 py-3">Status</th>
                             <th class="px-5 py-3 text-right">Aksi</th>
@@ -120,11 +111,6 @@
                                     <p class="text-[11px] text-slate-500">
                                         {{ $item->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }} · {{ $item->tanggal_lahir ? (int) $item->tanggal_lahir->diffInYears(now()) . ' Tahun' : '-' }}
                                     </p>
-                                </td>
-                                <td class="px-5 py-3.5">
-                                    <span class="rounded-full px-2.5 py-0.5 text-[10px] font-black {{ $item->program === 'KB' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800' }}">
-                                        {{ $item->program }}
-                                    </span>
                                 </td>
                                 <td class="px-5 py-3.5">
                                     <p class="font-semibold text-slate-800">{{ $item->nama_wali_utama }}</p>

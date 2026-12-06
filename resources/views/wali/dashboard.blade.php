@@ -17,7 +17,7 @@
             <a href="{{ route('landing') }}" class="group relative flex shrink-0 items-center gap-3">
                 <span class="absolute -right-1 -top-2 text-lg text-orange-400 transition group-hover:rotate-45">✦</span>
                 <div class="flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-blue-100">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-10 w-10 scale-150 object-contain">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-10 w-10 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-10 w-10 object-contain">
                 </div>
                 <div>

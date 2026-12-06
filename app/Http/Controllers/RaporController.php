@@ -10,6 +10,7 @@ use App\Models\RiwayatPerubahan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class RaporController extends Controller
 {
@@ -61,8 +62,29 @@ class RaporController extends Controller
             'id_anak'    => 'required|exists:anak,id_anak',
             'id_periode' => 'required|exists:periode_rapor,id_periode',
             'aksi'       => 'required|in:draf,ajukan,terbitkan',
-            'narasi'     => 'required|array',
+            'narasi'     => 'nullable|array',
             'narasi.*'   => 'nullable|string',
+            'judul'      => 'nullable|array',
+            'judul.*'    => 'required|string|max:150',
+            'foto.*'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'caption.*'  => 'nullable|string|max:255',
+            'tipe'       => 'nullable|array',
+            'tipe.*'     => 'nullable|in:narasi,dokumentasi,tabel',
+            'tabel'      => 'nullable|array',
+            'tabel.*'    => 'nullable|string|max:5000',
+            'agama' => 'nullable|array',
+            'agama.*.item' => 'required|string|max:150',
+            'agama.*.nilai' => 'nullable|in:Mumtaz,Jayyid Jiddan,Jayyid,Maqbul',
+            'karakter' => 'nullable|array',
+            'karakter.*.item' => 'required|string|max:150',
+            'karakter.*.nilai' => 'nullable|in:MM,C,M',
+            'tumbuh_kembang' => 'nullable|array',
+            'tumbuh_kembang.*.item' => 'required|string|max:100',
+            'tumbuh_kembang.*.nilai' => 'nullable|in:Baik,Cukup,Kurang',
+            'refleksi_guru' => 'nullable|string',
+            'refleksi_orang_tua' => 'nullable|string',
+            'kehadiran' => 'nullable|array',
+            'kehadiran.*' => 'nullable|integer|min:0',
         ]);
 
         $user = Auth::user();
@@ -106,24 +128,31 @@ class RaporController extends Controller
                 $rapor->diterbitkan_pada = now()->format('Y-m-d H:i:s');
             }
 
+            $rapor->penilaian_agama = $request->input('agama', []);
+            $rapor->refleksi_guru = $request->input('refleksi_guru');
+            $rapor->refleksi_orang_tua = $request->input('refleksi_orang_tua');
+            $rapor->kehadiran = $request->input('kehadiran', []);
+            $rapor->karakter = $request->input('karakter', []);
+            $rapor->tumbuh_kembang = $request->input('tumbuh_kembang', []);
+            $rapor->tanggal_rapor = now()->toDateString();
             $rapor->save();
 
-            // Simpan 4 aspek penilaian naratif
-            $judulAspek = [
-                1 => 'Nilai Agama dan Budi Pekerti',
-                2 => 'Jati Diri (Fisik Motorik & Sosial-Emosional)',
-                3 => 'Dasar Literasi, Sains & Seni',
-                4 => 'Catatan dan Saran Perkembangan Guru',
-            ];
+            $judulInput = $request->input('judul', []);
+            $narasiInput = $request->input('narasi', []);
+            $urutanList = array_unique(array_merge(array_keys($judulInput), array_keys($narasiInput)));
 
-            foreach ($judulAspek as $urutan => $judul) {
-                $isi = $request->narasi[$urutan] ?? '-';
+            foreach ($urutanList as $urutan) {
+                $judul = $judulInput[$urutan] ?? 'Aspek Penilaian';
+                $isi = $narasiInput[$urutan] ?? '-';
+                $foto = $request->file("foto.$urutan");
                 BodyRaport::create([
-                    'id_rapor'     => $rapor->id_rapor,
-                    'jenis_bagian' => 'narasi',
+                    'id_rapor' => $rapor->id_rapor,
+                    'jenis_bagian' => $request->input("tipe.$urutan", 'narasi'),
                     'judul_bagian' => $judul,
-                    'isi_narasi'   => $isi ?: '-',
-                    'urutan'       => $urutan,
+                    'isi_narasi' => $request->input("tipe.$urutan") === 'tabel' ? ($request->input("tabel.$urutan") ?: '-') : ($isi ?: '-'),
+                    'urutan' => (int) $urutan,
+                    'lokasi_file' => $foto ? $foto->store("rapor/{$rapor->id_rapor}", 'public') : null,
+                    'caption' => $request->input("caption.$urutan"),
                 ]);
             }
 
@@ -167,8 +196,31 @@ class RaporController extends Controller
 
         $request->validate([
             'aksi'     => 'required|in:draf,ajukan,terbitkan,revisi',
-            'narasi'   => 'required|array',
+            'narasi'   => 'nullable|array',
             'narasi.*' => 'nullable|string',
+            'judul'    => 'nullable|array',
+            'judul.*' => 'required|string|max:150',
+            'foto.*'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'caption.*' => 'nullable|string|max:255',
+            'tipe' => 'nullable|array',
+            'tipe.*' => 'nullable|in:narasi,dokumentasi,tabel',
+            'tabel' => 'nullable|array',
+            'tabel.*' => 'nullable|string|max:5000',
+            'hapus_foto.*' => 'nullable|boolean',
+            'hapus_aspek.*' => 'nullable|boolean',
+            'agama' => 'nullable|array',
+            'agama.*.item' => 'required|string|max:150',
+            'agama.*.nilai' => 'nullable|in:Mumtaz,Jayyid Jiddan,Jayyid,Maqbul',
+            'karakter' => 'nullable|array',
+            'karakter.*.item' => 'required|string|max:150',
+            'karakter.*.nilai' => 'nullable|in:MM,C,M',
+            'tumbuh_kembang' => 'nullable|array',
+            'tumbuh_kembang.*.item' => 'required|string|max:100',
+            'tumbuh_kembang.*.nilai' => 'nullable|in:Baik,Cukup,Kurang',
+            'refleksi_guru' => 'nullable|string',
+            'refleksi_orang_tua' => 'nullable|string',
+            'kehadiran' => 'nullable|array',
+            'kehadiran.*' => 'nullable|integer|min:0',
         ]);
 
         // Keamanan: Guru DILARANG menyetujui atau menerbitkan rapor
@@ -179,11 +231,22 @@ class RaporController extends Controller
         DB::beginTransaction();
         try {
             // Update narasi pada setiap blok dan catat riwayat perubahan jika diedit
+            $urutanTerpakai = [];
             foreach ($rapor->bagian as $bagian) {
                 $urutan = $bagian->urutan;
+                $urutanTerpakai[] = (int) $urutan;
+                if ($request->boolean("hapus_aspek.$urutan")) {
+                    DB::table('komentar_rapor')->where('id_blok', $bagian->id_blok)->delete();
+                    DB::table('riwayat_perubahan')->where('id_blok', $bagian->id_blok)->delete();
+                    $bagian->delete();
+                    continue;
+                }
                 $narasiBaru = $request->narasi[$urutan] ?? $bagian->isi_narasi;
+                $judulBaru = $request->input("judul.$urutan", $bagian->judul_bagian);
+                $fotoBaru = $request->file("foto.$urutan");
+                $hapusFoto = $request->boolean("hapus_foto.$urutan");
 
-                if ($narasiBaru !== $bagian->isi_narasi) {
+                if ($narasiBaru !== $bagian->isi_narasi || $judulBaru !== $bagian->judul_bagian) {
                     RiwayatPerubahan::create([
                         'id_rapor'        => $rapor->id_rapor,
                         'id_blok'         => $bagian->id_blok,
@@ -194,9 +257,44 @@ class RaporController extends Controller
                     ]);
 
                     $bagian->isi_narasi = $narasiBaru ?: '-';
-                    $bagian->save();
+                    $bagian->judul_bagian = $judulBaru;
                 }
+
+                if ($fotoBaru) {
+                    $bagian->lokasi_file = $fotoBaru->store("rapor/{$rapor->id_rapor}", 'public');
+                } elseif ($hapusFoto) {
+                    $bagian->lokasi_file = null;
+                    $bagian->caption = null;
+                }
+                if ($fotoBaru || !$hapusFoto) {
+                    $bagian->caption = $request->input("caption.$urutan", $bagian->caption);
+                }
+                $bagian->save();
             }
+
+            foreach (array_keys($request->input('judul', [])) as $urutan) {
+                $urutan = (int) $urutan;
+                if (in_array($urutan, $urutanTerpakai, true) || $request->boolean("hapus_aspek.$urutan")) {
+                    continue;
+                }
+                $foto = $request->file("foto.$urutan");
+                BodyRaport::create([
+                    'id_rapor' => $rapor->id_rapor,
+                    'jenis_bagian' => 'narasi',
+                    'judul_bagian' => $request->input("judul.$urutan"),
+                    'isi_narasi' => $request->input("narasi.$urutan", '-') ?: '-',
+                    'urutan' => $urutan,
+                    'lokasi_file' => $foto ? $foto->store("rapor/{$rapor->id_rapor}", 'public') : null,
+                    'caption' => $request->input("caption.$urutan"),
+                ]);
+            }
+
+            $rapor->penilaian_agama = $request->input('agama', $rapor->penilaian_agama ?? []);
+            $rapor->refleksi_guru = $request->input('refleksi_guru', $rapor->refleksi_guru);
+            $rapor->refleksi_orang_tua = $request->input('refleksi_orang_tua', $rapor->refleksi_orang_tua);
+            $rapor->kehadiran = $request->input('kehadiran', $rapor->kehadiran ?? []);
+            $rapor->karakter = $request->input('karakter', $rapor->karakter ?? []);
+            $rapor->tumbuh_kembang = $request->input('tumbuh_kembang', $rapor->tumbuh_kembang ?? []);
 
             // Atur status berdasarkan aksi yang dipilih
             if ($request->aksi === 'terbitkan' && $user->isAdmin()) {
@@ -217,8 +315,11 @@ class RaporController extends Controller
                 $rapor->diajukan_pada = now()->format('Y-m-d H:i:s');
                 $pesan = 'Rapor berhasil diajukan kepada Kepala Sekolah untuk proses pemeriksaan dan persetujuan.';
             } else {
-                // Simpan perubahan tetap draf / status lama
-                if ($rapor->status_rapor === 'perlu_revisi' && !$user->isAdmin()) {
+                // Tombol Simpan Draf mengembalikan status ke draf.
+                if ($request->aksi === 'draf') {
+                    $rapor->status_rapor = 'draf';
+                    $pesan = 'Rapor berhasil disimpan sebagai draf.';
+                } elseif ($rapor->status_rapor === 'perlu_revisi' && !$user->isAdmin()) {
                     // Jika guru mengedit draf revisi
                     $pesan = 'Perubahan draf berhasil disimpan. Silakan klik "Ajukan ke Kepala Sekolah" jika revisi telah selesai.';
                 } else {

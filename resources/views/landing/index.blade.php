@@ -23,7 +23,7 @@
                     <img
                         src="{{ asset('images/logo-yayasan.png') }}"
                         alt="Logo Yayasan Hidayatullah Haqqul Yaqin"
-                        class="h-12 w-12 scale-125 object-contain">
+                        class="h-12 w-12 object-contain">
                 </div>
 
                 <!-- LOGO PAUD -->
@@ -223,7 +223,7 @@
 
 
     <!-- ================= TENTANG KAMI ================= -->
-    <section id="tentang" class="relative overflow-hidden bg-[#FFF8ED] px-6 pb-36 pt-14 lg:pb-40 lg:pt-16 scroll-mt-24">
+    <section id="tentang" class="relative overflow-hidden bg-[#FFF8ED] px-6 pb-24 pt-14 lg:pb-28 lg:pt-16 scroll-mt-24">
 
         <!-- DEKORASI BACKGROUND -->
         <div class="pointer-events-none absolute -left-20 top-20 h-56 w-56 rounded-full bg-blue-200/40"></div>
@@ -261,7 +261,7 @@
                 <div class="group overflow-hidden rounded-[2rem] bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
 
                     <!-- FOTO -->
-                    <div class="relative h-56 overflow-hidden bg-blue-100">
+                    <div class="relative h-44 overflow-hidden bg-blue-100 sm:h-48">
 
                         <img
                             src="{{ asset('images/penuh_kepedulian.jpg') }}"
@@ -361,7 +361,7 @@
                 <div class="group overflow-hidden rounded-[2rem] bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
 
                     <!-- FOTO -->
-                    <div class="relative h-56 overflow-hidden bg-blue-100">
+                    <div class="relative h-44 overflow-hidden bg-blue-100 sm:h-48">
 
                         <img
                             src="{{ asset('images/mendukung_potensi.jpg') }}"
@@ -433,7 +433,7 @@
     </section>
 
     <!-- ================= PROGRAM PENDIDIKAN ================= -->
-    <section id="program" class="relative overflow-hidden bg-white px-6 pb-36 pt-14 lg:pb-40 lg:pt-16 scroll-mt-24">
+    <section id="program" class="relative overflow-hidden bg-white px-6 pb-40 pt-14 lg:pb-44 lg:pt-16 scroll-mt-24">
 
         <!-- ORNAMEN -->
         <div class="pointer-events-none absolute -left-16 top-20 h-40 w-40 rounded-full bg-orange-100"></div>
@@ -467,7 +467,7 @@
                 <div class="overflow-hidden rounded-[2rem] bg-orange-50 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
 
                     <!-- FOTO DAN DEKORASI KB -->
-                    <div class="relative flex h-52 items-center justify-center overflow-hidden bg-orange-100">
+                    <div class="relative flex h-40 items-center justify-center overflow-hidden bg-orange-100 sm:h-44">
 
                         <!-- FOTO BACKGROUND -->
                         <img
@@ -522,7 +522,7 @@
                 <div class="overflow-hidden rounded-[2rem] bg-blue-50 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
 
                     <!-- FOTO DAN DEKORASI TK -->
-                    <div class="relative flex h-52 items-center justify-center overflow-hidden bg-blue-100">
+                    <div class="relative flex h-40 items-center justify-center overflow-hidden bg-blue-100 sm:h-44">
 
                         <!-- FOTO BACKGROUND -->
                         <img
@@ -603,7 +603,7 @@
 
 
     <!-- ================= PENDAFTARAN ================= -->
-    <section id="pendaftaran" class="relative overflow-hidden bg-[#FFF8ED] px-4 py-16 sm:px-6 lg:py-20 scroll-mt-24">
+    <section id="pendaftaran" class="relative overflow-hidden bg-[#FFF8ED] px-4 py-12 sm:px-6 lg:py-16 scroll-mt-24">
 
         <!-- DEKORASI KECIL -->
         <div class="pointer-events-none absolute left-[8%] top-12 h-5 w-5 rounded-full bg-[#FFB45E]/40"></div>
@@ -668,7 +668,7 @@
 
 
             <!-- ISI BANNER -->
-            <div class="relative z-10 flex flex-col items-center px-8 pb-16 pt-16 text-center sm:px-12 sm:pb-20 sm:pt-16 lg:px-16">
+            <div class="relative z-10 flex flex-col items-center px-8 pb-10 pt-10 text-center sm:px-12 sm:pb-12 sm:pt-12 lg:px-16">
 
                 <!-- JUDUL -->
 
@@ -985,6 +985,7 @@
 <!-- ================= JAVASCRIPT HERO SLIDER ================= -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+
 
         const slides = document.querySelectorAll('.hero-slide');
         const indicators = document.querySelectorAll('.hero-indicator');

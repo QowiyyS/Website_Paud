@@ -26,6 +26,20 @@ class HeadRaport extends Model
         'diterbitkan_pada',
         'disetujui_oleh',
         'disetujui_pada',
+        'penilaian_agama',
+        'refleksi_guru',
+        'refleksi_orang_tua',
+        'kehadiran',
+        'tanggal_rapor',
+        'karakter',
+        'tumbuh_kembang',
+    ];
+
+    protected $casts = [
+        'penilaian_agama' => 'array',
+        'kehadiran' => 'array',
+        'karakter' => 'array',
+        'tumbuh_kembang' => 'array',
     ];
 
     /**

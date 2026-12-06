@@ -9,9 +9,16 @@
     <div class="mx-auto max-w-4xl">
 
         <!-- NOTIFIKASI -->
+        @if(session('success'))
+            <div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ session('success') }}</div>
+        @endif
         @if(session('error'))
+            <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{{ session('error') }}</div>
+        @endif
+        @if($errors->any())
             <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-                {{ session('error') }}
+                <p class="font-bold">Form belum dapat disimpan:</p>
+                <ul class="mt-1 list-disc pl-5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
             </div>
         @endif
 
@@ -72,21 +79,21 @@
         </div>
 
         <!-- FORMULIR EDIT RAPOR -->
-        <form action="{{ route('rapor.update', $rapor->id_rapor) }}" method="POST" class="mt-6 space-y-6">
+        <form action="{{ route('rapor.update', $rapor->id_rapor) }}" method="POST" enctype="multipart/form-data" class="mt-6 space-y-6">
             @csrf
             @method('PUT')
 
             <!-- BLOK-BLOK ASPEK PENILAIAN -->
             @foreach($rapor->bagian as $bagian)
-                <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
+                <div class="rapor-aspek rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
+                    <input type="hidden" name="hapus_aspek[{{ $bagian->urutan }}]" value="0">
                     <div class="flex items-center justify-between border-b-2 border-orange-100 pb-3 mb-4">
                         <div class="flex items-center gap-3">
                             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-xs font-black text-white shadow-sm">
                                 {{ $bagian->urutan }}
                             </span>
-                            <h3 class="text-sm sm:text-base font-black text-blue-950">
-                                {{ $bagian->judul_bagian }}
-                            </h3>
+                            <input name="judul[{{ $bagian->urutan }}]" value="{{ old('judul.'.$bagian->urutan, $bagian->judul_bagian) }}" class="min-w-0 flex-1 rounded-lg border border-orange-200 px-2 py-1 text-sm font-black text-blue-950 focus:outline-none focus:ring-2 focus:ring-orange-300">
+                            <button type="button" onclick="const card=this.closest('.rapor-aspek'); card.querySelector('[name^=hapus_aspek]').value='1'; card.classList.add('hidden')" class="rounded-lg border border-rose-200 px-2 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus aspek</button>
                         </div>
                         <span class="text-[10px] font-extrabold text-orange-500 uppercase tracking-widest">Aspek {{ $bagian->urutan }}</span>
                     </div>
@@ -102,8 +109,35 @@
                             required
                             class="w-full rounded-2xl border-2 border-orange-200/80 bg-[#FFF8ED]/40 p-4 text-xs font-medium text-slate-800 focus:border-orange-400 focus:ring-2 focus:ring-orange-200 focus:outline-none transition leading-relaxed">{{ old('narasi.'.$bagian->urutan, $bagian->isi_narasi) }}</textarea>
                     </div>
+                    <div class="mt-4 rounded-2xl border border-orange-200 bg-orange-50/40 p-4">
+                        <label class="block text-xs font-extrabold text-slate-600">Dokumentasi foto aspek</label>
+                        @if($bagian->lokasi_file)
+                            <img src="{{ asset('storage/' . $bagian->lokasi_file) }}" alt="Dokumentasi" class="mt-2 h-28 rounded-xl object-cover">
+                        @endif
+                        <input type="file" name="foto[{{ $bagian->urutan }}]" accept="image/jpeg,image/png,image/webp" class="mt-2 w-full rounded-xl border border-orange-200 bg-white p-2 text-xs">
+                        <input name="caption[{{ $bagian->urutan }}]" value="{{ old('caption.'.$bagian->urutan, $bagian->caption) }}" placeholder="Keterangan foto (opsional)" class="mt-2 w-full rounded-xl border border-orange-200 bg-white px-3 py-2 text-xs">
+                        @if($bagian->lokasi_file)
+                            <label class="mt-2 flex items-center gap-2 text-xs text-rose-700"><input type="checkbox" name="hapus_foto[{{ $bagian->urutan }}]" value="1"> Hapus foto lama</label>
+                        @endif
+                    </div>
                 </div>
             @endforeach
+
+            <div id="aspek-tambahan-edit" class="space-y-6"></div>
+            <button type="button" id="tambah-aspek-edit" class="w-full rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50/50 px-5 py-4 text-sm font-black text-orange-700 hover:bg-orange-100">
+                + Tambah Aspek Penilaian
+            </button>
+
+            <section class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80">
+                <h2 class="text-lg font-black text-blue-950">B. Perkembangan Agama</h2>
+                @foreach($rapor->penilaian_agama ?? [] as $i => $nilai)
+                    <div class="mt-3 grid gap-2 sm:grid-cols-2"><input name="agama[{{ $i }}][item]" value="{{ $nilai['item'] ?? '' }}" class="rounded-xl border border-orange-200 p-3 text-xs"><select name="agama[{{ $i }}][nilai]" class="rounded-xl border border-orange-200 p-3 text-xs"><option {{ ($nilai['nilai'] ?? '') === 'Mumtaz' ? 'selected' : '' }}>Mumtaz</option><option {{ ($nilai['nilai'] ?? '') === 'Jayyid Jiddan' ? 'selected' : '' }}>Jayyid Jiddan</option><option {{ ($nilai['nilai'] ?? '') === 'Jayyid' ? 'selected' : '' }}>Jayyid</option><option {{ ($nilai['nilai'] ?? '') === 'Maqbul' ? 'selected' : '' }}>Maqbul</option></select></div>
+                @endforeach
+                <p class="mt-4 text-xs text-slate-600">Mumtaz: 90–100 · Jayyid Jiddan: 80–89 · Jayyid: 70–79 · Maqbul: 60–69</p>
+            </section>
+            <section class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><h2 class="text-lg font-black text-blue-950">C. Refleksi Guru</h2><textarea name="refleksi_guru" rows="5" class="mt-3 w-full rounded-xl border border-orange-200 p-3 text-sm">{{ old('refleksi_guru', $rapor->refleksi_guru) }}</textarea></section>
+            <section class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><h2 class="text-lg font-black text-blue-950">D. Refleksi Orang Tua</h2><textarea name="refleksi_orang_tua" rows="5" class="mt-3 w-full rounded-xl border border-orange-200 p-3 text-sm">{{ old('refleksi_orang_tua', $rapor->refleksi_orang_tua) }}</textarea></section>
+            <section class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><h2 class="text-lg font-black text-blue-950">E. Kehadiran</h2><div class="mt-3 grid gap-3 sm:grid-cols-3">@foreach(['sakit' => 'Sakit', 'izin' => 'Izin', 'tanpa_keterangan' => 'Tanpa Keterangan'] as $key => $label)<label class="text-xs font-bold">{{ $label }}<input type="number" min="0" name="kehadiran[{{ $key }}]" value="{{ old('kehadiran.'.$key, $rapor->kehadiran[$key] ?? 0) }}" class="mt-1 w-full rounded-xl border border-orange-200 p-3"></label>@endforeach</div></section>
 
             <!-- TOMBOL AKSI BERDASARKAN ROLE -->
             <div class="rounded-[2.5rem] bg-white p-6 shadow-sm ring-1 ring-orange-200/80">
@@ -166,4 +200,19 @@
     </main>
 
 </div>
+@push('scripts')
+<script>
+    document.getElementById('tambah-aspek-edit').addEventListener('click', () => {
+        const root = document.getElementById('aspek-tambahan-edit');
+        const urutan = 100 + root.children.length;
+        root.insertAdjacentHTML('beforeend', `<div class="rapor-aspek rounded-[2.5rem] bg-white p-6 shadow-sm ring-1 ring-orange-200/80">
+            <input name="judul[${urutan}]" required placeholder="Nama aspek penilaian" class="mb-3 w-full rounded-xl border border-orange-200 px-3 py-2 text-sm font-black text-blue-950">
+            <textarea name="narasi[${urutan}]" required rows="4" placeholder="Uraian perkembangan..." class="w-full rounded-2xl border-2 border-orange-200/80 p-4 text-xs"></textarea>
+            <input type="file" name="foto[${urutan}]" accept="image/jpeg,image/png,image/webp" class="mt-3 w-full rounded-xl border border-orange-200 p-2 text-xs">
+            <input name="caption[${urutan}]" placeholder="Keterangan foto (opsional)" class="mt-2 w-full rounded-xl border border-orange-200 px-3 py-2 text-xs">
+        </div>`);
+    });
+</script>
+@endpush
+
 @endsection

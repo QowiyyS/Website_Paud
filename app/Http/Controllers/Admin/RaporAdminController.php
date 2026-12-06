@@ -80,6 +80,27 @@ class RaporAdminController extends Controller
         return back()->with('success', 'Rapor berhasil diterbitkan dan kini dapat diakses oleh Wali Murid.');
     }
 
+    public function destroy($id_rapor)
+    {
+        $rapor = HeadRaport::findOrFail($id_rapor);
+
+        DB::transaction(function () use ($rapor) {
+            $blokIds = DB::table('body_raport')
+                ->where('id_rapor', $rapor->id_rapor)
+                ->pluck('id_blok');
+
+            if ($blokIds->isNotEmpty()) {
+                DB::table('komentar_rapor')->whereIn('id_blok', $blokIds)->delete();
+            }
+
+            DB::table('riwayat_perubahan')->where('id_rapor', $rapor->id_rapor)->delete();
+            DB::table('body_raport')->where('id_rapor', $rapor->id_rapor)->delete();
+            $rapor->delete();
+        });
+
+        return redirect()->route('admin.rapor.index')->with('success', 'Rapor berhasil dihapus.');
+    }
+
     public function bukaUlang(Request $request, $id_rapor)
     {
         $request->validate([

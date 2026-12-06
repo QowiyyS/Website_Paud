@@ -84,10 +84,19 @@
                                     {{ str_replace('_', ' ', $r->status_rapor) }}
                                 </span>
                             </td>
-                            <td class="px-5 py-3.5 text-right">
-                                <a href="{{ route('admin.rapor.show', $r->id_rapor) }}" class="rounded-lg bg-blue-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-blue-950 transition">
-                                    Periksa & Sahkan
-                                </a>
+                            <td class="px-5 py-3.5">
+                                <div class="flex justify-end gap-2">
+                                    <a href="{{ route('admin.rapor.show', $r->id_rapor) }}" class="rounded-lg bg-blue-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-blue-950 transition">
+                                        Periksa & Sahkan
+                                    </a>
+                                    <form action="{{ route('admin.rapor.destroy', $r->id_rapor) }}" method="POST" onsubmit="return confirm('Hapus rapor {{ addslashes($r->anak->nama_anak ?? '-') }}? Isi rapor dan riwayat terkait ikut dihapus.');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 transition">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty

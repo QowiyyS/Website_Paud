@@ -117,14 +117,12 @@
                             {{ $blok->judul_bagian ?? ucfirst($blok->jenis_bagian) }}
                         </h4>
                     </div>
-                    @if($blok->jenis_bagian === 'narasi')
-                        <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line pl-8">
-                            {{ $blok->isi_narasi }}
-                        </p>
-                    @else
-                        <p class="text-xs text-slate-500 pl-8">
-                            Lampiran: {{ $blok->lokasi_file }} {{ $blok->caption ? '• ' . $blok->caption : '' }}
-                        </p>
+                                        @if($blok->isi_narasi)
+                        <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line pl-8">{{ $blok->isi_narasi }}</p>
+                    @endif
+                    @if($blok->lokasi_file)
+                        <img src="{{ asset('storage/' . $blok->lokasi_file) }}" alt="Dokumentasi {{ $blok->judul_bagian }}" class="mt-3 ml-8 max-h-56 rounded-xl object-contain">
+                        @if($blok->caption)<p class="ml-8 mt-1 text-[11px] italic text-slate-500">{{ $blok->caption }}</p>@endif
                     @endif
                 </div>
             @empty

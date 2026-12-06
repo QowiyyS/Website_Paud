@@ -1,165 +1,57 @@
 @extends('layouts.panel')
-
 @section('title', 'Input Rapor Baru | PAUD Haqqul Yaqin')
 @section('page-title', 'Input Rapor Baru')
-@section('page-subtitle', 'Buat laporan perkembangan anak triwulan')
-
+@section('page-subtitle', 'Isi rapor sesuai perkembangan setiap anak')
 @section('panel-content')
-
-    <div class="mx-auto max-w-4xl">
-
-        @if(session('error'))
-            <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-                {{ session('error') }}
-            </div>
-        @endif
-
-        <form action="{{ route('rapor.store') }}" method="POST" class="space-y-6">
-            @csrf
-
-            <!-- PILIH SISWA & PERIODE TRIWULAN -->
-            <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
-                <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-orange-600">Identitas</p>
-                <h2 class="mb-4 text-lg font-bold text-slate-900">Anak didik dan periode</h2>
-
-                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div>
-                        <label for="id_anak" class="block text-xs font-extrabold uppercase tracking-wider text-orange-600 mb-2">
-                            Pilih Anak Didik:
-                        </label>
-                        <select name="id_anak" id="id_anak" required class="w-full rounded-2xl border-2 border-orange-200/80 bg-[#FFF8ED]/50 p-3.5 text-xs font-bold text-blue-950 focus:outline-none focus:ring-2 focus:ring-orange-300">
-                            <option value="">-- Pilih Siswa --</option>
-                            @foreach($anaks as $anak)
-                                <option value="{{ $anak->id_anak }}" {{ old('id_anak', $selectedAnak) == $anak->id_anak ? 'selected' : '' }}>
-                                    {{ $anak->nama_anak }} (NIS: {{ $anak->nis }} - {{ $anak->kelompok }})
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="id_periode" class="block text-xs font-extrabold uppercase tracking-wider text-orange-600 mb-2">
-                            Periode Triwulan:
-                        </label>
-                        <select name="id_periode" id="id_periode" required class="w-full rounded-2xl border-2 border-orange-200/80 bg-[#FFF8ED]/50 p-3.5 text-xs font-bold text-blue-950 focus:outline-none focus:ring-2 focus:ring-orange-300">
-                            <option value="">-- Pilih Periode Triwulan --</option>
-                            @foreach($periodes as $p)
-                                <option value="{{ $p->id_periode }}" {{ old('id_periode') == $p->id_periode ? 'selected' : '' }}>
-                                    {{ $p->nama_periode }} (T.A {{ $p->tahun_ajaran }})
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ASPEK 1: NILAI AGAMA -->
-            <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
-                <div class="flex items-center gap-3 border-b-2 border-orange-100 pb-3 mb-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-xs font-black text-white shadow-sm">1</span>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-blue-950">Nilai Agama dan Budi Pekerti</h3>
-                        <p class="text-[11px] text-slate-500 font-semibold">Pengenalan doa, ibadah harian, adab sopan santun, dan kasih sayang sesama ciptaan.</p>
-                    </div>
-                </div>
-                <textarea
-                    name="narasi[1]"
-                    rows="3"
-                    required
-                    placeholder="Contoh: Menunjukkan kemampuan mengenal doa sehari-hari, menirukan gerakan salat, dan bersikap santun..."
-                    class="w-full rounded-2xl border-2 border-orange-200/80 bg-[#FFF8ED]/40 p-4 text-xs font-medium text-slate-800 focus:border-orange-400 focus:ring-2 focus:ring-orange-200 focus:outline-none transition leading-relaxed">{{ old('narasi.1') }}</textarea>
-            </div>
-
-            <!-- ASPEK 2: JATI DIRI -->
-            <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
-                <div class="flex items-center gap-3 border-b-2 border-orange-100 pb-3 mb-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-xs font-black text-white shadow-sm">2</span>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-blue-950">Jati Diri (Fisik Motorik & Sosial-Emosional)</h3>
-                        <p class="text-[11px] text-slate-500 font-semibold">Kemandirian, kemampuan berbagi, motorik kasar & halus, serta ekspresi emosi anak.</p>
-                    </div>
-                </div>
-                <textarea
-                    name="narasi[2]"
-                    rows="3"
-                    required
-                    placeholder="Contoh: Mampu mengontrol gerakan motorik kasar, aktif bergerak saat senam ceria, dan mampu berbagi dengan teman..."
-                    class="w-full rounded-2xl border-2 border-orange-200/80 bg-[#FFF8ED]/40 p-4 text-xs font-medium text-slate-800 focus:border-orange-400 focus:ring-2 focus:ring-orange-200 focus:outline-none transition leading-relaxed">{{ old('narasi.2') }}</textarea>
-            </div>
-
-            <!-- ASPEK 3: LITERASI & SAINS -->
-            <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
-                <div class="flex items-center gap-3 border-b-2 border-orange-100 pb-3 mb-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-xs font-black text-white shadow-sm">3</span>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-blue-950">Dasar Literasi, Sains & Seni</h3>
-                        <p class="text-[11px] text-slate-500 font-semibold">Kosakata, eksplorasi alam, rasa ingin tahu, mewarnai, serta bernyanyi gembira.</p>
-                    </div>
-                </div>
-                <textarea
-                    name="narasi[3]"
-                    rows="3"
-                    required
-                    placeholder="Contoh: Mengenal simbol huruf dan angka sederhana, senang mendengarkan dongeng, dan mengeksplorasi warna..."
-                    class="w-full rounded-2xl border-2 border-orange-200/80 bg-[#FFF8ED]/40 p-4 text-xs font-medium text-slate-800 focus:border-orange-400 focus:ring-2 focus:ring-orange-200 focus:outline-none transition leading-relaxed">{{ old('narasi.3') }}</textarea>
-            </div>
-
-            <!-- ASPEK 4: CATATAN GURU -->
-            <div class="rounded-[2.5rem] bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
-                <div class="flex items-center gap-3 border-b-2 border-orange-100 pb-3 mb-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-xs font-black text-white shadow-sm">4</span>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-blue-950">Catatan & Saran Perkembangan Pendidik</h3>
-                        <p class="text-[11px] text-slate-500 font-semibold">Pesan kasih sayang dan rekomendasi kegiatan stimulasi di rumah bagi orang tua.</p>
-                    </div>
-                </div>
-                <textarea
-                    name="narasi[4]"
-                    rows="3"
-                    required
-                    placeholder="Contoh: Ananda berkembang dengan sangat baik di triwulan ini. Mohon terus didukung kebiasaan membaca buku di rumah..."
-                    class="w-full rounded-2xl border-2 border-orange-200/80 bg-[#FFF8ED]/40 p-4 text-xs font-medium text-slate-800 focus:border-orange-400 focus:ring-2 focus:ring-orange-200 focus:outline-none transition leading-relaxed">{{ old('narasi.4') }}</textarea>
-            </div>
-
-            <!-- TOMBOL AKSI -->
-            <div class="rounded-[2.5rem] bg-white p-6 shadow-sm ring-1 ring-orange-200/80">
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <a href="{{ route('rapor.index') }}" class="text-sm text-slate-500 hover:text-slate-800">
-                        Batal
-                    </a>
-
-                    <div class="flex flex-wrap items-center justify-end gap-3 w-full sm:w-auto">
-                        <button
-                            type="submit"
-                            name="aksi"
-                            value="draf"
-                            class="rounded-full bg-slate-100 px-5 py-3 text-xs font-bold text-slate-700 hover:bg-slate-200 active:scale-95 transition cursor-pointer">
-                            Simpan Sebagai Draf
-                        </button>
-
-                        <button
-                            type="submit"
-                            name="aksi"
-                            value="ajukan"
-                            class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition cursor-pointer">
-                            Ajukan ke Kepala Sekolah
-                        </button>
-
-                        @if(auth()->user()->isAdmin())
-                            <button
-                                type="submit"
-                                name="aksi"
-                                value="terbitkan"
-                                class="rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 transition cursor-pointer">
-                                Terbitkan Langsung
-                            </button>
-                        @endif
-                    </div>
-                </div>
-            </div>
-
-        </form>
-
-    </div>
-
+<div class="mx-auto max-w-5xl">
+@if(session('success'))<div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ session('success') }}</div>@endif
+@if(session('error'))<div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{{ session('error') }}</div>@endif
+@if($errors->any())<div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"><p class="font-bold">Form belum dapat disimpan:</p><ul class="mt-1 list-disc pl-5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+<form action="{{ route('rapor.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">@csrf
+<section class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><p class="text-xs font-black uppercase text-orange-600">Identitas</p><h2 class="mt-1 text-lg font-black text-blue-950">Anak didik dan periode</h2><div class="mt-5 grid gap-5 sm:grid-cols-2"><div><label class="mb-2 block text-xs font-black uppercase text-orange-600">Pilih Anak Didik</label><select name="id_anak" required class="w-full rounded-xl border-2 border-orange-200 p-3 text-xs font-bold"><option value="">-- Pilih Siswa --</option>@foreach($anaks as $anak)<option value="{{ $anak->id_anak }}" {{ old('id_anak', $selectedAnak) == $anak->id_anak ? 'selected' : '' }}>{{ $anak->nama_anak }} (NIS: {{ $anak->nis }} - {{ $anak->kelompok }})</option>@endforeach</select></div><div><label class="mb-2 block text-xs font-black uppercase text-orange-600">Periode Triwulan</label><select name="id_periode" required class="w-full rounded-xl border-2 border-orange-200 p-3 text-xs font-bold"><option value="">-- Pilih Periode --</option>@foreach($periodes as $p)<option value="{{ $p->id_periode }}">{{ $p->nama_periode }} (T.A {{ $p->tahun_ajaran }})</option>@endforeach</select></div></div></section>
+<section data-rapor-section="lingkup" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex items-center justify-between gap-3"><div><h2 class="text-lg font-black text-blue-950">A. Lingkup Perkembangan</h2><p class="text-xs text-slate-500">Guru menambah aspek sendiri.</p></div><div class="flex gap-2"><button type="button" id="tambah-aspek" class="inline-flex items-center gap-1 rounded-lg bg-orange-500 px-3 py-1.5 text-[11px] font-black text-white"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 4a1 1 0 0 1 1 1v4h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H5a1 1 0 1 1 0-2h4V5a1 1 0 0 1 1-1Z"/></svg>Tambah Aspek</button><button type="button" data-remove-section class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2 py-1.5 text-[11px] font-black text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Zm1.5 4.5a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Zm3 0a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Z"/></svg>Hapus Bagian</button></div></div><div id="aspek-list" class="mt-5 space-y-4"></div><p id="aspek-kosong" class="rounded-xl border border-dashed border-orange-200 p-5 text-center text-xs text-slate-500">Belum ada aspek.</p></section>
+<section data-rapor-section="agama" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex items-center justify-between"><h2 class="text-lg font-black text-blue-950">B. Perkembangan Agama</h2><div class="flex items-center gap-1"><button type="button" data-remove-section class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2 py-1.5 text-[11px] font-black text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Zm1.5 4.5a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Zm3 0a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Z"/></svg>Hapus Bagian</button></div></div><p class="mt-1 text-xs text-slate-500">Kriteria yang dipakai wajib diberi satu centang sebelum rapor diajukan atau diterbitkan.</p><div id="agama-tabel" class="mt-5 space-y-6"></div><p class="mt-5 rounded-xl bg-white p-4 text-xs leading-6"><b>Keterangan:</b> Mumtaz (Istimewa): 90–100 · Jayyid Jiddan (Sangat Baik): 80–89 · Jayyid (Baik): 70–79 · Maqbul (Cukup): 60–69</p></section>
+<section data-rapor-section="karakter" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex items-center justify-between"><h2 data-section-title class="text-lg font-black text-blue-950">C. Karakter</h2><div class="flex gap-2"><button type="button" data-table-add="karakter" class="rounded-xl bg-orange-500 px-3 py-2 text-xs font-black text-white">+ Tambah Baris</button><button type="button" data-remove-section class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2 py-1.5 text-[11px] font-black text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Zm1.5 4.5a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Zm3 0a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Z"/></svg>Hapus Bagian</button></div></div><div class="mt-4 overflow-x-auto"><table class="w-full border-collapse text-xs"><thead class="font-bold"><tr><th rowspan="2" class="border border-black p-2">No.</th><th rowspan="2" class="border border-black p-2 text-left">Bidang Perkembangan Karakter</th><th colspan="3" class="border border-black p-2">Capaian Perkembangan Anak</th><th rowspan="2" class="border border-black p-2">Aksi</th></tr><tr><th class="border border-black p-2">MM</th><th class="border border-black p-2">C</th><th class="border border-black p-2">M</th></tr></thead><tbody id="karakter-rows">@foreach(['Mandiri, Disiplin, dan Tanggung Jawab','Dermawan, Suka Menolong, dan Kerjasama','Percaya Diri, Kreatif, dan Pantang Menyerah','Pemimpin yang Baik dan Adil','Kebersihan, Kerapihan, dan Keamanan'] as $i=>$item)<tr><td class="border border-black p-2 text-center">{{ $i + 1 }}</td><td class="border border-black p-2"><input name="karakter[{{ $i + 1 }}][item]" value="{{ $item }}" required class="w-full rounded border border-orange-200 p-2 text-xs"></td>@foreach(['MM','C','M'] as $nilai)<td class="border border-black p-2 text-center"><input type="radio" name="karakter[{{ $i + 1 }}][nilai]" value="{{ $nilai }}"></td>@endforeach<td class="border border-black p-2 text-center"><button type="button" class="hapus-table-row inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white">Hapus</button></td></tr>@endforeach</tbody></table></div><p class="mt-3 text-xs">Keterangan: MM = Mulai Muncul · C = Cakap · M = Mahir</p></section>
+<section data-rapor-section="tumbuh" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex items-center justify-between"><h2 data-section-title class="text-lg font-black text-blue-950">D. Tumbuh Kembang Anak</h2><div class="flex gap-2"><button type="button" data-table-add="tumbuh" class="rounded-xl bg-orange-500 px-3 py-2 text-xs font-black text-white">+ Tambah Baris</button><button type="button" data-remove-section class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2 py-1.5 text-[11px] font-black text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Zm1.5 4.5a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Zm3 0a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Z"/></svg>Hapus Bagian</button></div></div><div class="mt-4 overflow-x-auto"><table class="w-full border-collapse text-xs"><thead class="font-bold"><tr><th rowspan="2" class="border border-black p-2">No.</th><th rowspan="2" class="border border-black p-2 text-left">Keadaan<br>Tumbuh Kembang</th><th colspan="3" class="border border-black p-2">Penilaian</th><th rowspan="2" class="border border-black p-2">Aksi</th></tr><tr><th class="border border-black p-2">Baik</th><th class="border border-black p-2">Cukup</th><th class="border border-black p-2">Kurang</th></tr></thead><tbody id="tumbuh-rows">@foreach(['Tinggi Badan','Berat Badan','Lingkar Kepala','Lingkar Lengan'] as $i=>$item)<tr><td class="border border-black p-2 text-center">{{ $i + 1 }}</td><td class="border border-black p-2"><input name="tumbuh_kembang[{{ $i + 1 }}][item]" value="{{ $item }}" required class="w-full rounded border border-orange-200 p-2 text-xs"></td>@foreach(['Baik','Cukup','Kurang'] as $nilai)<td class="border border-black p-2 text-center"><input type="radio" name="tumbuh_kembang[{{ $i + 1 }}][nilai]" value="{{ $nilai }}"></td>@endforeach<td class="border border-black p-2 text-center"><button type="button" class="hapus-table-row inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white">Hapus</button></td></tr>@endforeach</tbody></table></div><p class="mt-3 text-xs">Keterangan: Baik · Cukup · Kurang</p></section>
+<section data-rapor-section="refleksi-guru" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex items-center justify-between"><h2 class="text-lg font-black text-blue-950">E. Refleksi Guru</h2><button type="button" data-remove-section class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2 py-1.5 text-[11px] font-black text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Zm1.5 4.5a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Zm3 0a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Z"/></svg>Hapus Bagian</button></div><textarea name="refleksi_guru" rows="5" class="mt-4 w-full rounded-xl border-2 border-orange-200 p-4 text-sm"></textarea></section>
+<section data-rapor-section="refleksi-orang-tua" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex items-center justify-between"><h2 class="text-lg font-black text-blue-950">F. Refleksi Orang Tua</h2><button type="button" data-remove-section class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2 py-1.5 text-[11px] font-black text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Zm1.5 4.5a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Zm3 0a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Z"/></svg>Hapus Bagian</button></div><textarea name="refleksi_orang_tua" rows="5" class="mt-4 w-full rounded-xl border-2 border-orange-200 p-4 text-sm"></textarea></section>
+<section data-rapor-section="kehadiran" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex items-center justify-between"><h2 class="text-lg font-black text-blue-950">G. Kehadiran</h2><button type="button" data-remove-section class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2 py-1.5 text-[11px] font-black text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Zm1.5 4.5a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Zm3 0a1 1 0 0 0-1 1v5a1 1 0 1 0 2 0v-5a1 1 0 0 0-1-1Z"/></svg>Hapus Bagian</button></div><div class="mt-4 grid gap-3 sm:grid-cols-3">@foreach(['sakit'=>'Sakit','izin'=>'Izin','tanpa_keterangan'=>'Tanpa Keterangan'] as $key=>$label)<label class="text-xs font-bold">{{ $label }}<input type="number" min="0" name="kehadiran[{{ $key }}]" value="0" class="mt-1 w-full rounded-xl border border-orange-200 p-3"></label>@endforeach</div></section>
+<div id="poin-tambahan-list" class="space-y-6"></div><div class="flex justify-end"><button type="button" data-add-custom class="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-black text-white"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 4a1 1 0 0 1 1 1v4h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H5a1 1 0 1 1 0-2h4V5a1 1 0 0 1 1-1Z"/></svg>Tambah Poin Penilaian</button></div><div class="flex flex-wrap justify-end gap-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><a href="{{ route('rapor.index') }}" class="rounded-xl px-5 py-3 text-xs font-bold text-slate-500">Batal</a><button name="aksi" value="draf" class="rounded-xl bg-slate-100 px-5 py-3 text-xs font-black">Simpan Draf</button>@if(!auth()->user()->isAdmin())<button name="aksi" value="ajukan" class="rounded-xl bg-blue-700 px-5 py-3 text-xs font-black text-white">Ajukan ke Kepala Sekolah</button>@endif @if(auth()->user()->isAdmin())<button name="aksi" value="terbitkan" class="rounded-xl bg-emerald-600 px-5 py-3 text-xs font-black text-white">Terbitkan Langsung</button>@endif</div>
+</form></div>
 @endsection
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => { let aspek=0, rowId=0; const levels=['Mumtaz','Jayyid Jiddan','Jayyid','Maqbul'], root=document.getElementById('agama-tabel'); const groups={Tilawati:['Jilid PAUD'], 'Doa Harian':['Asmaul Husna (1-20)','Do’a Melancar Ilmu','Do’a Kedua Orangtua','Do’a Kebaikan Dunia & Akhirat','Do’a Sebelum Makan','Do’a Setelah Makan','Do’a Sebelum Tidur','Do’a Bangun Tidur'],'Surat Pendek':['Al-Fatihah','An-Naas','Al-Falaq','Al-Ikhlas']}; const row=(group,item='',displayNo=null)=>{const i=++rowId;return `<tr><td class="border border-black p-2 text-center">${displayNo ?? i}</td><td class="border border-black p-2"><input type="hidden" name="agama[${i}][kelompok]" value="${group}"><input required name="agama[${i}][item]" value="${item}" class="w-full rounded border border-orange-200 px-2 py-1 text-xs"></td>${levels.map(x=>`<td class="border border-black p-2 text-center"><input type="radio" name="agama[${i}][nilai]" value="${x}" class="h-4 w-4 accent-orange-500"></td>`).join('')}<td class="border border-black p-2 text-center"><button type="button" class="hapus-row inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Z"/></svg>Hapus</button></td></tr>`}; Object.entries(groups).forEach(([group,items],n)=>{const id='agama-'+n;root.insertAdjacentHTML('beforeend',`<div data-group="${group}"><div class="mb-2 flex items-center justify-between gap-2"><h3 class="text-sm font-black">${n+1}. ${group}</h3><button type="button" data-add="${id}" class="rounded-lg border border-orange-300 px-3 py-1 text-xs font-bold text-orange-700">+ Tambah Baris</button><div class="hidden"><button type="button" data-remove-table class="inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2-2V7H3V5h3l1-2Z"/></svg>Hapus Tabel</button></div></div><div class="overflow-x-auto"><table id="${id}" class="w-full border-collapse text-xs"><thead class="font-bold"><tr class="bg-white"><th rowspan="2" class="border border-black p-2">No.</th><th rowspan="2" class="border border-black p-2 text-left">${group==='Tilawati'?'Tilawati':group==='Doa Harian'?'Hafalan Doa':'Hafalan Surat'}</th><th colspan="4" class="border border-black p-2">Penilaian</th><th rowspan="2" class="border border-black p-2">Aksi</th></tr><tr class="bg-white">${levels.map(x=>`<th class="border border-black p-2">${x}</th>`).join('')}</tr></thead><tbody>${items.map((x,i)=>row(group,x,i+1)).join('')}</tbody></table></div></div>`)}); const renumberAgama=body=>[...body.children].forEach((tr,index)=>tr.firstElementChild.textContent=index+1);
+    const renumberTables=()=>[...root.querySelectorAll('[data-group]')].forEach((group,index)=>{const title=group.querySelector('h3'); if(title) title.textContent=`${index+1}. ${group.dataset.group}`;});
+    const addTableControls=group=>{const bar=group.querySelector('h3')?.parentElement; if(!bar || bar.querySelector('[data-remove-table]')) return; const button=document.createElement('button'); button.type='button'; button.dataset.removeTable=''; button.className='inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white'; button.innerHTML='<svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Z"/></svg>Hapus Tabel'; bar.querySelector('button[data-add]')?.after(button);};
+    root.onclick=e=>{const add=e.target.closest('[data-add]');if(add){const body=document.querySelector(`#${add.dataset.add} tbody`);body.insertAdjacentHTML('beforeend',row(add.closest('[data-group]').dataset.group, '', body.children.length + 1));}if(e.target.closest('.hapus-row')){const body=e.target.closest('tbody');e.target.closest('tr').remove();renumberAgama(body);}};
+    document.querySelector('[data-add-table]')?.addEventListener('click',()=>{const group=`Tabel Penilaian ${root.children.length+1}`, id=`agama-custom-${Date.now()}`; root.insertAdjacentHTML('beforeend',`<div data-group="${group}"><div class="mb-2 flex items-center justify-between gap-2"><h3 class="text-sm font-black"></h3><div class="flex gap-1"><button type="button" data-add="${id}" class="rounded-lg border border-orange-300 px-3 py-1 text-xs font-bold text-orange-700">+ Tambah Baris</button><button type="button" data-remove-table class="inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Z"/></svg>Hapus Tabel</button></div></div><div class="overflow-x-auto"><table id="${id}" class="w-full border-collapse text-xs"><thead class="font-bold"><tr class="bg-white"><th rowspan="2" class="border border-black p-2">No.</th><th rowspan="2" class="border border-black p-2 text-left">${group==='Tilawati'?'Tilawati':group==='Doa Harian'?'Hafalan Doa':'Hafalan Surat'}</th><th colspan="4" class="border border-black p-2">Penilaian</th><th rowspan="2" class="border border-black p-2">Aksi</th></tr><tr class="bg-white">${levels.map(x=>`<th class="border border-black p-2">${x}</th>`).join('')}</tr></thead><tbody>${row(group,'',1)}</tbody></table></div></div>`);renumberTables();});
+    root.addEventListener('click',e=>{if(e.target.closest('[data-remove-table]')){e.target.closest('[data-group]').remove();renumberTables();}});
+    const tableRow=(type,i,item='')=>{const values=type==='karakter'?['MM','C','M']:['Baik','Cukup','Kurang']; const name=type==='karakter'?'karakter':'tumbuh_kembang'; return `<tr><td class="border border-black p-2 text-center">${i}</td><td class="border border-black p-2"><input name="${name}[${i}][item]" value="${item}" required class="w-full rounded border border-orange-200 p-2 text-xs"></td>${values.map(v=>`<td class="border border-black p-2 text-center"><input type="radio" name="${name}[${i}][nilai]" value="${v}"></td>`).join('')}<td class="border border-black p-2 text-center"><button type="button" class="hapus-table-row inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-red-700"><svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3h6l1 2h3v2h-1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7H3V5h3l1-2Z"/></svg>Hapus</button></td></tr>`};
+    const fillTable=(id,type,items)=>{const body=document.getElementById(id); items.forEach((item,i)=>body.insertAdjacentHTML('beforeend',tableRow(type,i+1,item)));};
+    // baris bawaan karakter dirender Blade
+    // baris bawaan tumbuh kembang dirender Blade
+    const refreshSections=()=>{document.querySelectorAll('form [data-rapor-section]').forEach((section,index)=>{const heading=section.querySelector('h2'); if(!heading) return; const base=section.dataset.raporSection==='custom'?'':heading.textContent.replace(/^[A-Z]\.\s*/, ''); heading.textContent=String.fromCharCode(65+index)+'.'+(base?' '+base:'');});};
+    const arrow=(direction,label)=>`<button type="button" data-move="${direction}" aria-label="${label}" title="${label}" class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-xs font-black text-white hover:bg-blue-700">${direction==='up'?'↑':'↓'}</button>`;
+    document.querySelectorAll('form > section[data-rapor-section]').forEach(section=>{
+        const header=section.firstElementChild;
+        if(!header || header.querySelector('[data-section-arrows]')) return;
+        const toolbar=header.querySelector('div:last-child');
+        if(!toolbar) return;
+        toolbar.dataset.sectionArrows='';
+        toolbar.classList.add('flex','items-center','gap-1');
+        toolbar.insertAdjacentHTML('beforeend',arrow('up','Pindah ke atas')+arrow('down','Pindah ke bawah'));
+    });
+    const aspekList=document.getElementById('poin-tambahan-list');
+    document.querySelector('[data-add-custom]')?.addEventListener('click',()=>{const i=++aspek; document.getElementById('aspek-kosong').classList.add('hidden'); aspekList.classList.remove('hidden'); const huruf=String.fromCharCode(65+document.querySelectorAll('form [data-rapor-section]').length); aspekList.insertAdjacentHTML('beforeend',`<article data-rapor-section="custom" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200/80"><div class="flex flex-wrap gap-2"><h2 data-custom-title class="text-lg font-black text-blue-950">${huruf}.</h2><input required name="judul[${i}]" placeholder="Judul poin penilaian" class="flex-1 rounded-xl border border-orange-200 p-3 text-sm font-bold"><select name="tipe[${i}]" data-custom-type class="rounded-xl border border-orange-200 p-2 text-xs font-bold"><option value="narasi">Uraian saja</option><option value="dokumentasi">Uraian + Dokumentasi</option><option value="tabel">Tabel Penilaian</option></select><button type="button" data-remove-custom class="rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white">Hapus</button></div><textarea required name="narasi[${i}]" rows="4" placeholder="Uraian poin penilaian" class="mt-3 w-full rounded-xl border border-orange-200 p-3 text-sm" data-custom-narrative></textarea><div data-custom-extra class="mt-3 hidden grid gap-2 sm:grid-cols-2"><input type="file" name="foto[${i}]" accept="image/jpeg,image/png,image/webp" class="rounded-xl border border-orange-200 p-2 text-xs"><input name="caption[${i}]" placeholder="Keterangan dokumentasi" class="rounded-xl border border-orange-200 p-3 text-xs"></div><div data-custom-table class="mt-3 hidden"><div class="flex flex-wrap items-end gap-2"><label class="text-xs font-bold">Baris<input type="number" min="1" max="20" value="3" data-table-rows class="mt-1 block w-20 rounded-lg border border-orange-200 p-2"></label><label class="text-xs font-bold">Kolom<input type="number" min="1" max="10" value="3" data-table-cols class="mt-1 block w-20 rounded-lg border border-orange-200 p-2"></label><button type="button" data-build-table class="rounded-lg bg-orange-500 px-3 py-2 text-xs font-black text-white">Buat Tabel</button></div><div data-table-grid class="mt-3 overflow-x-auto"></div><textarea name="tabel[${i}]" data-table-value class="hidden"></textarea></div></article>`);});
+    document.addEventListener('change',e=>{if(e.target.matches('[data-custom-type]')){const card=e.target.closest('article'), doc=card.querySelector('[data-custom-extra]'), table=card.querySelector('[data-custom-table]'); doc.classList.toggle('hidden',e.target.value!=='dokumentasi'); table.classList.toggle('hidden',e.target.value!=='tabel'); const narrative=card.querySelector('[data-custom-narrative]'); narrative.classList.toggle('hidden',e.target.value==='tabel'); narrative.required=e.target.value!=='tabel';}});
+     document.addEventListener('click',e=>{if(e.target.matches('[data-custom-delete-row]'))e.target.closest('[data-custom-row]').remove(); if(e.target.matches('[data-build-table]')){const box=e.target.closest('[data-custom-table]'), rows=+box.querySelector('[data-table-rows]').value, cols=+box.querySelector('[data-table-cols]').value, grid=box.querySelector('[data-table-grid]'), output=box.querySelector('[data-table-value]'); let html='<table class="w-full table-auto border-collapse border border-black text-xs"><tbody>'; for(let r=0;r<rows;r++){html+='<tr data-custom-row>'; for(let c=0;c<cols;c++)html+='<td class="border border-black p-1"><input data-cell class="w-full min-w-24 border border-orange-200 p-2 '+(r===0?'font-bold':'')+'" placeholder="'+(r===0?'Judul kolom':'Isi baris')+'"></td>'; html+='<td class="w-16 border border-black p-1 text-center"><button type="button" data-custom-delete-row class="rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white">Hapus</button></td></tr>';} grid.innerHTML=html+'</tbody></table>'; const sync=()=>output.value=[...grid.querySelectorAll('[data-custom-row]')].map(row=>[...row.querySelectorAll('[data-cell]')].map(input=>input.value).join(' | ')).join('\n'); grid.addEventListener('input',sync); sync();}});
+    const renumberRows=body=>[...body.children].forEach((row,index)=>{row.firstElementChild.textContent=index+1;});
+    document.querySelectorAll('[data-table-add]').forEach(button=>button.onclick=()=>{const type=button.dataset.tableAdd, body=document.getElementById(type==='karakter'?'karakter-rows':'tumbuh-rows'); body.insertAdjacentHTML('beforeend',tableRow(type,body.children.length+1));});
+    document.addEventListener('click',e=>{const move=e.target.closest('[data-move]'); if(move){const section=move.closest('[data-rapor-section]'); const sibling=move.dataset.move==='up'?section.previousElementSibling:section.nextElementSibling; if(sibling?.matches('[data-rapor-section]')){if(move.dataset.move==='up') section.parentElement.insertBefore(section,sibling); else section.parentElement.insertBefore(sibling,section); refreshSections();}} if(e.target.classList.contains('hapus-table-row')){const body=e.target.closest('tbody');e.target.closest('tr').remove();renumberRows(body);} if(e.target.hasAttribute('data-remove-section')){e.target.closest('[data-rapor-section]').remove();refreshSections();} if(e.target.hasAttribute('data-remove-custom')){e.target.closest('article').remove();}});
+    refreshSections();
+    document.getElementById('tambah-aspek')?.addEventListener('click',()=>{const i=++aspek;document.getElementById('aspek-kosong').classList.add('hidden');document.getElementById('aspek-list').insertAdjacentHTML('beforeend',`<article class="rounded-2xl border border-orange-200 p-4"><div class="flex gap-2"><input required name="judul[${i}]" placeholder="Nama aspek" class="flex-1 rounded-xl border border-orange-200 p-3 text-sm font-bold"><button type="button" data-remove-custom class="inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-red-700">Hapus</button></div><textarea required name="narasi[${i}]" rows="5" placeholder="Uraian poin perkembangan anak" class="mt-3 w-full rounded-xl border border-orange-200 p-3 text-sm"></textarea><div class="mt-3 grid gap-2 sm:grid-cols-2"><input type="file" name="foto[${i}]" accept="image/jpeg,image/png,image/webp" class="rounded-xl border border-orange-200 p-2 text-xs"><input name="caption[${i}]" placeholder="Keterangan dokumentasi" class="rounded-xl border border-orange-200 p-3 text-xs"></div></article>`); refreshSections();});
+    });
+</script>
+@endpush
+

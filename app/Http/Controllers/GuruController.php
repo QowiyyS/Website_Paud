@@ -15,10 +15,17 @@ class GuruController extends Controller
     public function index()
     {
         $guru = Auth::user();
-        $totalSiswa = Anak::count();
-        $raporSaya = HeadRaport::where('dibuat_oleh', $guru->id_pengguna)->count();
-        $daftarSiswa = Anak::orderBy('nama_anak', 'asc')->get();
+        $kelompok = str_contains(strtolower($guru->kode_login . ' ' . $guru->nama_lengkap), 'tata')
+            || in_array(strtolower($guru->kode_login), ['g001', 'guru'])
+            ? 'KB'
+            : 'TK';
 
-        return view('guru.dashboard', compact('guru', 'totalSiswa', 'raporSaya', 'daftarSiswa'));
+        $daftarSiswa = Anak::whereRaw('UPPER(kelompok) LIKE ?', [$kelompok . '%'])
+            ->orderBy('nama_anak', 'asc')
+            ->get();
+        $totalSiswa = $daftarSiswa->count();
+        $raporSaya = HeadRaport::where('dibuat_oleh', $guru->id_pengguna)->count();
+
+        return view('guru.dashboard', compact('guru', 'totalSiswa', 'raporSaya', 'daftarSiswa', 'kelompok'));
     }
 }

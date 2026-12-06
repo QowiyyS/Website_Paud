@@ -50,7 +50,11 @@ class PenggunaSeeder extends Seeder
             ]
         );
 
-        // 3. Buat Akun Wali Murid
+        // Data wali murid dan anak asli dimasukkan melalui menu aplikasi.
+        // Seeder tidak membuat data dummy agar database tetap sesuai data PAUD.
+        return;
+
+        // 3. Data dummy lama dipertahankan di bawah hanya untuk histori kode.
         $wali = Pengguna::firstOrCreate(
             ['kode_login' => 'wali'],
             [

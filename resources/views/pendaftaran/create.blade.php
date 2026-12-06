@@ -10,7 +10,7 @@
         <div class="mx-auto flex max-w-5xl items-center justify-between">
             <a href="{{ route('landing') }}" class="group flex items-center gap-3">
                 <div class="flex items-center gap-1.5 rounded-xl bg-white px-2 py-1.5 shadow-sm ring-1 ring-blue-100">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-9 w-9 scale-150 object-contain">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-9 w-9 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-9 w-9 object-contain">
                 </div>
                 <div>

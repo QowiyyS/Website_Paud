@@ -42,7 +42,7 @@
     <div class="rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm">
         <p class="text-[11px] font-extrabold uppercase tracking-wider text-orange-500">Murid Terdaftar</p>
         <p class="mt-2 text-3xl font-black text-blue-950">{{ $totalSiswa }}</p>
-        <p class="mt-2 border-t border-orange-100 pt-2 text-xs font-medium text-slate-500">Kelompok KB dan TK</p>
+        <p class="mt-2 border-t border-orange-100 pt-2 text-xs font-medium text-slate-500">Kelompok {{ $kelompok }}</p>
     </div>
 
     <div class="rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm">
@@ -62,7 +62,7 @@
     <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-orange-500">Anak Didik</p>
-            <h3 class="text-base font-black text-blue-950">Daftar anak dan input rapor</h3>
+            <h3 class="text-base font-black text-blue-950">Daftar anak {{ $kelompok }} dan input rapor</h3>
         </div>
         <a href="{{ route('rapor.index') }}" class="text-xs font-bold text-orange-700 hover:underline">Lihat semua rapor</a>
     </div>
