@@ -18,7 +18,7 @@
                 <div class="min-w-0">
                     <p class="truncate text-xs font-black tracking-wide text-white leading-tight">PAUD HAQQUL YAQIN</p>
                     <p class="mt-0.5 text-[9px] font-bold tracking-widest text-orange-400">
-                        {{ auth()->user()->isAdmin() ? 'PANEL ADMINISTRASI' : 'PANEL PENDIDIK' }}
+                        {{ auth()->user()->isAdmin() ? 'PANEL ADMINISTRASI' : (auth()->user()->isWali() ? 'PORTAL WALI MURID' : 'PANEL PENDIDIK') }}
                     </p>
                 </div>
             </a>
@@ -40,6 +40,11 @@
                         ['label' => 'Periode Rapor', 'url' => route('admin.periode.index'), 'active' => request()->routeIs('admin.periode.*'), 'badge' => null],
                         ['label' => 'Pengesahan Rapor', 'url' => route('admin.rapor.index'), 'active' => request()->routeIs('admin.rapor.*'), 'badge' => $raporMenungguCount],
                         ['label' => 'Rapor Triwulan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
+                        ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
+                    ];
+                } elseif (auth()->user()->isWali()) {
+                    $menu = [
+                        ['label' => 'Dashboard', 'url' => route('wali.dashboard'), 'active' => request()->routeIs('wali.dashboard'), 'badge' => null],
                         ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
                     ];
                 } else {
@@ -75,7 +80,7 @@
             <div class="mb-3 px-1">
                 <p class="truncate font-bold text-white">{{ auth()->user()->nama_lengkap }}</p>
                 <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-orange-300">
-                    {{ auth()->user()->isAdmin() ? 'Kepala Sekolah' : 'Pendidik' }}
+                    {{ auth()->user()->isAdmin() ? 'Kepala Sekolah' : (auth()->user()->isWali() ? 'Orang Tua / Wali Murid' : 'Pendidik') }}
                 </p>
             </div>
             <form action="{{ route('logout') }}" method="POST">

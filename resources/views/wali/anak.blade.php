@@ -1,43 +1,36 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 
 @section('title', 'Data Ananda | PAUD Haqqul Yaqin')
+@section('page-title', 'Data Ananda')
 
-@section('content')
-<div class="min-h-screen bg-[#FFF8ED] px-4 py-8 sm:px-6">
+@section('panel-content')
+<div class="mx-auto max-w-5xl">
 
-    <main class="mx-auto max-w-4xl">
-
-        <!-- KEMBALI KE PORTAL WALI -->
-        <a href="{{ route('wali.dashboard') }}"
-            class="text-sm font-bold text-blue-700 transition hover:text-orange-600">
-            ← Kembali ke portal wali
-        </a>
+    <!-- KEMBALI KE PORTAL WALI -->
+    <a href="{{ route('wali.dashboard') }}"
+        class="inline-flex items-center gap-1 text-xs font-bold text-blue-700 transition hover:text-orange-600">
+        ← Kembali ke beranda wali
+    </a>
 
 
         <!-- HEADER DATA ANANDA -->
-        <header style="background-color: #245477; color: #FFFFFF;"
-            class="mt-4 rounded-3xl p-6 shadow-lg sm:p-8">
-
-            <p style="color: #FFD19B;"
-                class="text-xs font-bold uppercase tracking-widest">
-                PORTAL WALI MURID
-            </p>
-
-            <h1 style="color: #FFFFFF;"
-                class="mt-2 text-2xl font-black sm:text-3xl">
-                {{ $anak->nama_anak }}
-            </h1>
-
-            <p style="color: #FFFFFF;"
-                class="mt-1 text-sm">
-                NIS {{ $anak->nis }} · Kelompok {{ $anak->kelompok }}
-            </p>
-
-            <p style="color: #FFFFFF;"
-                class="mt-3 max-w-lg text-xs leading-relaxed sm:text-sm">
-                Selamat datang di halaman informasi ananda. Orang tua dapat melihat dan memperbarui data diri serta memantau perkembangan belajar ananda melalui rapor.
-            </p>
-
+        <header class="mt-4 overflow-hidden rounded-[2rem] border-2 border-orange-200/80 bg-white shadow-sm">
+            <div class="flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
+                <div class="flex items-center gap-4">
+                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl {{ $anak->jenis_kelamin === 'L' ? 'bg-blue-100' : 'bg-orange-100' }} text-3xl">
+                        {{ $anak->jenis_kelamin === 'L' ? '👦' : '👧' }}
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-orange-500">Profil Ananda</p>
+                        <h1 class="mt-1 text-2xl font-black text-blue-950 sm:text-3xl">{{ $anak->nama_anak }}</h1>
+                        <p class="mt-1 text-xs font-medium text-slate-500">NIS {{ $anak->nis }} · Kelompok {{ $anak->kelompok }}</p>
+                    </div>
+                </div>
+                <div class="rounded-xl bg-blue-50 px-4 py-3 text-xs text-blue-900 sm:max-w-xs">
+                    <p class="font-black">Kelola informasi ananda</p>
+                    <p class="mt-1 leading-5 text-blue-700">Lihat rapor atau perbarui data yang perlu dilengkapi.</p>
+                </div>
+            </div>
         </header>
 
 
@@ -56,92 +49,26 @@
         @endif
 
 
-        <!-- NAVIGASI INFORMASI ANANDA -->
-        <section class="mt-7">
-
-            <div class="mb-4">
-                <h2 class="text-lg font-black text-blue-950 sm:text-xl">
-                    Jelajahi Informasi Ananda
-                </h2>
-
-                <p class="mt-1 text-sm text-slate-600">
-                    Pilih bagian yang ingin Anda lihat.
-                </p>
-            </div>
-
-            <div class="grid gap-4 sm:grid-cols-2">
-
-                <!-- KARTU DATA DIRI -->
-                <a href="#data-diri"
-                    class="group rounded-2xl border border-orange-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-400 hover:shadow-md">
-
-                    <div class="flex items-start justify-between">
-
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-2xl">
-                            👤
-                        </div>
-
-                        <span class="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-bold text-orange-700">
-                            Dapat diperbarui
-                        </span>
-
-                    </div>
-
-                    <h3 class="mt-4 font-black text-blue-950">
-                        Data Diri Ananda
-                    </h3>
-
-                    <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                        Lihat dan perbarui informasi identitas, kesehatan, serta data orang tua atau wali.
-                    </p>
-
-                    <div class="mt-4 flex items-center gap-1 text-xs font-bold text-orange-600 transition group-hover:gap-2">
-                        Lihat Data Diri
-                        <span>→</span>
-                    </div>
-
-                </a>
-
-
-                <!-- KARTU RAPOR -->
-                <a href="#rapor"
-                    class="group rounded-2xl border border-blue-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-md">
-
-                    <div class="flex items-start justify-between">
-
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
-                            📚
-                        </div>
-
-                        <span class="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-bold text-blue-700">
-                            Informasi akademik
-                        </span>
-
-                    </div>
-
-                    <h3 class="mt-4 font-black text-blue-950">
-                        Rapor Ananda
-                    </h3>
-
-                    <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                        Lihat hasil perkembangan dan pembelajaran ananda berdasarkan rapor yang diterbitkan sekolah.
-                    </p>
-
-                    <div class="mt-4 flex items-center gap-1 text-xs font-bold text-blue-700 transition group-hover:gap-2">
-                        Lihat Rapor
-                        <span>→</span>
-                    </div>
-
-                </a>
-
-            </div>
-
+        <!-- AKSI UTAMA -->
+        <section class="mt-6 grid gap-4 sm:grid-cols-2">
+            <a href="#rapor" class="group rounded-2xl border-2 border-blue-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
+                <div class="flex items-center justify-between"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl">📄</span><span class="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-bold text-blue-700">Lihat sekarang</span></div>
+                <h2 class="mt-4 text-lg font-black text-blue-950">Rapor Ananda</h2>
+                <p class="mt-1 text-xs leading-6 text-slate-500">Lihat rapor yang sudah diterbitkan sekolah dan buka untuk dicetak.</p>
+                <span class="mt-4 inline-flex text-xs font-black text-blue-700 group-hover:gap-1">Buka Rapor <span class="ml-1">→</span></span>
+            </a>
+            <a href="#data-diri" class="group rounded-2xl border-2 border-orange-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-md">
+                <div class="flex items-center justify-between"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-xl">👤</span><span class="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-bold text-orange-700">Dapat diedit</span></div>
+                <h2 class="mt-4 text-lg font-black text-blue-950">Data Ananda</h2>
+                <p class="mt-1 text-xs leading-6 text-slate-500">Periksa dan lengkapi informasi anak, kesehatan, serta data orang tua.</p>
+                <span class="mt-4 inline-flex text-xs font-black text-orange-700">Edit Data <span class="ml-1">→</span></span>
+            </a>
         </section>
 
 
         <!-- BAGIAN DATA DIRI -->
         <section id="data-diri"
-            class="mt-8 scroll-mt-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-orange-200 sm:p-8">
+            class="mt-6 scroll-mt-6 rounded-[2rem] border border-orange-200/80 bg-white p-6 shadow-sm sm:p-8">
 
             <!-- JUDUL DATA DIRI -->
             <div class="mb-6 border-b border-orange-100 pb-4">
@@ -428,7 +355,7 @@
 
         <!-- BAGIAN RAPOR ANANDA -->
         <section id="rapor"
-            class="mt-8 scroll-mt-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-blue-200 sm:p-8">
+            class="mt-6 scroll-mt-6 rounded-[2rem] border border-blue-200/80 bg-white p-6 shadow-sm sm:p-8">
 
             <!-- JUDUL RAPOR -->
             <div class="mb-6 border-b border-blue-100 pb-4">

@@ -60,7 +60,7 @@
 
             <div>
                 <span class="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-orange-700">Portal Masuk Akun</span>
-                <h2 class="mt-3 text-2xl font-black tracking-tight text-blue-950 sm:text-3xl">Selamat Datang Kembali</h2>
+                <h2 class="mt-3 text-2xl font-black tracking-tight text-blue-950 sm:text-3xl">Selamat Datang</h2>
                 <p class="mt-1.5 text-xs leading-relaxed text-slate-500 sm:text-sm">Masukkan <strong class="text-slate-700">Kode Login / Username</strong> dan kata sandi yang diberikan oleh pihak sekolah.</p>
             </div>
 
