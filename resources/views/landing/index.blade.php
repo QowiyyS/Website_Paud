@@ -4,87 +4,145 @@
 
 @section('content')
 
+<style>
+    @keyframes status-pulse {
+        0%, 100% { transform: scale(.7); opacity: .3; }
+        50% { transform: scale(1.65); opacity: .95; }
+    }
+
+    @keyframes hero-fade-up {
+        from { opacity: 0; transform: translateY(34px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-fade-up {
+        opacity: 0;
+    }
+
+    .nav-dropdown {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(6px);
+        transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    }
+
+    .group:hover > .nav-dropdown,
+    .group:focus-within > .nav-dropdown {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .nav-dropdown > a {
+        white-space: nowrap;
+        transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    .nav-dropdown > a:hover {
+        transform: translateX(6px);
+    }
+
+    @keyframes float-soft {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .float-soft {
+        animation: float-soft 4.5s ease-in-out infinite;
+    }
+
+    .float-soft-delay {
+        animation: float-soft 5.5s ease-in-out 1s infinite;
+    }
+
+    .hero-fade-up.is-visible {
+        animation: hero-fade-up 1.35s cubic-bezier(.22, 1, .36, 1) both;
+    }
+</style>
+
 <!-- ================= NAVBAR ================= -->
-<header class="sticky top-0 z-50 border-b-4 border-orange-200 bg-[#FFF8ED]/95 shadow-sm backdrop-blur-md">
-    <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-8">
+<header class="sticky top-0 z-50 border-t-2 border-blue-950/90 border-b border-blue-100 bg-[#FFFDFC]/95 shadow-sm backdrop-blur-md">
+    <nav class="mx-auto flex max-w-7xl flex-nowrap items-center gap-3 overflow-visible px-4 py-3 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8">
 
         <!-- IDENTITAS SEKOLAH -->
-        <a href="#beranda" class="group relative flex shrink-0 items-center gap-3">
-
-            <span class="absolute -right-1 -top-2 text-lg text-orange-400 transition group-hover:rotate-45">
-                ✦
+        <a href="#beranda" class="group flex shrink-0 items-center gap-3">
+            <span class="flex h-11 w-[92px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-2 py-1.5 shadow-md ring-1 ring-blue-100 transition group-hover:rotate-1">
+                <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-9 w-9 object-contain">
+                <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-9 w-9 object-contain">
             </span>
-
-            <!-- LOGO YAYASAN DAN PAUD -->
-            <div class="flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-blue-100">
-
-                <!-- LOGO YAYASAN -->
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center">
-                    <img
-                        src="{{ asset('images/logo-yayasan.png') }}"
-                        alt="Logo Yayasan Hidayatullah Haqqul Yaqin"
-                        class="h-12 w-12 object-contain">
-                </div>
-
-                <!-- LOGO PAUD -->
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center">
-                    <img
-                        src="{{ asset('images/logo-paud.png') }}"
-                        alt="Logo PAUD Haqqul Yaqin"
-                        class="h-12 w-12 object-contain">
-                </div>
-
-            </div>
-
             <div>
-                <h1 class="text-base font-black tracking-wide text-blue-800 sm:text-lg">
-                    PAUD HAQQUL YAQIN
-                </h1>
-
-                <p class="mt-1 text-[10px] font-bold tracking-widest text-orange-500 sm:text-xs">
-                    BELAJAR • BERMAIN • BERTUMBUH
-                </p>
+                <h1 class="text-sm font-black tracking-wide text-blue-950 sm:text-base">PAUD HAQQUL YAQIN</h1>
+                <p class="mt-0.5 text-[9px] font-bold tracking-wider text-orange-500 sm:text-[10px]">AKHLAQUL KARIMAH • ALIM-FAQIH • MANDIRI</p>
             </div>
         </a>
 
         <!-- MENU NAVIGASI -->
-        <div class="flex flex-wrap items-center justify-center gap-1 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-blue-100" id="nav-container">
+        <div class="flex min-w-0 flex-1 items-center justify-center gap-1 overflow-visible" id="nav-container">
+            <a href="#beranda" class="nav-menu-link rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-blue-700 transition hover:bg-blue-100">Beranda</a>
 
-            <a href="#beranda"
-                class="nav-menu-link rounded-full bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition duration-200 active:scale-95 hover:bg-blue-700">
-                Beranda
-            </a>
+            <div class="group relative" tabindex="0">
+                <a href="#tentang" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Profil</a>
+                <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-60 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
+                    <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Profil Sekolah</a>
+                    <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Tentang Kami</a>
+                    <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Visi &amp; Misi</a>
+                    <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">GTK</a>
+                </div>
+            </div>
 
-            <a href="#tentang"
-                class="nav-menu-link rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition duration-200 active:scale-95 hover:bg-orange-100 hover:text-orange-700">
-                Tentang Kami
-            </a>
+            <div class="group relative" tabindex="0">
+                <a href="#program" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Akademik</a>
+                <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ringkasan Akademik</a>
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kurikulum</a>
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kalender Pendidikan</a>
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Jadwal Pelajaran</a>
+                </div>
+            </div>
 
-            <a href="#program"
-                class="nav-menu-link rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition duration-200 active:scale-95 hover:bg-orange-100 hover:text-orange-700">
-                Program
-            </a>
+            <div class="group relative" tabindex="0">
+                <a href="#program" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kegiatan</a>
+                <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Program Sekolah</a>
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ekstrakurikuler</a>
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Agenda Sekolah</a>
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Pengumuman</a>
+                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Galeri Kegiatan</a>
+                </div>
+            </div>
 
-            <a href="#pendaftaran"
-                class="nav-menu-link rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition duration-200 active:scale-95 hover:bg-orange-100 hover:text-orange-700">
-                Pendaftaran
-            </a>
+            <a href="#berita" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Berita</a>
+            <a href="#kontak" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kontak</a>
         </div>
 
-        <!-- TOMBOL LOGIN / PORTAL -->
-        @auth
-        <a href="{{ auth()->user()->peran === 'admin' ? route('admin.dashboard') : (auth()->user()->peran === 'guru' ? route('guru.dashboard') : route('wali.dashboard')) }}"
-            class="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg">
-            Dashboard ({{ auth()->user()->peran }})
-            <span class="transition group-hover:translate-x-1">→</span>
-        </a>
-        @else
-        <a href="{{ route('login') }}"
-            class="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-orange-200 transition duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-lg">
-            Login
-            <span class="transition group-hover:translate-x-1">→</span>
-        </a>
-        @endauth
+        <!-- AKSI PENDAFTARAN DAN LOGIN -->
+        <div class="flex shrink-0 items-center gap-2">
+            @auth
+                <a href="{{ auth()->user()->peran === 'admin' ? route('admin.dashboard') : (auth()->user()->peran === 'guru' ? route('guru.dashboard') : route('wali.dashboard')) }}"
+                    class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm" style="background: linear-gradient(135deg, #245477, #1d4ed8); box-shadow: 0 8px 18px rgba(36, 84, 119, .25);">
+                    <span class="text-base">↪</span> Dashboard
+                </a>
+            @else
+                <a href="{{ route('pendaftaran.create') }}"
+                    class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm" style="background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 8px 18px rgba(234, 88, 12, .25);">
+                    <span aria-hidden="true" style="position: relative; display: inline-flex; width: 16px; height: 16px; flex: 0 0 16px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(110, 231, 183, .28);">
+                        <span style="position: absolute; width: 16px; height: 16px; border-radius: 9999px; background: rgba(110, 231, 183, .45); animation: status-pulse 1.4s ease-in-out infinite;"></span>
+                        <span style="position: relative; width: 11px; height: 11px; border-radius: 9999px; background: #6ee7b7; box-shadow: 0 0 8px rgba(110, 231, 183, .95);"></span>
+                    </span>
+                    Daftar SPMB
+                </a>
+                <a href="{{ route('login') }}"
+                    class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm" style="background: linear-gradient(135deg, #245477, #12304a); box-shadow: 0 8px 18px rgba(18, 48, 74, .25);">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display: block; width: 16px; height: 16px; flex: 0 0 16px;">
+                        <path d="M14 5h3.5A1.5 1.5 0 0 1 19 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+                        <path d="M4 12h10m0 0-3.5-3.5M14 12 10.5 15.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Masuk
+                </a>
+            @endauth
+        </div>
 
     </nav>
 </header>
@@ -96,7 +154,7 @@
     <!-- ================= HERO SECTION ================= -->
     <section
         id="beranda"
-        class="relative isolate min-h-[620px] w-full overflow-hidden bg-blue-900 scroll-mt-24">
+        class="relative isolate min-h-[680px] w-full overflow-hidden bg-blue-900 scroll-mt-24 sm:min-h-[650px]">
 
         <!-- FOTO HERO SLIDESHOW -->
         <div id="hero-slider" class="absolute inset-0 z-0 overflow-hidden">
@@ -105,16 +163,16 @@
             <img
                 src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
                 alt="Gedung PAUD Haqqul Yaqin"
-                class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-100 transition-opacity duration-1000">
+                class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-100 transition-opacity duration-1000" style="object-position: center 35%;">
 
             <!-- FOTO 2: KEGIATAN PAUD -->
             <img
                 src="{{ asset('images/famget.jpg') }}"
                 alt="Kegiatan PAUD Haqqul Yaqin"
-                class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-1000">
+                class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-1000" style="object-position: center 50%;">
 
             <!-- INDIKATOR SLIDER -->
-            <div class="absolute bottom-36 right-8 z-20 flex gap-2 sm:bottom-40 sm:right-12">
+            <div class="absolute bottom-32 right-8 z-20 flex gap-2 sm:bottom-35 sm:right-12">
 
                 <span class="hero-indicator h-2.5 w-7 rounded-full bg-orange-400 transition-all duration-500"></span>
 
@@ -125,7 +183,7 @@
         </div>
 
         <!-- OVERLAY FOTO -->
-        <div class="absolute inset-0 z-0 bg-gradient-to-r from-blue-950/90 via-blue-900/75 to-blue-900/35"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-r from-blue-950/90 via-blue-900/55 to-blue-900/15"></div>
 
         <!-- DEKORASI LINGKARAN -->
         <div class="pointer-events-none absolute -right-20 -top-24 z-0 h-72 w-72 rounded-full border-[35px] border-orange-400/30"></div>
@@ -133,26 +191,26 @@
         <div class="pointer-events-none absolute -bottom-24 -left-20 z-0 h-64 w-64 rounded-full bg-orange-400/20"></div>
 
         <!-- ORNAMEN -->
-        <div class="pointer-events-none absolute right-[12%] top-24 z-10 hidden text-5xl text-orange-300 sm:block">
+        <div class="float-soft pointer-events-none absolute right-[12%] top-24 z-10 hidden text-5xl text-orange-300 sm:block">
             ✦
         </div>
 
-        <div class="pointer-events-none absolute bottom-32 right-[8%] z-10 hidden text-3xl text-white/80 sm:block">
+        <div class="float-soft-delay pointer-events-none absolute bottom-32 right-[8%] z-10 hidden text-3xl text-white/80 sm:block">
             ✧
         </div>
 
-        <div class="pointer-events-none absolute left-[45%] top-20 z-10 hidden text-2xl text-orange-300 sm:block">
+        <div class="float-soft-delay pointer-events-none absolute left-[45%] top-20 z-10 hidden text-2xl text-orange-300 sm:block">
             ✦
         </div>
 
 
         <!-- KONTEN HERO -->
-        <div class="relative z-10 mx-auto flex min-h-[620px] max-w-7xl items-center px-6 py-20 lg:px-8">
+        <div class="relative z-10 mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-20 sm:min-h-[650px] lg:px-8">
 
-            <div class="max-w-3xl -translate-y-4 sm:-translate-y-6">
+            <div class="max-w-3xl -translate-y-2 sm:-translate-y-6">
 
                 <!-- LABEL -->
-                <div class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-5 py-2.5 shadow-lg backdrop-blur-md">
+                <div class="hero-fade-up scroll-replay is-visible inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-5 py-2.5 shadow-lg backdrop-blur-md">
 
                     <span class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-400 text-sm text-white">
                         ✦
@@ -166,13 +224,15 @@
 
 
                 <!-- JUDUL -->
-                <h2 class="mt-8 text-4xl font-black leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                <h2 class="hero-fade-up scroll-replay is-visible mt-7 text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl" style="animation-delay: .2s;">
 
                     Tempat Kecil untuk
 
-                    <span class="relative inline-block text-orange-400">
-                        Mimpi Besar!
-                        <span class="absolute -bottom-2 left-0 h-2 w-full rounded-full bg-orange-400/50"></span>
+                    <span class="mt-1 block">
+                        <span class="relative inline-block text-orange-400">
+                            Mimpi Besar!
+                            <span class="absolute -bottom-2 left-0 h-2 w-full rounded-full bg-orange-400/50"></span>
+                        </span>
                     </span>
 
                     <span class="mt-2 block">
@@ -183,7 +243,7 @@
 
 
                 <!-- DESKRIPSI -->
-                <p class="mt-8 max-w-2xl text-base leading-8 text-blue-50 sm:text-lg">
+                <p class="hero-fade-up scroll-replay is-visible mt-6 max-w-2xl text-base leading-8 text-blue-50 sm:text-lg" style="animation-delay: .4s;">
                     Setiap anak memiliki potensi dan keistimewaan.
 
                     Mari tumbuh, belajar, bermain, dan mengenal dunia
@@ -191,39 +251,52 @@
                     yang menyenangkan.
                 </p>
 
+                <div class="hero-fade-up scroll-replay is-visible mt-8 flex flex-wrap gap-3" style="animation-delay: .6s;">
+                    <a href="#pendaftaran" class="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-950/25 transition hover:-translate-y-1 hover:bg-orange-400 hover:shadow-xl">
+                        Daftar Sekarang
+                        <span class="transition group-hover:translate-x-1">→</span>
+                    </a>
+                    <a href="#program" class="inline-flex items-center rounded-full border border-white/60 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:bg-white hover:text-blue-950">
+                        Lihat Program
+                    </a>
+                </div>
+
+
             </div>
 
         </div>
 
 
+
         <!-- PEMBATAS GELOMBANG HERO -->
-        <!-- GARIS ORANYE DAN KUNING SUDAH DIHILANGKAN -->
         <div class="pointer-events-none absolute bottom-0 left-1/2 z-20 w-screen max-w-none -translate-x-1/2 overflow-hidden leading-none">
 
             <svg
-                class="block h-24 w-full md:h-32"
+                class="block h-24 w-full sm:h-28 md:h-32"
                 viewBox="0 0 1440 150"
                 preserveAspectRatio="none"
                 xmlns="http://www.w3.org/2000/svg">
 
-                <!-- BIDANG PUTIH -->
                 <path
-                    d="M0 85
-                   C180 75 230 110 420 112
-                   C650 115 790 90 960 65
-                   C1140 38 1300 25 1440 12
-                   L1440 150 L0 150 Z"
+                    d="M0 65
+                    C180 65 220 145 430 125
+                    C650 105 700 20 930 25
+                    C1150 30 1240 75 1440 55
+                    L1440 150
+                    L0 150
+                    Z"
                     fill="#FFF8ED" />
 
             </svg>
 
         </div>
 
+
     </section>
 
 
     <!-- ================= TENTANG KAMI ================= -->
-    <section id="tentang" class="relative overflow-hidden bg-[#FFF8ED] px-6 pb-24 pt-14 lg:pb-28 lg:pt-16 scroll-mt-24">
+    <section id="tentang" class="relative overflow-hidden bg-[#FFF8ED] px-6 pb-24 pt-8 lg:pb-28 lg:pt-10 scroll-mt-24">
 
         <!-- DEKORASI BACKGROUND -->
         <div class="pointer-events-none absolute -left-20 top-20 h-56 w-56 rounded-full bg-blue-200/40"></div>
@@ -235,15 +308,11 @@
             <!-- JUDUL SECTION -->
             <div class="mx-auto max-w-3xl text-center">
 
-                <!-- <span class="inline-block rounded-lg bg-[#FFE5CC] px-5 py-2 text-3xl font-bold text-[#E87924] md:text-4xl lg:text-5xl">
-                    Tentang Kami
-                </span> -->
-
-                <h2 class="mt-5 text-3xl font-extrabold leading-tight text-blue-950 sm:text-4xl">
+                <h2 class="hero-fade-up scroll-replay mt-5 text-3xl font-extrabold leading-tight text-blue-950 sm:text-4xl">
                     Setiap Anak Berhak Mendapatkan Awal yang Baik
                 </h2>
 
-                <p class="mt-5 leading-8 text-slate-600">
+                <p class="hero-fade-up scroll-replay mt-5 leading-8 text-slate-600" style="animation-delay: .2s;">
                     PAUD Haqqul Yaqin merupakan lembaga pendidikan
                     anak usia dini yang menyediakan program Kelompok
                     Bermain dan Taman Kanak-Kanak. Kami menghadirkan
@@ -602,8 +671,37 @@
 
 
 
+    <!-- ================= BERITA SEKOLAH ================= -->
+    <section id="berita" class="relative overflow-hidden bg-white px-6 py-16 scroll-mt-24 lg:py-20">
+        <div class="mx-auto max-w-7xl">
+            <div class="text-center">
+                <span class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">Kabar Sekolah</span>
+                <h2 class="mt-4 text-3xl font-black text-blue-950 sm:text-4xl">Berita &amp; Informasi PAUD</h2>
+                <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600">Ikuti kabar terbaru, agenda, dan kegiatan seru di PAUD Haqqul Yaqin.</p>
+            </div>
+            <div class="mt-10 grid gap-5 md:grid-cols-3">
+                <article class="rounded-2xl border border-blue-100 bg-[#F8FBFF] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <span class="text-2xl">📚</span>
+                    <h3 class="mt-4 font-black text-blue-950">Kegiatan Belajar Anak</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Belajar melalui bermain, eksplorasi, dan pengalaman yang menyenangkan.</p>
+                </article>
+                <article class="rounded-2xl border border-orange-100 bg-[#FFF8ED] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <span class="text-2xl">🎨</span>
+                    <h3 class="mt-4 font-black text-blue-950">Kegiatan Kreatif</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Aktivitas seni dan kreativitas untuk membantu anak tumbuh percaya diri.</p>
+                </article>
+                <article class="rounded-2xl border border-blue-100 bg-[#F8FBFF] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <span class="text-2xl">📣</span>
+                    <h3 class="mt-4 font-black text-blue-950">Pengumuman Sekolah</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Informasi pendaftaran dan agenda sekolah tersedia melalui kontak resmi kami.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- ================= PENDAFTARAN ================= -->
     <section id="pendaftaran" class="relative overflow-hidden bg-[#FFF8ED] px-4 py-12 sm:px-6 lg:py-16 scroll-mt-24">
+
 
         <!-- DEKORASI KECIL -->
         <div class="pointer-events-none absolute left-[8%] top-12 h-5 w-5 rounded-full bg-[#FFB45E]/40"></div>
@@ -751,6 +849,22 @@
 </main>
 
 
+
+<!-- ================= KONTAK ================= -->
+<section id="kontak" class="relative overflow-hidden bg-[#FFF8ED] px-6 py-16 scroll-mt-24 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+        <div>
+            <span class="inline-flex rounded-full bg-blue-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-blue-700">Kontak Resmi</span>
+            <h2 class="mt-4 text-3xl font-black text-blue-950 sm:text-4xl">Mari Berkenalan dengan Sekolah Kami</h2>
+            <p class="mt-4 max-w-xl text-sm leading-7 text-slate-600">Hubungi kepala sekolah untuk informasi pendaftaran, program belajar, jadwal kunjungan, dan layanan sekolah.</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+            <a href="https://wa.me/6281225852505" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">💬</span><h3 class="mt-3 font-black text-blue-950">WhatsApp</h3><p class="mt-1 text-xs text-slate-500">Chat kepala sekolah</p></a>
+            <a href="tel:+6281225852505" class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">☎</span><h3 class="mt-3 font-black text-blue-950">Telepon</h3><p class="mt-1 text-xs text-slate-500">+62 812-2585-2505</p></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=PAUD+Haqqul+Yaqin+Mertoyudan+Magelang" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-orange-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">📍</span><h3 class="mt-3 font-black text-blue-950">Lokasi</h3><p class="mt-1 text-xs text-slate-500">Buka Google Maps</p></a>
+        </div>
+    </div>
+</section>
 
 <!-- ================= FOOTER ================= -->
 <footer class="relative overflow-hidden bg-blue-950 px-6 pb-6 pt-16 text-white">
@@ -985,7 +1099,24 @@
 <!-- ================= JAVASCRIPT HERO SLIDER ================= -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const replayItems = document.querySelectorAll('.scroll-replay');
+        const replayObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+        }, { threshold: 0.2 });
 
+        replayItems.forEach((item) => replayObserver.observe(item));
+
+        const revealItems = document.querySelectorAll('[data-reveal]');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach((item) => revealObserver.observe(item));
 
         const slides = document.querySelectorAll('.hero-slide');
         const indicators = document.querySelectorAll('.hero-indicator');

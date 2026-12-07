@@ -137,19 +137,19 @@
                 <!-- LANGKAH SELANJUTNYA: KONFIRMASI WA -->
                 <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-center sm:text-left">
 
-                    <h4 class="flex items-center justify-center gap-1.5 text-xs font-black text-blue-950 sm:justify-start sm:text-sm">
+                    <h4 class="flex items-center justify-center gap-1.5 text-center text-xs font-black text-blue-950 sm:text-sm">
                         <span>📲</span>
                         Konfirmasi Pendaftaran ke Panitia PPDB
                     </h4>
 
-                    <p class="mt-2 text-xs leading-relaxed text-blue-800">
+                    <p class="mt-2 text-center text-xs leading-relaxed text-blue-800">
                         Klik tombol di bawah ini untuk mengirimkan konfirmasi pendaftaran secara langsung ke WhatsApp Admin PAUD Haqqul Yaqin agar berkas pendaftaran segera diverifikasi.
                     </p>
 
                     <a href="{{ $waUrl }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#245477] px-5 py-3 text-xs font-black text-white shadow-md shadow-blue-900/20 transition duration-300 hover:bg-[#173B5B] hover:shadow-lg sm:text-sm">
+                        class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-black text-white shadow-md transition duration-300 hover:shadow-lg sm:text-sm" style="background-color: #25D366;" onmouseover="this.style.backgroundColor='#128C7E'" onmouseout="this.style.backgroundColor='#25D366'">
 
                         <span>💬 Konfirmasi via WhatsApp Sekarang</span>
 

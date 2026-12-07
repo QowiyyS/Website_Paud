@@ -47,16 +47,16 @@
             <h3 class="text-sm font-black text-blue-950">Cari dan filter pendaftaran</h3>
             <p class="mt-1 text-xs text-slate-500">Gunakan kata kunci atau status untuk menemukan formulir.</p>
         </div>
-        <form method="GET" action="{{ route('admin.pendaftaran.index') }}" class="grid grid-cols-1 items-end gap-4 lg:grid-cols-[minmax(0,1fr)_220px_auto]">
+        <form method="GET" action="{{ route('admin.pendaftaran.index') }}" class="flex flex-wrap items-end gap-4">
             <!-- PENCARIAN -->
-            <div>
+            <div class="min-w-[280px] flex-1">
                 <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Cari Nama / No. Registrasi / No. HP</label>
                 <input type="text" name="q" value="{{ request('q') }}" placeholder="Ketik kata kunci..."
                        class="w-full rounded-xl border border-orange-200 bg-orange-50/20 px-3.5 py-2 text-xs font-semibold text-blue-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-300">
             </div>
 
             <!-- FILTER STATUS -->
-            <div>
+            <div class="w-[220px]">
                 <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Status Verifikasi</label>
                 <select name="status" class="w-full rounded-xl border border-orange-200 bg-orange-50/20 px-3.5 py-2 text-xs font-semibold text-blue-950 focus:outline-none focus:ring-2 focus:ring-orange-300">
                     <option value="">Semua Status</option>
