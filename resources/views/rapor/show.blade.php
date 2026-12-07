@@ -22,6 +22,9 @@
             position: relative;
             z-index: 1;
         }
+        .rapor-signatures { break-inside: avoid; page-break-inside: avoid; }
+        .rapor-signature-block { break-inside: avoid; page-break-inside: avoid; }
+         .rapor-content-block { break-inside: avoid; page-break-inside: avoid; }
     }
 </style>
 <div class="relative min-h-screen bg-[#FFF8ED] py-8 px-4 sm:px-6">
@@ -136,13 +139,13 @@
             <h2 class="mb-3 text-sm font-black uppercase text-slate-900">A. Lingkup Perkembangan</h2>
             <div class="space-y-4">
                 @foreach($rapor->bagian as $bagian)
-                    <article class="border border-black p-4">
+                    <article class="rapor-content-block border border-black p-4">
                         <h3 class="text-sm font-black text-slate-900">{{ $loop->iteration }}. {{ $bagian->judul_bagian }}</h3>
                         @if($bagian->isi_narasi)<div class="mt-2 whitespace-pre-line text-xs leading-6 text-slate-800">@if($bagian->jenis_bagian === 'tabel')<table class="w-full border-collapse border border-black"><tbody>@foreach(preg_split('/\r?\n/', $bagian->isi_narasi) as $baris)<tr>@foreach(explode('|', $baris) as $sel)<td class="border border-black p-2">{{ trim($sel) }}</td>@endforeach</tr>@endforeach</tbody></table>@else{{ $bagian->isi_narasi }}@endif</div>@endif
                         @if($bagian->lokasi_file)
-                            <figure class="mt-4 border-t border-black pt-3">
-                                <img src="{{ asset('storage/' . $bagian->lokasi_file) }}" alt="Dokumentasi {{ $bagian->judul_bagian }}" class="max-h-64 w-full object-contain object-left">
-                                @if($bagian->caption)<figcaption class="mt-1 text-[11px] italic text-slate-500">{{ $bagian->caption }}</figcaption>@endif
+                            <figure class="mt-4 border-t border-black pt-3 text-center">
+                                <img src="{{ asset('storage/' . $bagian->lokasi_file) }}" alt="Dokumentasi {{ $bagian->judul_bagian }}" class="mx-auto max-h-64 w-auto max-w-full object-contain">
+                                @if($bagian->caption)<figcaption class="mt-2 text-center text-[11px] italic text-slate-500">{{ $bagian->caption }}</figcaption>@endif
                             </figure>
                         @endif
                     </article>
@@ -151,7 +154,7 @@
         </section>
 
         <!-- B. PERKEMBANGAN AGAMA -->
-        <section class="mt-8">
+        <section class="mt-8 rapor-content-block">
             <h2 class="mb-3 text-sm font-black uppercase text-slate-900">B. Perkembangan Agama</h2>
             <table class="w-full border-collapse border border-black text-xs">
                 <thead class="font-bold"><tr class="bg-white"><th class="border border-black p-2 text-left">No.</th><th class="border border-black p-2 text-left">Materi Penilaian</th><th class="border border-black p-2">Nilai</th></tr></thead>
@@ -168,12 +171,12 @@
 
         <section class="mt-8"><h2 class="mb-3 text-sm font-black uppercase text-slate-900">C. Karakter</h2><table class="w-full border-collapse border border-black text-xs"><thead class="font-bold"><tr><th rowspan="2" class="border border-black p-2">No.</th><th rowspan="2" class="border border-black p-2 text-left">Bidang Perkembangan Karakter</th><th colspan="3" class="border border-black p-2">Capaian Perkembangan Anak</th></tr><tr><th class="border border-black p-2">MM</th><th class="border border-black p-2">C</th><th class="border border-black p-2">M</th></tr></thead><tbody>@foreach($rapor->karakter ?? [] as $item)<tr><td class="border border-black p-2 text-center">{{ $loop->iteration }}</td><td class="border border-black p-2">{{ $item['item'] ?? '-' }}</td>@foreach(['MM','C','M'] as $nilai)<td class="border border-black p-2 text-center">{{ ($item['nilai'] ?? '') === $nilai ? '✓' : '' }}</td>@endforeach</tr>@endforeach</tbody></table><p class="mt-2 text-[10px]">MM: Mulai Muncul · C: Cakap · M: Mahir</p></section>
         <section class="mt-8"><h2 class="mb-3 text-sm font-black uppercase text-slate-900">D. Tumbuh Kembang Anak</h2><table class="w-full border-collapse border border-black text-xs"><thead class="font-bold"><tr><th rowspan="2" class="border border-black p-2">No.</th><th rowspan="2" class="border border-black p-2 text-left">Keadaan<br>Tumbuh Kembang</th><th colspan="3" class="border border-black p-2">Penilaian</th></tr><tr><th class="border border-black p-2">Baik</th><th class="border border-black p-2">Cukup</th><th class="border border-black p-2">Kurang</th></tr></thead><tbody>@foreach($rapor->tumbuh_kembang ?? [] as $item)<tr><td class="border border-black p-2 text-center">{{ $loop->iteration }}</td><td class="border border-black p-2">{{ $item['item'] ?? '-' }}</td>@foreach(['Baik','Cukup','Kurang'] as $nilai)<td class="border border-black p-2 text-center">{{ ($item['nilai'] ?? '') === $nilai ? '✓' : '' }}</td>@endforeach</tr>@endforeach</tbody></table><p class="mt-2 text-[10px]">Keterangan: Baik · Cukup · Kurang</p></section>        <section class="mt-8"><h2 class="mb-3 text-sm font-black uppercase text-slate-900">E. Refleksi Guru</h2><div class="min-h-32 border border-black p-4 text-xs leading-6 whitespace-pre-line">{{ $rapor->refleksi_guru ?: ' ' }}</div></section>
-        <section class="mt-8"><h2 class="mb-3 text-sm font-black uppercase text-slate-900">F. Refleksi Orang Tua</h2><div class="min-h-32 border border-black p-4 text-xs leading-6 whitespace-pre-line">{{ $rapor->refleksi_orang_tua ?: ' ' }}</div></section>
+        <section class="mt-8"><h2 class="mb-3 text-sm font-black uppercase text-slate-900">F. Refleksi Orang Tua</h2><div style="min-height: 300px" class="border border-black p-4 text-xs leading-6 whitespace-pre-line">{{ $rapor->refleksi_orang_tua ?: ' ' }}</div></section>
         <section class="mt-8">
-            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">G. Kehadiran</h2>
+            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">G. Ketidakhadiran</h2>
             <table class="w-full border-collapse border border-black text-xs"><tbody>
                 @foreach(['sakit' => 'Sakit', 'izin' => 'Izin', 'tanpa_keterangan' => 'Tanpa Keterangan'] as $key => $label)
-                    <tr><td class="w-12 border border-black p-2">{{ $loop->iteration }}</td><td class="border border-black p-2">{{ $label }}</td><td class="w-28 border border-black p-2 text-center">{{ $rapor->kehadiran[$key] ?? 0 }}</td></tr>
+                    <tr><td class="border border-black p-2">{{ $label }}</td><td class="w-28 border border-black p-2 text-center">{{ $rapor->kehadiran[$key] ?? 0 }}</td></tr>
                 @endforeach
             </tbody></table>
         </section>
@@ -184,7 +187,7 @@
             $penyetuju = $rapor->penyetuju;
             $tanggalTerbit = $rapor->diterbitkan_pada ?: $rapor->tanggal_rapor ?: now();
         @endphp
-        <div class="mt-14 border-t border-transparent pt-4 text-xs">
+        <div class="rapor-signatures mt-14 border-t border-transparent pt-4 text-xs">
             <div class="mb-6 text-right font-semibold text-slate-800">
                 Magelang, {{ \Carbon\Carbon::parse($tanggalTerbit)->translatedFormat('j F Y') }}
             </div>
