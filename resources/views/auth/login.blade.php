@@ -44,7 +44,7 @@
 
         </div>
 
-        <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-5 text-xs text-blue-200"><span>Akhlaqul Karimah • Alim-Faqih • Mandiri</span><span>Mertoyudan, Kab. Magelang</span></div>
+        <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-5 text-xs text-blue-200"><span>Belajar • Bermain • Bertumbuh</span><span>Mertoyudan, Kab. Magelang</span></div>
     </div>
 
     <div class="paud-auth-right">
