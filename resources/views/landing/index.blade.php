@@ -53,6 +53,23 @@
         animation: float-soft 4.5s ease-in-out infinite;
     }
 
+    .about-feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .about-feature-photo {
+        aspect-ratio: 1.55 / 1;
+        height: auto !important;
+    }
+
+    @media (max-width: 767px) {
+        .about-feature-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
     .float-soft-delay {
         animation: float-soft 5.5s ease-in-out 1s infinite;
     }
@@ -60,6 +77,196 @@
     .hero-fade-up.is-visible {
         animation: hero-fade-up 1.35s cubic-bezier(.22, 1, .36, 1) both;
     }
+
+    /* INTERAKSI CARD TENTANG KAMI */
+    .about-feature-card {
+        position: relative;
+        border: 1px solid rgba(226, 232, 240, .8);
+        transition:
+            transform 500ms cubic-bezier(.22, 1, .36, 1),
+            box-shadow 500ms ease,
+            border-color 400ms ease;
+        will-change: transform;
+    }
+
+    /* EFEK CARD TERANGKAT */
+    .about-feature-card:hover,
+    .about-feature-card:focus-within {
+        transform: translateY(-12px);
+        box-shadow:
+            0 24px 50px rgba(30, 64, 120, .16),
+            0 8px 20px rgba(37, 99, 235, .10);
+        border-color: rgba(96, 165, 250, .55);
+    }
+
+    /* AREA FOTO */
+    .about-feature-photo {
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* FOTO MEMBESAR */
+    .about-feature-photo img {
+        display: block;
+        transition:
+            transform 800ms cubic-bezier(.22, 1, .36, 1),
+            filter 600ms ease;
+    }
+
+    .about-feature-card:hover .about-feature-photo img,
+    .about-feature-card:focus-within .about-feature-photo img {
+        transform: scale(1.12);
+        filter: brightness(1.08) saturate(1.12);
+    }
+
+    /* EFEK CAHAYA MENYAPU FOTO */
+    .about-feature-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        background: linear-gradient(
+            115deg,
+            transparent 25%,
+            rgba(255, 255, 255, .35) 50%,
+            transparent 75%
+        );
+        transform: translateX(-120%);
+        transition: transform 900ms ease;
+    }
+
+    .about-feature-card:hover .about-feature-photo::after,
+    .about-feature-card:focus-within .about-feature-photo::after {
+        transform: translateX(120%);
+    }
+
+    /* JUDUL */
+    .about-feature-card h3 {
+        transition:
+            color 350ms ease,
+            transform 350ms ease;
+    }
+
+    .about-feature-card:hover h3,
+    .about-feature-card:focus-within h3 {
+        color: #2563eb;
+        transform: translateX(4px);
+    }
+
+    /* DESKRIPSI */
+    .about-feature-card p {
+        transition:
+            color 350ms ease,
+            transform 350ms ease;
+    }
+
+    .about-feature-card:hover p,
+    .about-feature-card:focus-within p {
+        color: #334155;
+        transform: translateX(3px);
+    }
+
+    /* LABEL FOTO */
+    .about-feature-card span {
+        transition:
+            transform 350ms ease,
+            box-shadow 350ms ease;
+    }
+
+    .about-feature-card:hover span,
+    .about-feature-card:focus-within span {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 16px rgba(15, 23, 42, .15);
+    }
+
+    /* REDUCE MOTION */
+    @media (prefers-reduced-motion: reduce) {
+        .about-feature-card,
+        .about-feature-photo img,
+        .about-feature-photo::after,
+        .about-feature-card h3,
+        .about-feature-card p,
+        .about-feature-card span {
+            transition: none !important;
+            animation: none !important;
+        }
+
+        .about-feature-card:hover,
+        .about-feature-card:focus-within {
+            transform: none;
+        }
+    }
+
+
+
+/* PROGRAM PENDIDIKAN */
+.program-grid {
+    align-items: stretch;
+    margin-top: 30px !important;
+}
+
+.program-card {
+    min-width: 0;
+    box-shadow: 0 5px 20px rgba(30, 64, 120, .045);
+    transition:
+        transform 450ms cubic-bezier(.22, 1, .36, 1),
+        box-shadow 450ms ease,
+        border-color 450ms ease;
+}
+
+.program-card:hover,
+.program-card:focus-within {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 38px rgba(30, 64, 120, .11);
+}
+
+/* FOTO SERAGAM */
+.program-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.program-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 750ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.program-card:hover .program-image img,
+.program-card:focus-within .program-image img {
+    transform: scale(1.045);
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+    .program-grid {
+        gap: 1.5rem;
+    }
+
+    .program-image {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+    .program-card,
+    .program-image img {
+        transition: none !important;
+    }
+
+    .program-card:hover,
+    .program-card:focus-within {
+        transform: none;
+    }
+}
+
+
+
+
 </style>
 
 <!-- ================= NAVBAR ================= -->
@@ -74,7 +281,7 @@
             </span>
             <div>
                 <h1 class="text-sm font-black tracking-wide text-blue-950 sm:text-base">PAUD HAQQUL YAQIN</h1>
-                <p class="mt-0.5 text-[9px] font-bold tracking-wider text-orange-500 sm:text-[10px]">AKHLAQUL KARIMAH • ALIM-FAQIH • MANDIRI</p>
+                <p class="mt-0.5 text-[9px] font-bold tracking-wider text-orange-500 sm:text-[10px]">BELAJAR • BERMAIN • BERTUMBUH</p>
             </div>
         </a>
 
@@ -153,8 +360,9 @@
 
     <!-- ================= HERO SECTION ================= -->
     <section
-        id="beranda"
-        class="relative isolate min-h-[680px] w-full overflow-hidden bg-blue-900 scroll-mt-24 sm:min-h-[650px]">
+    id="beranda"
+    class="relative isolate min-h-[680px] w-full overflow-hidden bg-blue-900 scroll-mt-24 sm:min-h-[650px]"
+    style="margin-bottom: -20px;">
 
         <!-- FOTO HERO SLIDESHOW -->
         <div id="hero-slider" class="absolute inset-0 z-0 overflow-hidden">
@@ -207,7 +415,7 @@
         <!-- KONTEN HERO -->
         <div class="relative z-10 mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-20 sm:min-h-[650px] lg:px-8">
 
-            <div class="max-w-3xl -translate-y-2 sm:-translate-y-6">
+            <div class="max-w-3xl" style="transform: translateY(-40px);">
 
                 <!-- LABEL -->
                 <div class="hero-fade-up scroll-replay is-visible inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-5 py-2.5 shadow-lg backdrop-blur-md">
@@ -273,6 +481,7 @@
 
             <svg
                 class="block h-24 w-full sm:h-28 md:h-32"
+                style="transform: translateY(1px);"
                 viewBox="0 0 1440 150"
                 preserveAspectRatio="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -296,23 +505,25 @@
 
 
     <!-- ================= TENTANG KAMI ================= -->
-    <section id="tentang" class="relative overflow-hidden bg-[#FFF8ED] px-6 pb-24 pt-8 lg:pb-28 lg:pt-10 scroll-mt-24">
+    <section id="tentang"
+    class="relative overflow-hidden bg-[#FFF8ED] px-6 pt-2 lg:pt-4 scroll-mt-24"
+    style="padding-bottom: 150px;">
 
         <!-- DEKORASI BACKGROUND -->
         <div class="pointer-events-none absolute -left-20 top-20 h-56 w-56 rounded-full bg-blue-200/40"></div>
 
         <div class="pointer-events-none absolute -right-16 bottom-10 h-48 w-48 rounded-full bg-orange-200/50"></div>
 
-        <div class="relative mx-auto max-w-7xl">
+        <div class="relative z-10 mx-auto max-w-7xl">
 
             <!-- JUDUL SECTION -->
             <div class="mx-auto max-w-3xl text-center">
 
-                <h2 class="hero-fade-up scroll-replay mt-5 text-3xl font-extrabold leading-tight text-blue-950 sm:text-4xl">
+                <h2 class="hero-fade-up scroll-replay mt-2 text-3xl font-extrabold leading-tight text-blue-950 sm:text-4xl">
                     Setiap Anak Berhak Mendapatkan Awal yang Baik
                 </h2>
 
-                <p class="hero-fade-up scroll-replay mt-5 leading-8 text-slate-600" style="animation-delay: .2s;">
+                <p class="hero-fade-up scroll-replay mt-4 leading-8 text-slate-600" style="animation-delay: .2s;">
                     PAUD Haqqul Yaqin merupakan lembaga pendidikan
                     anak usia dini yang menyediakan program Kelompok
                     Bermain dan Taman Kanak-Kanak. Kami menghadirkan
@@ -324,53 +535,49 @@
 
 
             <!-- KARTU KEUNGGULAN -->
-            <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <div class="about-feature-grid mt-10">
 
                 <!-- KARTU 1: PENUH KEPEDULIAN -->
-                <div class="group overflow-hidden rounded-[2rem] bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="about-feature-card group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
 
                     <!-- FOTO -->
-                    <div class="relative h-44 overflow-hidden bg-blue-100 sm:h-48">
+                    <div class="about-feature-photo relative overflow-hidden bg-blue-100">
 
                         <img
                             src="{{ asset('images/penuh_kepedulian.jpg') }}"
                             alt="Kegiatan anak-anak bersama pendamping PAUD"
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            class="h-full w-full object-cover">
 
                         <!-- EFEK BUBBLE DEKORATIF -->
-                        <div class="pointer-events-none absolute -left-10 -top-12 z-[1] h-36 w-36 rounded-full bg-orange-200/50"></div>
+                        <div class="pointer-events-none absolute -left-8 -top-8 z-[1] h-28 w-28 rounded-full bg-orange-200/35"></div>
 
-                        <div class="pointer-events-none absolute -right-10 -top-10 z-[1] h-32 w-32 rounded-full bg-sky-200/40"></div>
+                        <div class="pointer-events-none absolute -right-8 -top-8 z-[1] h-24 w-24 rounded-full bg-sky-200/30"></div>
 
-                        <div class="pointer-events-none absolute right-16 top-24 z-[1] h-12 w-12 rounded-full bg-yellow-200/30 blur-sm"></div>
+                        <div class="pointer-events-none absolute right-14 top-20 z-[1] h-9 w-9 rounded-full bg-yellow-200/25 blur-sm"></div>
 
 
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/65 via-blue-950/5 to-transparent transition duration-500 group-hover:from-blue-950/45 group-focus:from-blue-950/45"></div>
 
-                        <span class="absolute bottom-4 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold text-blue-800">
+                        <span class="absolute bottom-4 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold text-blue-800 transition duration-300 group-hover:bg-blue-600 group-hover:text-white group-focus:bg-blue-600 group-focus:text-white">
                             Penuh Kepedulian
-                        </span>
-
-                        <span class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-xl text-white shadow-lg">
-                            ♡
                         </span>
 
                     </div>
 
                     <!-- DESKRIPSI -->
-                    <div class="p-7">
+                    <div class="min-h-[176px] p-6 sm:min-h-[184px]">
 
-                        <h3 class="text-xl font-extrabold text-blue-950">
+                        <h3 class="text-lg font-extrabold leading-tight text-blue-950 sm:text-xl">
                             Penuh Kepedulian
                         </h3>
 
-                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                        <p class="mt-2 text-xs leading-6 text-slate-600 sm:text-sm sm:leading-7">
                             Menghargai setiap anak sebagai individu yang unik
                             dengan potensi masing-masing, serta menciptakan
                             lingkungan yang penuh perhatian dan kasih sayang.
                         </p>
 
-                        <div class="mt-5 h-1.5 w-16 rounded-full bg-blue-500"></div>
+
 
                     </div>
 
@@ -378,99 +585,93 @@
 
 
                 <!-- KARTU 2: BELAJAR MENYENANGKAN -->
-                <div class="group overflow-hidden rounded-[2rem] bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="about-feature-card group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
 
                     <!-- FOTO -->
-                    <div class="relative h-56 overflow-hidden bg-orange-100">
+                    <div class="about-feature-photo relative overflow-hidden bg-orange-100">
 
                         <img
                             src="{{ asset('images/belajar_menyenangkan.jpg') }}"
                             alt="Anak-anak mengikuti permainan edukatif"
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            class="h-full w-full object-cover">
 
                         <!-- EFEK BUBBLE DEKORATIF -->
-                        <div class="pointer-events-none absolute -left-10 -top-12 z-[1] h-36 w-36 rounded-full bg-orange-200/50"></div>
+                        <div class="pointer-events-none absolute -left-8 -top-8 z-[1] h-28 w-28 rounded-full bg-orange-200/35"></div>
 
-                        <div class="pointer-events-none absolute -right-10 -top-10 z-[1] h-32 w-32 rounded-full bg-sky-200/40"></div>
+                        <div class="pointer-events-none absolute -right-8 -top-8 z-[1] h-24 w-24 rounded-full bg-sky-200/30"></div>
 
-                        <div class="pointer-events-none absolute right-16 top-24 z-[1] h-12 w-12 rounded-full bg-yellow-200/30 blur-sm"></div>
+                        <div class="pointer-events-none absolute right-14 top-20 z-[1] h-9 w-9 rounded-full bg-yellow-200/25 blur-sm"></div>
 
 
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/65 via-blue-950/5 to-transparent transition duration-500 group-hover:from-blue-950/45 group-focus:from-blue-950/45"></div>
 
-                        <span class="absolute bottom-4 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold text-orange-700">
+                        <span class="absolute bottom-4 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold text-orange-700 transition duration-300 group-hover:bg-orange-500 group-hover:text-white group-focus:bg-orange-500 group-focus:text-white">
                             Belajar Menyenangkan
-                        </span>
-
-                        <span class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-xl text-white shadow-lg">
-                            ✦
                         </span>
 
                     </div>
 
                     <!-- DESKRIPSI -->
-                    <div class="p-7">
+                    <div class="min-h-[176px] p-6 sm:min-h-[184px]">
 
-                        <h3 class="text-xl font-extrabold text-blue-950">
+                        <h3 class="text-lg font-extrabold leading-tight text-blue-950 sm:text-xl">
                             Belajar Menyenangkan
                         </h3>
 
-                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                        <p class="mt-2 text-xs leading-6 text-slate-600 sm:text-sm sm:leading-7">
                             Memberikan ruang bagi anak untuk mengenal,
                             bermain, bereksplorasi, dan memperoleh pengalaman
                             belajar yang menyenangkan.
                         </p>
 
-                        <div class="mt-5 h-1.5 w-16 rounded-full bg-orange-500"></div>
+
 
                     </div>
 
                 </div>
                 <!-- KARTU 3: MENDUKUNG POTENSI -->
-                <div class="group overflow-hidden rounded-[2rem] bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="about-feature-card group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
 
                     <!-- FOTO -->
-                    <div class="relative h-44 overflow-hidden bg-blue-100 sm:h-48">
+                    <div class="about-feature-photo relative overflow-hidden bg-blue-100">
 
                         <img
                             src="{{ asset('images/mendukung_potensi.jpg') }}"
                             alt="Kegiatan untuk mendukung potensi anak"
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            class="h-full w-full object-cover">
 
                         <!-- EFEK BUBBLE DEKORATIF -->
-                        <div class="pointer-events-none absolute -left-10 -top-12 z-[1] h-36 w-36 rounded-full bg-orange-200/50"></div>
+                        <div class="pointer-events-none absolute -left-8 -top-8 z-[1] h-28 w-28 rounded-full bg-orange-200/35"></div>
 
-                        <div class="pointer-events-none absolute -right-10 -top-10 z-[1] h-32 w-32 rounded-full bg-sky-200/40"></div>
+                        <div class="pointer-events-none absolute -right-8 -top-8 z-[1] h-24 w-24 rounded-full bg-sky-200/30"></div>
 
-                        <div class="pointer-events-none absolute right-16 top-24 z-[1] h-12 w-12 rounded-full bg-yellow-200/30 blur-sm"></div>
+                        <div class="pointer-events-none absolute right-14 top-20 z-[1] h-9 w-9 rounded-full bg-yellow-200/25 blur-sm"></div>
 
 
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/65 via-blue-950/5 to-transparent transition duration-500 group-hover:from-blue-950/45 group-focus:from-blue-950/45"></div>
 
-                        <span class="absolute bottom-4 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold text-blue-800">
+                        <span class="absolute bottom-4 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-extrabold text-blue-800 transition duration-300 group-hover:bg-blue-600 group-hover:text-white group-focus:bg-blue-600 group-focus:text-white">
                             Mendukung Potensi
                         </span>
 
-                        <span class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-xl text-white shadow-lg">
-                            ☆
-                        </span>
+
 
                     </div>
 
                     <!-- DESKRIPSI -->
-                    <div class="p-7">
+                    <div class="min-h-[176px] p-6 sm:min-h-[184px]">
 
-                        <h3 class="text-xl font-extrabold text-blue-950">
+                        <h3 class="text-lg font-extrabold leading-tight text-blue-950 sm:text-xl">
                             Mendukung Potensi
                         </h3>
 
-                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                        <p class="mt-2 text-xs leading-6 text-slate-600 sm:text-sm sm:leading-7">
                             Mendukung perkembangan dan pembelajaran
                             sesuai tahap tumbuh kembang, minat,
                             serta kemampuan setiap anak.
                         </p>
 
-                        <div class="mt-5 h-1.5 w-16 rounded-full bg-blue-500"></div>
+
 
                     </div>
 
@@ -483,26 +684,26 @@
         <!-- GELOMBANG PEMBATAS TENTANG KAMI - PROGRAM -->
         <div class="pointer-events-none absolute bottom-0 left-0 z-20 w-full overflow-hidden leading-none">
             <svg
-                class="block h-24 w-full md:h-32"
+                class="block h-24 w-full md:h-28"
                 viewBox="0 0 1440 120"
                 preserveAspectRatio="none"
                 xmlns="http://www.w3.org/2000/svg">
 
                 <path
                     d="M0 35
-                C180 95 300 95 480 55
-                C660 15 790 15 960 55
-                C1140 100 1300 95 1440 35
-                L1440 120 L0 120 Z"
+                    C180 95 300 95 480 55
+                    C660 5 790 5 960 55
+                    C1140 100 1300 95 1440 35
+                    L1440 120 L0 120 Z"
                     fill="#FFFFFF" />
-
             </svg>
         </div>
 
     </section>
 
     <!-- ================= PROGRAM PENDIDIKAN ================= -->
-    <section id="program" class="relative overflow-hidden bg-white px-6 pb-40 pt-14 lg:pb-44 lg:pt-16 scroll-mt-24">
+    <section id="program"
+    class="relative overflow-hidden bg-white px-6 pb-32 pt-12 lg:pb-36 lg:pt-16 scroll-mt-24">
 
         <!-- ORNAMEN -->
         <div class="pointer-events-none absolute -left-16 top-20 h-40 w-40 rounded-full bg-orange-100"></div>
@@ -517,7 +718,7 @@
                     Program Pendidikan
                 </span> -->
 
-                <h2 class="mt-5 text-3xl font-extrabold text-blue-950 sm:text-4xl">
+                <h2 class="mt-1 text-3xl font-extrabold text-blue-950 sm:text-4xl">
                     Pilihan Program untuk Si Kecil
                 </h2>
 
@@ -530,53 +731,41 @@
 
 
             <!-- KARTU PROGRAM -->
-            <div class="mt-10 grid gap-6 md:grid-cols-2">
+            <div class="program-grid mt-16 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:gap-9">
 
-                <!-- ================= PROGRAM KB ================= -->
-                <div class="overflow-hidden rounded-[2rem] bg-orange-50 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <!-- PROGRAM KB -->
+                <article class="program-card group flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white">
 
-                    <!-- FOTO DAN DEKORASI KB -->
-                    <div class="relative flex h-40 items-center justify-center overflow-hidden bg-orange-100 sm:h-44">
+                    <!-- FOTO -->
+                    <div class="program-image relative overflow-hidden bg-orange-50">
 
-                        <!-- FOTO BACKGROUND -->
                         <img
                             src="{{ asset('images/fotoprogramKB.jpg') }}"
                             alt="Kegiatan Program Kelompok Bermain"
-                            class="absolute inset-0 z-0 h-full w-full object-cover opacity-55">
+                            class="h-full w-full object-cover object-center">
 
-                        <!-- LAPISAN WARNA -->
-                        <div class="absolute inset-0 z-[1] bg-orange-100/25"></div>
-
-                        <!-- BUBBLE DEKORASI -->
-                        <div class="absolute -left-8 -top-10 z-[2] h-36 w-36 rounded-full bg-orange-200/65"></div>
-
-                        <div class="absolute -bottom-12 -right-8 z-[2] h-40 w-40 rounded-full bg-yellow-200/65"></div>
-
-                        <!-- IKON UTAMA -->
-                        <div class="relative z-10 flex h-28 w-28 items-center justify-center rounded-full bg-orange-500 text-5xl text-white shadow-lg">
-                            ☀
-                        </div>
-
-                        <!-- ORNAMEN -->
-                        <span class="absolute right-8 top-7 z-10 text-3xl text-orange-500">
-                            ✦
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent"></div>
 
                     </div>
 
+                    <!-- KONTEN -->
+                    <div class="flex flex-1 flex-col px-7 pb-12 pt-6 sm:px-8">
 
-                    <!-- DESKRIPSI KB -->
-                    <div class="p-8">
+                        <div class="mb-4 flex items-center justify-between gap-3">
 
-                        <span class="rounded-full bg-orange-200 px-4 py-2 text-xs font-bold text-orange-800">
-                            PROGRAM 01
-                        </span>
+                            <span class="inline-flex items-center rounded-full bg-orange-100 px-4 py-2 text-xs font-bold tracking-wide text-orange-700">
+                                PROGRAM 01
+                            </span>
 
-                        <h3 class="mt-5 text-2xl font-extrabold text-blue-950">
+                            <span class="h-2.5 w-2.5 rounded-full bg-orange-400"></span>
+
+                        </div>
+
+                        <h3 class="text-xl font-extrabold leading-snug text-blue-950 sm:text-2xl">
                             Kelompok Bermain (KB)
                         </h3>
 
-                        <p class="mt-4 leading-8 text-slate-600">
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
                             Program yang mendukung tahap awal pengalaman
                             belajar anak melalui kegiatan bermain,
                             interaksi, dan eksplorasi lingkungan.
@@ -584,54 +773,42 @@
 
                     </div>
 
-                </div>
+                </article>
 
 
-                <!-- ================= PROGRAM TK ================= -->
-                <div class="overflow-hidden rounded-[2rem] bg-blue-50 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <!-- PROGRAM TK -->
+                <article class="program-card group flex h-full flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white">
 
-                    <!-- FOTO DAN DEKORASI TK -->
-                    <div class="relative flex h-40 items-center justify-center overflow-hidden bg-blue-100 sm:h-44">
+                    <!-- FOTO -->
+                    <div class="program-image relative overflow-hidden bg-blue-50">
 
-                        <!-- FOTO BACKGROUND -->
                         <img
                             src="{{ asset('images/fotoprogramTK.jpg') }}"
                             alt="Kegiatan Program Taman Kanak-Kanak"
-                            class="absolute inset-0 z-0 h-full w-full object-cover opacity-55">
+                            class="h-full w-full object-cover object-center">
 
-                        <!-- LAPISAN WARNA -->
-                        <div class="absolute inset-0 z-[1] bg-blue-100/25"></div>
-
-                        <!-- BUBBLE DEKORASI -->
-                        <div class="absolute -left-8 -top-10 z-[2] h-36 w-36 rounded-full bg-blue-200/65"></div>
-
-                        <div class="absolute -bottom-12 -right-8 z-[2] h-40 w-40 rounded-full bg-sky-200/65"></div>
-
-                        <!-- IKON UTAMA -->
-                        <div class="relative z-10 flex h-28 w-28 items-center justify-center rounded-full bg-blue-600 text-5xl text-white shadow-lg">
-                            ★
-                        </div>
-
-                        <!-- ORNAMEN -->
-                        <span class="absolute right-8 top-7 z-10 text-3xl text-blue-500">
-                            ✧
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent"></div>
 
                     </div>
 
+                    <!-- KONTEN -->
+                    <div class="flex flex-1 flex-col px-7 pb-12 pt-6 sm:px-8">
 
-                    <!-- DESKRIPSI TK -->
-                    <div class="p-8">
+                        <div class="mb-4 flex items-center justify-between gap-3">
 
-                        <span class="rounded-full bg-blue-200 px-4 py-2 text-xs font-bold text-blue-800">
-                            PROGRAM 02
-                        </span>
+                            <span class="inline-flex items-center rounded-full bg-blue-100 px-4 py-2 text-xs font-bold tracking-wide text-blue-700">
+                                PROGRAM 02
+                            </span>
 
-                        <h3 class="mt-5 text-2xl font-extrabold text-blue-950">
+                            <span class="h-2.5 w-2.5 rounded-full bg-blue-400"></span>
+
+                        </div>
+
+                        <h3 class="text-xl font-extrabold leading-snug text-blue-950 sm:text-2xl">
                             Taman Kanak-Kanak (TK)
                         </h3>
 
-                        <p class="mt-4 leading-8 text-slate-600">
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
                             Program yang mendukung perkembangan anak
                             melalui pengalaman belajar, pengenalan
                             lingkungan, dan kegiatan edukatif.
@@ -639,96 +816,75 @@
 
                     </div>
 
-                </div>
+                </article>
 
             </div>
 
-        </div>
-
-
-        <!-- GELOMBANG PEMBATAS PROGRAM - PENDAFTARAN -->
-        <div class="pointer-events-none absolute bottom-0 left-0 z-0 w-full overflow-hidden leading-none">
-            <svg
-                class="block h-24 w-full md:h-32"
-                viewBox="0 0 1440 120"
-                preserveAspectRatio="none"
-                xmlns="http://www.w3.org/2000/svg">
-
-                <path
-                    d="M0 35
-                   C180 95 300 95 480 55
-                   C660 15 790 15 960 55
-                   C1140 100 1300 95 1440 35
-                   L1440 120 L0 120 Z"
-                    fill="#FFF8ED" />
-
-            </svg>
-
-        </div>
 
     </section>
-
-
 
 
     <!-- ================= BERITA SEKOLAH ================= -->
-    <section id="berita" class="relative overflow-hidden bg-white px-6 py-16 scroll-mt-24 lg:py-20">
+    <section id="berita" class="relative overflow-hidden bg-[#F8FBFF] px-6 py-16 scroll-mt-24 lg:py-20">
         <div class="mx-auto max-w-7xl">
-            <div class="text-center">
+            <div class="mx-auto max-w-2xl text-center">
                 <span class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">Kabar Sekolah</span>
                 <h2 class="mt-4 text-3xl font-black text-blue-950 sm:text-4xl">Berita &amp; Informasi PAUD</h2>
-                <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600">Ikuti kabar terbaru, agenda, dan kegiatan seru di PAUD Haqqul Yaqin.</p>
+                <p class="mt-3 text-sm leading-7 text-slate-600">Ikuti kabar terbaru, agenda, dan kegiatan seru di PAUD Haqqul Yaqin.</p>
             </div>
-            <div class="mt-10 grid gap-5 md:grid-cols-3">
-                <article class="rounded-2xl border border-blue-100 bg-[#F8FBFF] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                    <span class="text-2xl">📚</span>
-                    <h3 class="mt-4 font-black text-blue-950">Kegiatan Belajar Anak</h3>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Belajar melalui bermain, eksplorasi, dan pengalaman yang menyenangkan.</p>
+            <div class="mt-10 grid items-stretch gap-5 md:grid-cols-3">
+                <article class="group flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl transition group-hover:bg-blue-600 group-hover:grayscale">📚</span>
+                    <h3 class="mt-5 text-base font-black text-blue-950">Kegiatan Belajar Anak</h3>
+                    <p class="mt-2 flex-1 text-sm leading-7 text-slate-600">Belajar melalui bermain, eksplorasi, dan pengalaman yang menyenangkan.</p>
+                    <span class="mt-5 text-xs font-black text-blue-700">Selengkapnya →</span>
                 </article>
-                <article class="rounded-2xl border border-orange-100 bg-[#FFF8ED] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                    <span class="text-2xl">🎨</span>
-                    <h3 class="mt-4 font-black text-blue-950">Kegiatan Kreatif</h3>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Aktivitas seni dan kreativitas untuk membantu anak tumbuh percaya diri.</p>
+                <article class="group flex h-full flex-col rounded-2xl border border-orange-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-xl transition group-hover:bg-orange-500 group-hover:grayscale">🎨</span>
+                    <h3 class="mt-5 text-base font-black text-blue-950">Kegiatan Kreatif</h3>
+                    <p class="mt-2 flex-1 text-sm leading-7 text-slate-600">Aktivitas seni dan kreativitas untuk membantu anak tumbuh percaya diri.</p>
+                    <span class="mt-5 text-xs font-black text-orange-700">Selengkapnya →</span>
                 </article>
-                <article class="rounded-2xl border border-blue-100 bg-[#F8FBFF] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                    <span class="text-2xl">📣</span>
-                    <h3 class="mt-4 font-black text-blue-950">Pengumuman Sekolah</h3>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Informasi pendaftaran dan agenda sekolah tersedia melalui kontak resmi kami.</p>
+                <article class="group flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl transition group-hover:bg-blue-600 group-hover:grayscale">📣</span>
+                    <h3 class="mt-5 text-base font-black text-blue-950">Pengumuman Sekolah</h3>
+                    <p class="mt-2 flex-1 text-sm leading-7 text-slate-600">Informasi pendaftaran dan agenda sekolah tersedia melalui kontak resmi kami.</p>
+                    <span class="mt-5 text-xs font-black text-blue-700">Selengkapnya →</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- ================= PENDAFTARAN ================= -->
-    <section id="pendaftaran" class="relative overflow-hidden bg-[#FFF8ED] px-4 py-12 sm:px-6 lg:py-16 scroll-mt-24">
 
+<!-- ================= PENDAFTARAN ================= -->
+<section id="pendaftaran"
+    class="relative overflow-hidden bg-[#FFF8ED] px-4 py-14 sm:px-6 lg:py-20 scroll-mt-24">
 
-        <!-- DEKORASI KECIL -->
-        <div class="pointer-events-none absolute left-[8%] top-12 h-5 w-5 rounded-full bg-[#FFB45E]/40"></div>
-        <div class="pointer-events-none absolute right-[10%] bottom-16 h-7 w-7 rounded-full bg-[#A9D2E6]/50"></div>
+    <!-- DEKORASI -->
+    <div class="pointer-events-none absolute left-[8%] top-12 h-5 w-5 rounded-full bg-[#FFB45E]/40"></div>
+    <div class="pointer-events-none absolute right-[10%] bottom-16 h-7 w-7 rounded-full bg-[#A9D2E6]/50"></div>
 
+    <!-- JUDUL PPDB DI LUAR GELOMBANG -->
+    <div class="relative z-20 mb-5 text-center">
+        <span class="inline-block rounded-full bg-orange-100 px-5 py-2 text-xl font-black text-orange-700 md:text-2xl lg:text-3xl">
+            Penerimaan Peserta Didik Baru
+        </span>
+    </div>
 
-        <!-- LABEL PPDB DI LUAR GELOMBANG -->
-        <div class="relative z-20 mb-4 text-center">
-            <span class="inline-block rounded-lg bg-[#FFE5CC] px-5 py-2 text-3xl font-bold text-[#E87924] md:text-4xl lg:text-5xl">
-                Penerimaan Peserta Didik Baru
-            </span>
-        </div>
+    <!-- BINGKAI GELOMBANG -->
+    <div class="relative isolate mx-auto min-h-[560px] max-w-6xl overflow-hidden
+            sm:min-h-[520px] lg:min-h-[500px]">
 
+        <!-- BACKGROUND GELOMBANG BIRU -->
+        <svg
+            class="pointer-events-none absolute inset-0 z-0 h-full w-full"
+            viewBox="0 0 1000 400"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
 
-        <!-- AREA UTAMA GELOMBANG -->
-        <div class="relative mx-auto max-w-4xl">
-
-            <!-- BACKGROUND GELOMBANG -->
-            <svg
-                class="pointer-events-none absolute inset-0 h-full w-full"
-                viewBox="0 0 1000 400"
-                preserveAspectRatio="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true">
-
-                <path
-                    d="
+            <path
+                d="
                 M 75,45
                 C 105,15 145,15 180,32
                 C 215,49 245,45 280,28
@@ -757,94 +913,89 @@
                 C 35,105 45,65 75,45
                 Z
                 "
-                    fill="#DCEEF7"
-                    stroke="#A9D2E6"
-                    stroke-width="4"
-                    vector-effect="non-scaling-stroke" />
-            </svg>
+                fill="#DCEEF7"
+                stroke="#A9D2E6"
+                stroke-width="4"
+                vector-effect="non-scaling-stroke" />
+        </svg>
 
+        <!-- SEMUA KONTEN DI DALAM GELOMBANG -->
+        <div class="relative z-10 flex min-h-[560px] flex-col items-center justify-center gap-0 px-5 py-14 text-center sm:min-h-[520px] sm:px-12 sm:py-12 lg:min-h-[500px] lg:px-20 lg:py-12">
 
+            <!-- JUDUL -->
+            <h2 class="mx-auto max-w-3xl text-base font-extrabold leading-tight text-[#245477] sm:text-lg lg:text-xl">
+                Mulai Perjalanan Belajar Si Kecil Bersama Kami
+            </h2>
 
-            <!-- ISI BANNER -->
-            <div class="relative z-10 flex flex-col items-center px-8 pb-10 pt-10 text-center sm:px-12 sm:pb-12 sm:pt-12 lg:px-16">
+            <!-- DESKRIPSI -->
+            <p class="mx-auto mt-3 max-w-2xl text-xs leading-6 text-[#45677D] sm:text-sm sm:leading-7">
+                Isi formulir secara online. Setelah dikirim, data masuk ke admin untuk diverifikasi. Cetak bukti pendaftaran dan serahkan berkas pendukung langsung ke sekolah.
+            </p>
 
-                <!-- JUDUL -->
+            <!-- CARD PENDAFTARAN -->
+            <div class="mx-auto mt-5 w-full max-w-3xl text-left sm:mt-6">
 
-                <h2 class="mx-auto max-w-none whitespace-nowrap text-center text-base font-extrabold leading-tight text-[#245477] sm:text-xl lg:text-2xl">
-                    Mulai Perjalanan Belajar Si Kecil Bersama Kami
-                </h2>
+                <div class="rounded-2xl border-2 border-orange-300 bg-white/95 p-4 shadow-md sm:p-5 lg:p-6">
 
+                    <!-- LABEL -->
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
 
-                <!-- DESKRIPSI -->
-                <p class="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#45677D] sm:text-sm">
-                    Isi formulir secara online. Setelah dikirim, data masuk ke admin untuk diverifikasi. Cetak bukti pendaftaran dan serahkan berkas pendukung langsung ke sekolah.
-                </p>
+                        <span class="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-orange-700">
+                            ✨ Satu Alur Online
+                        </span>
 
-                <!-- KOTAK PENDAFTARAN -->
-                <div class="mx-auto mt-5 w-full max-w-lg text-left">
+                        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700">
+                            Praktis & Cepat
+                        </span>
 
-                    <div class="rounded-xl border-2 border-orange-300 bg-white/95 p-4 shadow-sm sm:p-5">
+                    </div>
 
-                        <!-- LABEL -->
-                        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <!-- JUDUL CARD -->
+                    <h3 class="text-sm font-extrabold text-blue-950 sm:text-base">
+                        Isi Formulir Pendaftaran
+                    </h3>
 
-                            <span class="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-orange-700">
-                                ✨ Satu Alur Online
-                            </span>
+                    <!-- DESKRIPSI CARD -->
+                    <p class="mt-2 text-xs leading-6 text-slate-600">
+                        Isi data calon siswa secara langsung di website tanpa perlu mencetak berkas. Nomor registrasi diterbitkan setelah pendaftaran berhasil.
+                    </p>
 
-                            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700">
-                                Praktis & Cepat
-                            </span>
+                    <!-- KEUNGGULAN -->
+                    <ul class="mt-3 space-y-2 text-xs font-medium text-slate-600">
 
-                        </div>
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-emerald-500">✓</span>
+                            <span>Pengisian formulir melalui HP atau komputer</span>
+                        </li>
 
-                        <!-- JUDUL KARTU -->
-                        <h3 class="text-base font-extrabold text-blue-950">
+                        <li class="flex items-start gap-2">
+                            <span class="font-bold text-emerald-500">✓</span>
+                            <span>Konfirmasi pendaftaran melalui WhatsApp</span>
+                        </li>
+
+                    </ul>
+
+                    <!-- TOMBOL -->
+                    <div class="mt-4 border-t border-orange-100 pt-3">
+
+                        <a
+                            href="{{ route('pendaftaran.create') }}"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF8A24] px-3 py-3 text-xs font-bold text-white shadow-sm transition duration-200 hover:bg-[#F47B12]">
+
                             Isi Formulir Pendaftaran
-                        </h3>
-                        <!-- DESKRIPSI KARTU -->
-                        <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                            Isi data calon siswa secara langsung di website tanpa perlu mencetak berkas. Nomor registrasi diterbitkan setelah pendaftaran berhasil.
-                        </p>
+                            <span aria-hidden="true">→</span>
 
-                        <!-- KEUNGGULAN -->
-                        <ul class="mt-3 space-y-1.5 text-[11px] font-medium text-slate-600">
-
-                            <li class="flex items-start gap-2">
-                                <span class="font-bold text-emerald-500">✓</span>
-                                <span>Pengisian formulir melalui HP atau komputer</span>
-                            </li>
-
-                            <li class="flex items-start gap-2">
-                                <span class="font-bold text-emerald-500">✓</span>
-                                <span>Konfirmasi pendaftaran melalui WhatsApp</span>
-                            </li>
-
-                        </ul>
-
-                        <!-- TOMBOL -->
-                        <div class="mt-3 border-t border-orange-100 pt-3">
-
-                            <a
-                                href="{{ route('pendaftaran.create') }}"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF8A24] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:bg-[#F47B12]">
-
-                                Isi Formulir Pendaftaran
-                                <span aria-hidden="true">→</span>
-
-                            </a>
-
-                        </div>
+                        </a>
 
                     </div>
 
                 </div>
-
             </div>
 
-
         </div>
-    </section>
+    </div>
+</section>
+
 
 </main>
 
@@ -852,13 +1003,13 @@
 
 <!-- ================= KONTAK ================= -->
 <section id="kontak" class="relative overflow-hidden bg-[#FFF8ED] px-6 py-16 scroll-mt-24 lg:py-20">
-    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
         <div>
             <span class="inline-flex rounded-full bg-blue-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-blue-700">Kontak Resmi</span>
-            <h2 class="mt-4 text-3xl font-black text-blue-950 sm:text-4xl">Mari Berkenalan dengan Sekolah Kami</h2>
+            <h2 class="mt-4 max-w-lg text-3xl font-black leading-tight text-blue-950 sm:text-4xl">Mari Berkenalan dengan Sekolah Kami</h2>
             <p class="mt-4 max-w-xl text-sm leading-7 text-slate-600">Hubungi kepala sekolah untuk informasi pendaftaran, program belajar, jadwal kunjungan, dan layanan sekolah.</p>
         </div>
-        <div class="grid gap-3 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-3">
             <a href="https://wa.me/6281225852505" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">💬</span><h3 class="mt-3 font-black text-blue-950">WhatsApp</h3><p class="mt-1 text-xs text-slate-500">Chat kepala sekolah</p></a>
             <a href="tel:+6281225852505" class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">☎</span><h3 class="mt-3 font-black text-blue-950">Telepon</h3><p class="mt-1 text-xs text-slate-500">+62 812-2585-2505</p></a>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=PAUD+Haqqul+Yaqin+Mertoyudan+Magelang" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-orange-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">📍</span><h3 class="mt-3 font-black text-blue-950">Lokasi</h3><p class="mt-1 text-xs text-slate-500">Buka Google Maps</p></a>
@@ -867,7 +1018,7 @@
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer class="relative overflow-hidden bg-blue-950 px-6 pb-6 pt-16 text-white">
+<footer class="relative overflow-hidden bg-blue-950 px-6 pb-6 pt-20 text-white">
 
     <!-- GELOMBANG ATAS FOOTER -->
     <div class="pointer-events-none absolute left-0 top-0 w-full overflow-hidden leading-none">
