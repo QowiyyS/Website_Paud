@@ -26,6 +26,9 @@ class RaporController extends Controller
         $periodes = PeriodeRapor::orderBy('id_periode', 'asc')->get();
 
         $query = HeadRaport::with(['anak', 'periode', 'pembuat', 'penyetuju'])
+            ->when(!$user->isAdmin(), function ($query) use ($user) {
+                $query->whereIn('id_anak', $this->anakUntukPengguna($user)->pluck('id_anak'));
+            })
             ->latest('id_rapor');
 
         if ($periodeId) {
@@ -46,11 +49,26 @@ class RaporController extends Controller
      */
     public function create(Request $request)
     {
-        $anaks = Anak::orderBy('nama_anak', 'asc')->get();
+        $user = Auth::user();
+        $anaks = $this->anakUntukPengguna($user);
         $periodes = PeriodeRapor::orderBy('id_periode', 'asc')->get();
         $selectedAnak = $request->query('anak');
 
         return view('rapor.create', compact('anaks', 'periodes', 'selectedAnak'));
+    }
+
+    private function anakUntukPengguna($user)
+    {
+        if ($user->isAdmin()) {
+            return Anak::orderBy('kelompok')->orderBy('nama_anak')->get();
+        }
+
+        $nama = strtoupper($user->nama_lengkap ?? '');
+        $kelompok = str_contains($nama, 'TATA') ? 'KB' : (str_contains($nama, 'DEWI') || str_contains($nama, 'ZEDA') ? 'TK' : null);
+
+        return $kelompok
+            ? Anak::whereRaw('UPPER(kelompok) LIKE ?', [$kelompok . '%'])->orderBy('nama_anak')->get()
+            : Anak::whereRaw('1 = 0')->get();
     }
 
     /**
@@ -66,8 +84,14 @@ class RaporController extends Controller
             'narasi.*'   => 'nullable|string',
             'judul'      => 'nullable|array',
             'judul.*'    => 'required|string|max:150',
-            'foto.*'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'foto'       => 'nullable|array',
+            'foto.*'     => 'nullable|array',
+            'foto.*.*'   => 'image|mimes:jpg,jpeg,png,webp|max:10240',
+            'caption'    => 'nullable|array',
             'caption.*'  => 'nullable|string|max:255',
+            'caption_foto' => 'nullable|array',
+            'caption_foto.*' => 'nullable|array',
+            'caption_foto.*.*' => 'nullable|string|max:255',
             'tipe'       => 'nullable|array',
             'tipe.*'     => 'nullable|in:narasi,dokumentasi,tabel',
             'tabel'      => 'nullable|array',
@@ -88,6 +112,9 @@ class RaporController extends Controller
         ]);
 
         $user = Auth::user();
+        if (!$this->anakUntukPengguna($user)->contains('id_anak', $request->id_anak)) {
+            abort(403, 'Guru hanya dapat membuat rapor untuk kelompok siswa yang menjadi tanggung jawabnya.');
+        }
 
         // Validasi hak publikasi: hanya Admin (Kepsek) yang boleh langsung menerbitkan
         if ($request->aksi === 'terbitkan' && !$user->isAdmin()) {
@@ -144,16 +171,22 @@ class RaporController extends Controller
             foreach ($urutanList as $urutan) {
                 $judul = $judulInput[$urutan] ?? 'Aspek Penilaian';
                 $isi = $narasiInput[$urutan] ?? '-';
-                $foto = $request->file("foto.$urutan");
-                BodyRaport::create([
+                $fotos = array_values(array_filter($request->file("foto.$urutan", [])));
+                $bagian = BodyRaport::create([
                     'id_rapor' => $rapor->id_rapor,
                     'jenis_bagian' => $request->input("tipe.$urutan", 'narasi'),
                     'judul_bagian' => $judul,
                     'isi_narasi' => $request->input("tipe.$urutan") === 'tabel' ? ($request->input("tabel.$urutan") ?: '-') : ($isi ?: '-'),
                     'urutan' => (int) $urutan,
-                    'lokasi_file' => $foto ? $foto->store("rapor/{$rapor->id_rapor}", 'public') : null,
-                    'caption' => $request->input("caption.$urutan"),
+                    'lokasi_file' => $fotos ? $fotos[0]->store("rapor/{$rapor->id_rapor}", 'public') : null,
+                    'caption' => $request->input("caption_foto.$urutan.0", $request->input("caption.$urutan")),
                 ]);
+                foreach (array_slice($fotos, 1) as $index => $foto) {
+                    $bagian->dokumentasi()->create([
+                        'lokasi_file' => $foto->store("rapor/{$rapor->id_rapor}", 'public'),
+                        'caption' => $request->input("caption_foto.$urutan." . ($index + 1), $request->input("caption.$urutan")),
+                    ]);
+                }
             }
 
             DB::commit();
@@ -177,11 +210,14 @@ class RaporController extends Controller
      */
     public function edit($id)
     {
-        $rapor = HeadRaport::with(['anak', 'periode', 'bagian' => function ($q) {
-            $q->orderBy('urutan', 'asc');
+        $rapor = HeadRaport::with(['anak', 'periode', 'bagian.dokumentasi' => function ($q) {
+            $q->orderBy('id_dokumentasi', 'asc');
         }, 'pembuat', 'penyetuju'])->findOrFail($id);
 
         $user = Auth::user();
+        if (!$user->isAdmin() && !$this->anakUntukPengguna($user)->contains('id_anak', $rapor->id_anak)) {
+            abort(403, 'Guru hanya dapat mengakses rapor kelompok siswa yang menjadi tanggung jawabnya.');
+        }
 
         return view('rapor.edit', compact('rapor', 'user'));
     }
@@ -191,8 +227,11 @@ class RaporController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $rapor = HeadRaport::with('bagian')->findOrFail($id);
+        $rapor = HeadRaport::with('bagian.dokumentasi')->findOrFail($id);
         $user = Auth::user();
+        if (!$user->isAdmin() && !$this->anakUntukPengguna($user)->contains('id_anak', $rapor->id_anak)) {
+            abort(403, 'Guru hanya dapat mengakses rapor kelompok siswa yang menjadi tanggung jawabnya.');
+        }
 
         $request->validate([
             'aksi'     => 'required|in:draf,ajukan,terbitkan,revisi',
@@ -200,8 +239,14 @@ class RaporController extends Controller
             'narasi.*' => 'nullable|string',
             'judul'    => 'nullable|array',
             'judul.*' => 'required|string|max:150',
-            'foto.*'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'foto' => 'nullable|array',
+            'foto.*' => 'nullable|array',
+            'foto.*.*' => 'image|mimes:jpg,jpeg,png,webp|max:10240',
+            'caption' => 'nullable|array',
             'caption.*' => 'nullable|string|max:255',
+            'caption_foto' => 'nullable|array',
+            'caption_foto.*' => 'nullable|array',
+            'caption_foto.*.*' => 'nullable|string|max:255',
             'tipe' => 'nullable|array',
             'tipe.*' => 'nullable|in:narasi,dokumentasi,tabel',
             'tabel' => 'nullable|array',
@@ -236,17 +281,25 @@ class RaporController extends Controller
                 $urutan = $bagian->urutan;
                 $urutanTerpakai[] = (int) $urutan;
                 if ($request->boolean("hapus_aspek.$urutan")) {
+                     foreach ($bagian->dokumentasi as $dokumentasi) {
+                         Storage::disk('public')->delete($dokumentasi->lokasi_file);
+                     }
+                     if ($bagian->lokasi_file) {
+                         Storage::disk('public')->delete($bagian->lokasi_file);
+                     }
                     DB::table('komentar_rapor')->where('id_blok', $bagian->id_blok)->delete();
                     DB::table('riwayat_perubahan')->where('id_blok', $bagian->id_blok)->delete();
                     $bagian->delete();
                     continue;
                 }
-                $narasiBaru = $request->narasi[$urutan] ?? $bagian->isi_narasi;
+                $tipeBaru = $request->input("tipe.$urutan", $bagian->jenis_bagian);
+                $narasiBaru = $tipeBaru === 'tabel' ? ($request->input("tabel.$urutan", $bagian->isi_narasi) ?: '-') : ($request->narasi[$urutan] ?? $bagian->isi_narasi);
                 $judulBaru = $request->input("judul.$urutan", $bagian->judul_bagian);
-                $fotoBaru = $request->file("foto.$urutan");
+                $fotosBaru = array_values(array_filter($request->file("foto.$urutan", [])));
+                $fotoBaru = $fotosBaru[0] ?? null;
                 $hapusFoto = $request->boolean("hapus_foto.$urutan");
 
-                if ($narasiBaru !== $bagian->isi_narasi || $judulBaru !== $bagian->judul_bagian) {
+                if ($narasiBaru !== $bagian->isi_narasi || $judulBaru !== $bagian->judul_bagian || $tipeBaru !== $bagian->jenis_bagian) {
                     RiwayatPerubahan::create([
                         'id_rapor'        => $rapor->id_rapor,
                         'id_blok'         => $bagian->id_blok,
@@ -257,17 +310,32 @@ class RaporController extends Controller
                     ]);
 
                     $bagian->isi_narasi = $narasiBaru ?: '-';
+                     $bagian->jenis_bagian = $tipeBaru;
                     $bagian->judul_bagian = $judulBaru;
                 }
 
                 if ($fotoBaru) {
                     $bagian->lokasi_file = $fotoBaru->store("rapor/{$rapor->id_rapor}", 'public');
+                    foreach ($bagian->dokumentasi as $dokumentasi) {
+                        Storage::disk('public')->delete($dokumentasi->lokasi_file);
+                        $dokumentasi->delete();
+                    }
+                    foreach (array_slice($fotosBaru, 1) as $index => $foto) {
+                        $bagian->dokumentasi()->create([
+                            'lokasi_file' => $foto->store("rapor/{$rapor->id_rapor}", 'public'),
+                            'caption' => $request->input("caption_foto.$urutan." . ($index + 1), $request->input("caption.$urutan")),
+                        ]);
+                    }
                 } elseif ($hapusFoto) {
                     $bagian->lokasi_file = null;
                     $bagian->caption = null;
+                    foreach ($bagian->dokumentasi as $dokumentasi) {
+                        Storage::disk('public')->delete($dokumentasi->lokasi_file);
+                        $dokumentasi->delete();
+                    }
                 }
                 if ($fotoBaru || !$hapusFoto) {
-                    $bagian->caption = $request->input("caption.$urutan", $bagian->caption);
+                    $bagian->caption = $request->input("caption_foto.$urutan.0", $request->input("caption.$urutan", $bagian->caption));
                 }
                 $bagian->save();
             }
@@ -277,16 +345,20 @@ class RaporController extends Controller
                 if (in_array($urutan, $urutanTerpakai, true) || $request->boolean("hapus_aspek.$urutan")) {
                     continue;
                 }
-                $foto = $request->file("foto.$urutan");
+                $fotos = array_values(array_filter($request->file("foto.$urutan", [])));
                 BodyRaport::create([
                     'id_rapor' => $rapor->id_rapor,
-                    'jenis_bagian' => 'narasi',
+                    'jenis_bagian' => $request->input("tipe.$urutan", 'narasi'),
                     'judul_bagian' => $request->input("judul.$urutan"),
-                    'isi_narasi' => $request->input("narasi.$urutan", '-') ?: '-',
+                    'isi_narasi' => $request->input("tipe.$urutan") === 'tabel' ? ($request->input("tabel.$urutan") ?: '-') : ($request->input("narasi.$urutan", '-') ?: '-'),
                     'urutan' => $urutan,
-                    'lokasi_file' => $foto ? $foto->store("rapor/{$rapor->id_rapor}", 'public') : null,
-                    'caption' => $request->input("caption.$urutan"),
+                    'lokasi_file' => $fotos ? $fotos[0]->store("rapor/{$rapor->id_rapor}", 'public') : null,
+                    'caption' => $request->input("caption_foto.$urutan.0", $request->input("caption.$urutan")),
                 ]);
+                $bagianBaru = BodyRaport::where('id_rapor', $rapor->id_rapor)->where('urutan', $urutan)->first();
+                foreach (array_slice($fotos, 1) as $index => $foto) {
+                    $bagianBaru->dokumentasi()->create(['lokasi_file' => $foto->store("rapor/{$rapor->id_rapor}", 'public'), 'caption' => $request->input("caption_foto.$urutan." . ($index + 1))]);
+                }
             }
 
             $rapor->penilaian_agama = $request->input('agama', $rapor->penilaian_agama ?? []);
@@ -347,7 +419,7 @@ class RaporController extends Controller
             'anak.wali',
             'periode',
             'bagian' => function ($q) {
-                $q->orderBy('urutan', 'asc');
+                $q->with('dokumentasi')->orderBy('urutan', 'asc');
             },
             'pembuat',
             'penyetuju',
@@ -355,6 +427,9 @@ class RaporController extends Controller
         ])->findOrFail($id);
 
         $user = Auth::user();
+        if ($user->isGuru() && !$user->isAdmin() && !$this->anakUntukPengguna($user)->contains('id_anak', $rapor->id_anak)) {
+            abort(403, 'Guru hanya dapat melihat rapor kelompok siswa yang menjadi tanggung jawabnya.');
+        }
 
         // Validasi untuk Wali Murid:
         // 1. Rapor HARUS berstatus 'diterbitkan'

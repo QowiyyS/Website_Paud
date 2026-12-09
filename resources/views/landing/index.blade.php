@@ -718,11 +718,11 @@
                     Program Pendidikan
                 </span> -->
 
-                <h2 class="mt-1 text-3xl font-extrabold text-blue-950 sm:text-4xl">
+                <h2 class="hero-fade-up scroll-replay mt-1 text-3xl font-extrabold text-blue-950 sm:text-4xl">
                     Pilihan Program untuk Si Kecil
                 </h2>
 
-                <p class="mx-auto mt-4 max-w-2xl leading-8 text-slate-600">
+                <p class="hero-fade-up scroll-replay mx-auto mt-4 max-w-2xl leading-8 text-slate-600" style="animation-delay: .2s;">
                     PAUD Haqqul Yaqin menyediakan program pendidikan
                     untuk mendukung perjalanan belajar anak usia dini.
                 </p>
