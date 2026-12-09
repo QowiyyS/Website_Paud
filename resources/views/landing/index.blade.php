@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Beranda | PAUD Haqqul Yaqin')
 
@@ -855,6 +855,70 @@
         </div>
     </section>
 
+    <!-- ================= KEGIATAN SEKOLAH ================= -->
+    <section id="kegiatan" class="relative overflow-hidden bg-[#168CF2] px-4 py-12 sm:px-6 sm:py-16 scroll-mt-24 lg:py-20">
+        <div class="mx-auto max-w-6xl">
+            <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl">
+                <div id="activity-slides" class="relative min-h-[460px] sm:min-h-[560px]">
+                    @php
+                        $kegiatanContoh = [
+                            ['foto' => 'fotoprogramKB.jpg', 'tag' => 'BELAJAR SAMBIL BERMAIN', 'judul' => 'Pengalaman Belajar Seru Bersama Teman', 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Anak-anak belajar, bereksplorasi, dan tumbuh bersama dalam suasana yang menyenangkan.', 'tanggal' => '2026-12-09'],
+                            ['foto' => 'fotoprogramTK.jpg', 'tag' => 'AKTIVITAS SEKOLAH', 'judul' => 'Aktivitas Kreatif untuk Si Kecil', 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Kegiatan dirancang untuk mendukung kreativitas dan perkembangan anak.', 'tanggal' => '2026-12-09'],
+                            ['foto' => 'penuh_kepedulian.jpg', 'tag' => 'KEGIATAN PAUD', 'judul' => 'Momen Kebersamaan di PAUD Haqqul Yaqin', 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Setiap kegiatan menjadi kesempatan untuk belajar dan berbagi.', 'tanggal' => '2026-12-09'],
+                        ];
+                    @endphp
+                    @foreach ($kegiatanContoh as $index => $kegiatanItem)
+                        <article class="activity-slide absolute inset-0 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }} transition-opacity duration-700" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                            <img src="{{ asset('images/' . $kegiatanItem['foto']) }}" alt="Foto {{ strtolower($kegiatanItem['tag']) }}" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-950/85 via-blue-950/35 to-blue-900/10"></div>
+                            <div class="absolute inset-0 flex items-end p-6 sm:p-10 lg:p-12">
+                                <div class="max-w-3xl text-white">
+                                    <span class="inline-flex rounded-full bg-yellow-400 px-3 py-1.5 text-[10px] font-black tracking-wide text-blue-950 sm:text-xs">{{ $kegiatanItem['tag'] }}</span>
+                                    <h2 class="mt-4 text-2xl font-black leading-tight sm:text-4xl">{{ $kegiatanItem['judul'] }}</h2>
+                                    <p class="mt-3 max-w-2xl text-sm leading-6 text-blue-50 sm:text-base sm:leading-7">{{ $kegiatanItem['deskripsi'] }}</p>
+                                    <div class="mt-4 flex items-center gap-2 text-sm font-semibold text-yellow-300"><span aria-hidden="true">⌖</span><span>PAUD Haqqul Yaqin</span><span class="ml-3" aria-hidden="true">▣</span><time datetime="{{ $kegiatanItem['tanggal'] }}">{{ \Carbon\Carbon::parse($kegiatanItem['tanggal'])->translatedFormat('j F Y') }}</time></div>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                    <button type="button" id="activity-prev" aria-label="Kegiatan sebelumnya" class="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-blue-500/90 p-3 text-white shadow-lg transition hover:bg-blue-600">‹</button>
+                    <button type="button" id="activity-next" aria-label="Kegiatan berikutnya" class="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-blue-500/90 p-3 text-white shadow-lg transition hover:bg-blue-600">›</button>
+                </div>
+            </div>
+            <div id="activity-dots" class="mt-5 flex justify-center gap-2" aria-label="Pilih kegiatan">
+                @foreach ($kegiatanContoh as $index => $kegiatanItem)
+                    <button type="button" class="activity-dot h-2.5 w-2.5 rounded-full bg-white/50 transition-all {{ $index === 0 ? 'w-8 bg-yellow-400' : '' }}" data-slide="{{ $index }}" aria-label="Tampilkan kegiatan {{ $index + 1 }}"></button>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = [...document.querySelectorAll('.activity-slide')];
+            const dots = [...document.querySelectorAll('.activity-dot')];
+            if (!slides.length) return;
+            let active = 0;
+            const show = (index) => {
+                active = (index + slides.length) % slides.length;
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('opacity-100', i === active);
+                    slide.classList.toggle('opacity-0', i !== active);
+                    slide.classList.toggle('pointer-events-none', i !== active);
+                    slide.setAttribute('aria-hidden', i === active ? 'false' : 'true');
+                });
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('w-8', i === active);
+                    dot.classList.toggle('bg-yellow-400', i === active);
+                    dot.classList.toggle('bg-white/50', i !== active);
+                });
+            };
+            document.getElementById('activity-prev')?.addEventListener('click', () => show(active - 1));
+            document.getElementById('activity-next')?.addEventListener('click', () => show(active + 1));
+            dots.forEach(dot => dot.addEventListener('click', () => show(Number(dot.dataset.slide))));
+            setInterval(() => show(active + 1), 6000);
+        });
+    </script>
 
 <!-- ================= PENDAFTARAN ================= -->
 <section id="pendaftaran"
