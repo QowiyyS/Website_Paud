@@ -36,6 +36,7 @@ Route::middleware(['auth', 'peran:admin,admin_guru,guru'])->prefix('rapor')->nam
     Route::post('/', [RaporController::class, 'store'])->name('store');
     Route::get('/{id}/edit', [RaporController::class, 'edit'])->name('edit');
     Route::put('/{id}', [RaporController::class, 'update'])->name('update');
+    Route::delete('/{id}', [RaporController::class, 'destroy'])->name('destroy');
 });
 
 // Detail / Cetak Rapor (Admin, Guru, & Wali Murid dengan validasi status 'diterbitkan')

@@ -115,6 +115,18 @@ class HeadRaport extends Model
     }
 
     /**
+     * Relasi rapor dengan urutan seluruh section.
+     */
+    public function sections(): HasMany
+    {
+        return $this->hasMany(
+            RaporSection::class,
+            'id_rapor',
+            'id_rapor'
+        )->orderBy('urutan')->orderBy('id_section');
+    }
+
+    /**
      * Relasi rapor dengan isi atau blok rapor.
      */
     public function bagian(): HasMany
@@ -123,7 +135,7 @@ class HeadRaport extends Model
             BodyRaport::class,
             'id_rapor',
             'id_rapor'
-        );
+        )->orderBy('urutan')->orderBy('id_blok');
     }
 
     /**

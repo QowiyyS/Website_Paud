@@ -36,6 +36,15 @@ class BodyRaport extends Model
         );
     }
 
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(
+            RaporSection::class,
+            'id_blok',
+            'id_blok'
+        );
+    }
+
     /**
      * Relasi bagian rapor dengan komentar.
      */

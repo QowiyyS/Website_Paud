@@ -7,6 +7,8 @@ use App\Models\HeadRaport;
 use App\Models\Pengguna;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
 class RaporAdminController extends Controller
 {
@@ -18,6 +20,7 @@ class RaporAdminController extends Controller
     public function index(Request $request)
     {
         $query = HeadRaport::with(['anak', 'periode', 'pembuat'])
+            ->orderByDesc('dibuat_pada')
             ->orderByDesc('id_rapor');
 
         if ($request->filled('status')) {
@@ -30,18 +33,23 @@ class RaporAdminController extends Controller
 
     public function show($id_rapor)
     {
-        $rapor = HeadRaport::with([
+        $relations = [
             'anak',
             'periode',
             'pembuat',
             'penyetuju',
             'penerbit',
             'blok' => function ($q) {
-                $q->orderBy('urutan');
+                $q->with('dokumentasi')->orderBy('urutan');
             },
             'blok.komentar.pengguna',
             'riwayat.pengguna',
-        ])->findOrFail($id_rapor);
+        ];
+        if (Schema::hasTable('rapor_section')) {
+            $relations[] = 'sections';
+        }
+
+        $rapor = HeadRaport::with($relations)->findOrFail($id_rapor);
 
         return view('admin.rapor.show', compact('rapor'));
     }
@@ -82,15 +90,29 @@ class RaporAdminController extends Controller
 
     public function destroy($id_rapor)
     {
-        $rapor = HeadRaport::findOrFail($id_rapor);
+        $rapor = HeadRaport::with('blok.dokumentasi')->findOrFail($id_rapor);
 
         DB::transaction(function () use ($rapor) {
-            $blokIds = DB::table('body_raport')
-                ->where('id_rapor', $rapor->id_rapor)
-                ->pluck('id_blok');
+            foreach ($rapor->blok as $blok) {
+                if ($blok->lokasi_file) {
+                    Storage::disk('public')->delete($blok->lokasi_file);
+                }
+                foreach ($blok->dokumentasi as $dok) {
+                    Storage::disk('public')->delete($dok->lokasi_file);
+                }
+            }
+
+            $blokIds = $rapor->blok->pluck('id_blok');
 
             if ($blokIds->isNotEmpty()) {
                 DB::table('komentar_rapor')->whereIn('id_blok', $blokIds)->delete();
+                if (Schema::hasTable('dokumentasi_raport')) {
+                    DB::table('dokumentasi_raport')->whereIn('id_blok', $blokIds)->delete();
+                }
+            }
+
+            if (Schema::hasTable('rapor_section')) {
+                DB::table('rapor_section')->where('id_rapor', $rapor->id_rapor)->delete();
             }
 
             DB::table('riwayat_perubahan')->where('id_rapor', $rapor->id_rapor)->delete();

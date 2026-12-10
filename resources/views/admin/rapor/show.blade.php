@@ -109,24 +109,10 @@
         <div class="space-y-4">
             @forelse($rapor->blok as $blok)
                 <div class="rounded-2xl border border-orange-100 bg-[#FFF8ED]/50 p-5">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 text-[11px] font-black text-white">
-                            {{ $blok->urutan }}
-                        </span>
-                        <h4 class="text-sm font-black text-blue-950">
-                            {{ $blok->judul_bagian ?? ucfirst($blok->jenis_bagian) }}
-                        </h4>
-                    </div>
-                                        @if($blok->isi_narasi)
-                        <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line pl-8">{{ $blok->isi_narasi }}</p>
-                    @endif
-                    @if($blok->lokasi_file)
-                        <img src="{{ asset('storage/' . $blok->lokasi_file) }}" alt="Dokumentasi {{ $blok->judul_bagian }}" class="mt-3 ml-8 max-h-56 rounded-xl object-contain">
-                        @if($blok->caption)<p class="ml-8 mt-1 text-[11px] italic text-slate-500">{{ $blok->caption }}</p>@endif
-                    @endif
+                    @include('rapor._bagian-tambahan', ['bagian' => $blok, 'huruf' => (string) $loop->iteration])
                 </div>
             @empty
-                <p class="py-6 text-center text-xs text-slate-400">Belum ada blok narasi yang diinput.</p>
+                <p class="py-6 text-center text-xs text-slate-400">Belum ada aspek penilaian tambahan yang diinput.</p>
             @endforelse
         </div>
     </div>

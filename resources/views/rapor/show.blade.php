@@ -1,4 +1,4 @@
-﻿
+
 @extends('layouts.app')
 
 @section('title', 'Laporan Perkembangan Anak | ' . $rapor->anak->nama_anak)
@@ -11,16 +11,6 @@
     | Persiapan Data Rapor
     |--------------------------------------------------------------------------
     */
-
-    // Bagian lingkup perkembangan yang benar-benar memiliki isi.
-    $daftarBagian = collect($rapor->bagian ?? [])
-        ->filter(function ($bagian) {
-            return !empty(trim((string) $bagian->judul_bagian))
-                || !empty(trim((string) $bagian->isi_narasi))
-                || !empty($bagian->lokasi_file)
-                || $bagian->dokumentasi->isNotEmpty();
-        })
-        ->values();
 
     // Data agama: buang poin kosong dan kelompok yang tidak memiliki poin.
     $dataAgama = collect($rapor->penilaian_agama ?? [])
@@ -46,6 +36,9 @@
             return !empty(trim((string) ($item['item'] ?? '')));
         })
         ->values();
+
+    // Daftar section terurut global dari controller (fallback jika tidak dikirim).
+    $sectionsToRender = $orderedSections ?? \App\Http\Controllers\RaporController::buildOrderedSections($rapor);
 
     // Nomor huruf bagian rapor. Hanya bertambah jika bagian ditampilkan.
     $nomorBagian = 0;
@@ -252,454 +245,240 @@
             </div>
         </div>
 
-        <!-- A. LINGKUP PERKEMBANGAN -->
-        @if($daftarBagian->isNotEmpty())
+        <!-- SELURUH BAGIAN RAPOR SESUAI URUTAN GLOBAL -->
+        @foreach($sectionsToRender as $sec)
+            @if($sec['type'] === 'tambahan' && !empty($sec['bagian']))
+                @php
+                    $bagian = $sec['bagian'];
+                    $punyaIsi = !empty(trim((string) $bagian->judul_bagian))
+                        || !empty(trim((string) $bagian->isi_narasi))
+                        || !empty($bagian->lokasi_file)
+                        || $bagian->dokumentasi->isNotEmpty();
+                @endphp
+                @if($punyaIsi)
+                    @include('rapor._bagian-tambahan', [
+                        'bagian' => $bagian,
+                        'huruf' => chr(65 + $nomorBagian++),
+                    ])
+                @endif
+            @elseif($sec['type'] === 'standar')
+                @switch($sec['key'])
+                    @case('lingkup')
+                        @php
+                            $lingkupSubItems = collect($sec['items'] ?? [])->filter(function ($b) {
+                                return !empty(trim((string) $b->judul_bagian))
+                                    || !empty(trim((string) $b->isi_narasi))
+                                    || !empty($b->lokasi_file)
+                                    || ($b->dokumentasi && $b->dokumentasi->isNotEmpty());
+                            })->values();
+                        @endphp
+                        @if($lingkupSubItems->isNotEmpty())
+                            <section class="mt-8 rapor-content-block">
+                                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
+                                    {{ chr(65 + $nomorBagian++) }}. Lingkup Perkembangan
+                                </h2>
+                                <div class="space-y-4">
+                                    @foreach($lingkupSubItems as $subBagian)
+                                        @include('rapor._bagian-tambahan', [
+                                            'bagian' => $subBagian,
+                                            'isSubItem' => true,
+                                            'nomor' => $loop->iteration,
+                                        ])
+                                    @endforeach
+                                </div>
+                            </section>
+                        @endif
+                        @break
 
-            <section class="mt-8 rapor-content-block">
+                    @case('agama')
+                        @if($kelompokAgama->isNotEmpty())
+                            <section class="mt-8 rapor-content-block">
+                                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
+                                    {{ chr(65 + $nomorBagian++) }}. Perkembangan Agama
+                                </h2>
 
-                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
-                    {{ chr(65 + $nomorBagian++) }}. Lingkup Perkembangan
-                </h2>
+                                @foreach($kelompokAgama as $kelompok => $items)
+                                    <div class="mb-5 last:mb-0 overflow-x-auto">
+                                        <h3 class="mb-2 text-xs font-black text-slate-800" style="text-transform: capitalize;">
+                                            {{ $loop->iteration }}. {{ $kelompok }}
+                                        </h3>
 
-                <div class="space-y-4">
-
-                    @foreach($daftarBagian as $bagian)
-
-                        <article class="rapor-content-block border border-black p-4">
-
-                            <h3 class="text-sm font-black text-slate-900">
-                                {{ $loop->iteration }}. {{ $bagian->judul_bagian }}
-                            </h3>
-
-                            @if($bagian->isi_narasi)
-
-                                <div class="mt-2 whitespace-pre-line text-xs leading-6 text-slate-800">
-
-                                    @if($bagian->jenis_bagian === 'tabel')
-
-                                        @php
-                                            $tableRows = preg_split('/\r?\n/', $bagian->isi_narasi);
-                                            $tableHeader = array_shift($tableRows);
-
-                                            $tableRows = collect($tableRows)
-                                                ->filter(fn ($row) => trim($row) !== '')
-                                                ->values();
-
-                                            $tableNote = $tableRows->first(
-                                                fn ($row) => str_starts_with(trim($row), 'Catatan:')
-                                            );
-                                        @endphp
-
-                                        @if($tableHeader)
-
-                                            <table class="w-full border-collapse border border-black">
-
-                                                <thead>
+                                        <table class="w-full border-collapse border border-black text-xs">
+                                            <thead class="font-bold">
+                                                <tr class="bg-white">
+                                                    <th rowspan="2" class="border border-black p-2 w-12">No.</th>
+                                                    <th rowspan="2" class="border border-black p-2 text-left">
+                                                        {{ $kelompok === 'Tilawati'
+                                                            ? 'Tilawati'
+                                                            : ($kelompok === 'Doa Harian'
+                                                                ? 'Hafalan Doa'
+                                                                : ($kelompok === 'Surat Pendek' ? 'Hafalan Surat' : $kelompok)) }}
+                                                    </th>
+                                                    <th colspan="4" class="border border-black p-2">Penilaian</th>
+                                                </tr>
+                                                <tr class="bg-white">
+                                                    @foreach(['Mumtaz', 'Jayyid Jiddan', 'Jayyid', 'Maqbul'] as $level)
+                                                        <th class="border border-black p-2">{{ $level }}</th>
+                                                    @endforeach
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach($items as $nilai)
                                                     <tr>
-                                                        @foreach(explode('|', $tableHeader) as $sel)
-                                                            <th class="border border-black bg-slate-50 p-2 text-left">
-                                                                {{ trim($sel) }}
-                                                            </th>
+                                                        <td class="border border-black p-2 text-center">{{ $loop->iteration }}</td>
+                                                        <td class="border border-black p-2">{{ $nilai['item'] }}</td>
+                                                        @foreach(['Mumtaz', 'Jayyid Jiddan', 'Jayyid', 'Maqbul'] as $level)
+                                                            <td class="border border-black p-2 text-center">
+                                                                {{ ($nilai['nilai'] ?? '') === $level ? '✓' : '' }}
+                                                            </td>
                                                         @endforeach
                                                     </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                    @foreach($tableRows as $baris)
-
-                                                        @if(!str_starts_with(trim($baris), 'Catatan:'))
-
-                                                            <tr>
-                                                                @foreach(explode('|', $baris) as $sel)
-                                                                    <td class="border border-black p-2">
-                                                                        {{ trim($sel) }}
-                                                                    </td>
-                                                                @endforeach
-                                                            </tr>
-
-                                                        @endif
-
-                                                    @endforeach
-                                                </tbody>
-
-                                            </table>
-
-                                        @endif
-
-                                        @if($tableNote)
-                                            <p class="mt-2 text-[10px] text-slate-700">
-                                                {{ trim($tableNote) }}
-                                            </p>
-                                        @endif
-
-                                    @else
-
-                                        {{ $bagian->isi_narasi }}
-
-                                    @endif
-
-                                </div>
-
-                            @endif
-
-                            <!-- DOKUMENTASI -->
-                            @if($bagian->lokasi_file || $bagian->dokumentasi->isNotEmpty())
-
-                                <div class="mt-4 border-t border-black pt-3">
-
-                                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-
-                                        @if($bagian->lokasi_file)
-
-                                            <figure class="min-w-0 text-center">
-
-                                                <img src="{{ asset('storage/' . $bagian->lokasi_file) }}"
-                                                     alt="Dokumentasi {{ $bagian->judul_bagian }}"
-                                                     class="h-32 w-full rounded-lg object-cover object-center sm:h-36">
-
-                                                @if($bagian->caption)
-                                                    <figcaption class="mt-2 text-[11px] italic leading-5 text-slate-500">
-                                                        {{ $bagian->caption }}
-                                                    </figcaption>
-                                                @endif
-
-                                            </figure>
-
-                                        @endif
-
-                                        @foreach($bagian->dokumentasi as $dokumentasi)
-
-                                            <figure class="min-w-0 text-center">
-
-                                                <img src="{{ asset('storage/' . $dokumentasi->lokasi_file) }}"
-                                                     alt="Dokumentasi {{ $bagian->judul_bagian }}"
-                                                     class="h-32 w-full rounded-lg object-cover object-center sm:h-36">
-
-                                                @if($dokumentasi->caption)
-                                                    <figcaption class="mt-2 text-[11px] italic leading-5 text-slate-500">
-                                                        {{ $dokumentasi->caption }}
-                                                    </figcaption>
-                                                @endif
-
-                                            </figure>
-
-                                        @endforeach
-
+                                                @endforeach
+                                            </tbody>
+                                        </table>
                                     </div>
+                                @endforeach
+
+                                <p class="mt-2 text-[10px] text-slate-700">
+                                    Mumtaz (Istimewa): 90–100 ·
+                                    Jayyid Jiddan (Sangat Baik): 80–89 ·
+                                    Jayyid (Baik): 70–79 ·
+                                    Maqbul (Cukup): 60–69
+                                </p>
+                            </section>
+                        @endif
+                        @break
+
+                    @case('karakter')
+                        @if($dataKarakter->isNotEmpty())
+                            <section class="mt-8 rapor-content-block">
+                                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
+                                    {{ chr(65 + $nomorBagian++) }}. Karakter
+                                </h2>
+
+                                <div class="overflow-x-auto">
+                                    <table class="w-full border-collapse border border-black text-xs">
+                                        <thead class="font-bold">
+                                            <tr>
+                                                <th rowspan="2" class="border border-black p-2 w-12">No.</th>
+                                                <th rowspan="2" class="border border-black p-2 text-left">Bidang Perkembangan Karakter</th>
+                                                <th colspan="3" class="border border-black p-2">Capaian Perkembangan Anak</th>
+                                            </tr>
+                                            <tr>
+                                                @foreach(['MM', 'C', 'M'] as $nilai)
+                                                    <th class="border border-black p-2">{{ $nilai }}</th>
+                                                @endforeach
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($dataKarakter as $item)
+                                                <tr>
+                                                    <td class="border border-black p-2 text-center">{{ $loop->iteration }}</td>
+                                                    <td class="border border-black p-2">{{ $item['item'] }}</td>
+                                                    @foreach(['MM', 'C', 'M'] as $nilai)
+                                                        <td class="border border-black p-2 text-center">
+                                                            {{ ($item['nilai'] ?? '') === $nilai ? '✓' : '' }}
+                                                        </td>
+                                                    @endforeach
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
                                 </div>
 
-                            @endif
+                                <p class="mt-2 text-[10px]">
+                                    MM: Mulai Muncul · C: Cakap · M: Mahir
+                                </p>
+                            </section>
+                        @endif
+                        @break
 
-                        </article>
+                    @case('tumbuh')
+                        @if($dataTumbuhKembang->isNotEmpty())
+                            <section class="mt-8 rapor-content-block">
+                                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
+                                    {{ chr(65 + $nomorBagian++) }}. Tumbuh Kembang Anak
+                                </h2>
 
-                    @endforeach
+                                <div class="overflow-x-auto">
+                                    <table class="w-full border-collapse border border-black text-xs">
+                                        <thead class="font-bold">
+                                            <tr>
+                                                <th rowspan="2" class="border border-black p-2 w-12">No.</th>
+                                                <th rowspan="2" class="border border-black p-2 text-left">Keadaan<br>Tumbuh Kembang</th>
+                                                <th colspan="3" class="border border-black p-2">Penilaian</th>
+                                            </tr>
+                                            <tr>
+                                                @foreach(['Baik', 'Cukup', 'Kurang'] as $nilai)
+                                                    <th class="border border-black p-2">{{ $nilai }}</th>
+                                                @endforeach
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($dataTumbuhKembang as $item)
+                                                <tr>
+                                                    <td class="border border-black p-2 text-center">{{ $loop->iteration }}</td>
+                                                    <td class="border border-black p-2">{{ $item['item'] }}</td>
+                                                    @foreach(['Baik', 'Cukup', 'Kurang'] as $nilai)
+                                                        <td class="border border-black p-2 text-center">
+                                                            {{ ($item['nilai'] ?? '') === $nilai ? '✓' : '' }}
+                                                        </td>
+                                                    @endforeach
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
 
-                </div>
-            </section>
+                                <p class="mt-2 text-[10px]">
+                                    Keterangan: Baik · Cukup · Kurang
+                                </p>
+                            </section>
+                        @endif
+                        @break
 
-        @endif
+                    @case('refleksi-guru')
+                        <section class="mt-8 rapor-content-block">
+                            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
+                                {{ chr(65 + $nomorBagian++) }}. Refleksi Guru
+                            </h2>
+                            <div class="min-h-32 whitespace-pre-line border border-black p-4 text-xs leading-6">{{ trim((string) ($rapor->refleksi_guru ?? '')) }}</div>
+                        </section>
+                        @break
 
-        <!-- PERKEMBANGAN AGAMA -->
-        @if($kelompokAgama->isNotEmpty())
+                    @case('refleksi-orang-tua')
+                        <section class="mt-8 rapor-content-block">
+                            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
+                                {{ chr(65 + $nomorBagian++) }}. Refleksi Orang Tua
+                            </h2>
+                            <div style="min-height: 300px" class="whitespace-pre-line border border-black p-4 text-xs leading-6">{{ trim((string) ($rapor->refleksi_orang_tua ?? '')) }}</div>
+                        </section>
+                        @break
 
-            <section class="mt-8 rapor-content-block">
-
-                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
-                    {{ chr(65 + $nomorBagian++) }}. Perkembangan Agama
-                </h2>
-
-                @foreach($kelompokAgama as $kelompok => $items)
-
-                    <div class="mb-5 last:mb-0">
-
-                        <h3 class="mb-2 text-xs font-black uppercase text-slate-800">
-                            {{ $kelompok }}
-                        </h3>
-
-                        <table class="w-full border-collapse border border-black text-xs">
-
-                            <thead class="font-bold">
-
-                                <tr class="bg-white">
-                                    <th rowspan="2" class="border border-black p-2">No.</th>
-
-                                    <th rowspan="2" class="border border-black p-2 text-left">
-                                        {{ $kelompok === 'Tilawati'
-                                            ? 'Tilawati'
-                                            : ($kelompok === 'Doa Harian'
-                                                ? 'Hafalan Doa'
-                                                : 'Hafalan Surat') }}
-                                    </th>
-
-                                    <th colspan="4" class="border border-black p-2">
-                                        Penilaian
-                                    </th>
-                                </tr>
-
-                                <tr class="bg-white">
-                                    @foreach(['Mumtaz', 'Jayyid Jiddan', 'Jayyid', 'Maqbul'] as $level)
-                                        <th class="border border-black p-2">
-                                            {{ $level }}
-                                        </th>
+                    @case('kehadiran')
+                        <section class="mt-8 rapor-content-block">
+                            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
+                                {{ chr(65 + $nomorBagian++) }}. Ketidakhadiran
+                            </h2>
+                            <table class="w-full border-collapse border border-black text-xs">
+                                <tbody>
+                                    @foreach([
+                                        'sakit' => 'Sakit',
+                                        'izin' => 'Izin',
+                                        'tanpa_keterangan' => 'Tanpa Keterangan'
+                                    ] as $key => $label)
+                                        <tr>
+                                            <td class="border border-black p-2">{{ $label }}</td>
+                                            <td class="w-28 border border-black p-2 text-center">{{ $rapor->kehadiran[$key] ?? 0 }}</td>
+                                        </tr>
                                     @endforeach
-                                </tr>
-
-                            </thead>
-
-                            <tbody>
-
-                                @foreach($items as $nilai)
-
-                                    <tr>
-
-                                        <td class="border border-black p-2 text-center">
-                                            {{ $loop->iteration }}
-                                        </td>
-
-                                        <td class="border border-black p-2">
-                                            {{ $nilai['item'] }}
-                                        </td>
-
-                                        @foreach(['Mumtaz', 'Jayyid Jiddan', 'Jayyid', 'Maqbul'] as $level)
-
-                                            <td class="border border-black p-2 text-center">
-                                                {{ ($nilai['nilai'] ?? '') === $level ? '✓' : '' }}
-                                            </td>
-
-                                        @endforeach
-
-                                    </tr>
-
-                                @endforeach
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                @endforeach
-
-                <p class="mt-2 text-[10px] text-slate-700">
-                    Mumtaz (Istimewa): 90–100 ·
-                    Jayyid Jiddan (Sangat Baik): 80–89 ·
-                    Jayyid (Baik): 70–79 ·
-                    Maqbul (Cukup): 60–69
-                </p>
-
-            </section>
-
-        @endif
-
-        <!-- KARAKTER -->
-        @if($dataKarakter->isNotEmpty())
-
-            <section class="mt-8 rapor-content-block">
-
-                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
-                    {{ chr(65 + $nomorBagian++) }}. Karakter
-                </h2>
-
-                <table class="w-full border-collapse border border-black text-xs">
-
-                    <thead class="font-bold">
-
-                        <tr>
-                            <th rowspan="2" class="border border-black p-2">No.</th>
-
-                            <th rowspan="2" class="border border-black p-2 text-left">
-                                Bidang Perkembangan Karakter
-                            </th>
-
-                            <th colspan="3" class="border border-black p-2">
-                                Capaian Perkembangan Anak
-                            </th>
-                        </tr>
-
-                        <tr>
-                            @foreach(['MM', 'C', 'M'] as $nilai)
-                                <th class="border border-black p-2">
-                                    {{ $nilai }}
-                                </th>
-                            @endforeach
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        @foreach($dataKarakter as $item)
-
-                            <tr>
-
-                                <td class="border border-black p-2 text-center">
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td class="border border-black p-2">
-                                    {{ $item['item'] }}
-                                </td>
-
-                                @foreach(['MM', 'C', 'M'] as $nilai)
-
-                                    <td class="border border-black p-2 text-center">
-                                        {{ ($item['nilai'] ?? '') === $nilai ? '✓' : '' }}
-                                    </td>
-
-                                @endforeach
-
-                            </tr>
-
-                        @endforeach
-
-                    </tbody>
-
-                </table>
-
-                <p class="mt-2 text-[10px]">
-                    MM: Mulai Muncul · C: Cakap · M: Mahir
-                </p>
-
-            </section>
-
-        @endif
-
-        <!-- TUMBUH KEMBANG -->
-        @if($dataTumbuhKembang->isNotEmpty())
-
-            <section class="mt-8 rapor-content-block">
-
-                <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
-                    {{ chr(65 + $nomorBagian++) }}. Tumbuh Kembang Anak
-                </h2>
-
-                <table class="w-full border-collapse border border-black text-xs">
-
-                    <thead class="font-bold">
-
-                        <tr>
-                            <th rowspan="2" class="border border-black p-2">No.</th>
-
-                            <th rowspan="2" class="border border-black p-2 text-left">
-                                Keadaan<br>Tumbuh Kembang
-                            </th>
-
-                            <th colspan="3" class="border border-black p-2">
-                                Penilaian
-                            </th>
-                        </tr>
-
-                        <tr>
-                            @foreach(['Baik', 'Cukup', 'Kurang'] as $nilai)
-                                <th class="border border-black p-2">
-                                    {{ $nilai }}
-                                </th>
-                            @endforeach
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        @foreach($dataTumbuhKembang as $item)
-
-                            <tr>
-
-                                <td class="border border-black p-2 text-center">
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td class="border border-black p-2">
-                                    {{ $item['item'] }}
-                                </td>
-
-                                @foreach(['Baik', 'Cukup', 'Kurang'] as $nilai)
-
-                                    <td class="border border-black p-2 text-center">
-                                        {{ ($item['nilai'] ?? '') === $nilai ? '✓' : '' }}
-                                    </td>
-
-                                @endforeach
-
-                            </tr>
-
-                        @endforeach
-
-                    </tbody>
-
-                </table>
-
-                <p class="mt-2 text-[10px]">
-                    Keterangan: Baik · Cukup · Kurang
-                </p>
-
-            </section>
-
-        @endif
-
-        <!-- REFLEKSI GURU -->
-        <section class="mt-8 rapor-content-block">
-
-            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
-                {{ chr(65 + $nomorBagian++) }}. Refleksi Guru
-            </h2>
-
-            <div class="min-h-32 whitespace-pre-line border border-black p-4 text-xs leading-6">
-                {{ $rapor->refleksi_guru ?: ' ' }}
-            </div>
-
-        </section>
-
-        <!-- REFLEKSI ORANG TUA -->
-        <section class="mt-8 rapor-content-block">
-
-            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
-                {{ chr(65 + $nomorBagian++) }}. Refleksi Orang Tua
-            </h2>
-
-            <div style="min-height: 300px"
-                 class="whitespace-pre-line border border-black p-4 text-xs leading-6">
-                {{ $rapor->refleksi_orang_tua ?: ' ' }}
-            </div>
-
-        </section>
-
-        <!-- KETIDAKHADIRAN -->
-        <section class="mt-8 rapor-content-block">
-
-            <h2 class="mb-3 text-sm font-black uppercase text-slate-900">
-                {{ chr(65 + $nomorBagian++) }}. Ketidakhadiran
-            </h2>
-
-            <table class="w-full border-collapse border border-black text-xs">
-
-                <tbody>
-
-                    @foreach([
-                        'sakit' => 'Sakit',
-                        'izin' => 'Izin',
-                        'tanpa_keterangan' => 'Tanpa Keterangan'
-                    ] as $key => $label)
-
-                        <tr>
-
-                            <td class="border border-black p-2">
-                                {{ $label }}
-                            </td>
-
-                            <td class="w-28 border border-black p-2 text-center">
-                                {{ $rapor->kehadiran[$key] ?? 0 }}
-                            </td>
-
-                        </tr>
-
-                    @endforeach
-
-                </tbody>
-
-            </table>
-
-        </section>
+                                </tbody>
+                            </table>
+                        </section>
+                        @break
+                @endswitch
+            @endif
+        @endforeach
 
         <!-- TANGGAL DAN TANDA TANGAN -->
         <div class="rapor-signatures mt-14 border-t border-transparent pt-4 text-xs">
