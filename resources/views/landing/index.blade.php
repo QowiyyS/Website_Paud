@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Beranda | PAUD Haqqul Yaqin')
 
@@ -75,7 +75,16 @@
     }
 
     .hero-fade-up.is-visible {
-        animation: hero-fade-up 1.35s cubic-bezier(.22, 1, .36, 1) both;
+        animation: hero-fade-up 1.15s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-fade-up,
+        .hero-fade-up.is-visible {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+        }
     }
 
     /* INTERAKSI CARD TENTANG KAMI */
@@ -310,13 +319,13 @@
             </div>
 
             <div class="group relative" tabindex="0">
-                <a href="#program" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kegiatan</a>
+                <a href="#kegiatan" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kegiatan</a>
                 <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
-                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Program Sekolah</a>
-                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ekstrakurikuler</a>
-                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Agenda Sekolah</a>
-                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Pengumuman</a>
-                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Galeri Kegiatan</a>
+                    <a href="#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Program Sekolah</a>
+                    <a href="#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ekstrakurikuler</a>
+                    <a href="#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Agenda Sekolah</a>
+                    <a href="#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Pengumuman</a>
+                    <a href="#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Galeri Kegiatan</a>
                 </div>
             </div>
 
@@ -538,7 +547,8 @@
             <div class="about-feature-grid mt-10">
 
                 <!-- KARTU 1: PENUH KEPEDULIAN -->
-                <div class="about-feature-card group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
+                <div class="hero-fade-up scroll-replay flex h-full" style="animation-delay: .1s;">
+                <div class="about-feature-card group flex h-full w-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
 
                     <!-- FOTO -->
                     <div class="about-feature-photo relative overflow-hidden bg-blue-100">
@@ -582,10 +592,12 @@
                     </div>
 
                 </div>
+                </div>
 
 
                 <!-- KARTU 2: BELAJAR MENYENANGKAN -->
-                <div class="about-feature-card group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
+                <div class="hero-fade-up scroll-replay flex h-full" style="animation-delay: .22s;">
+                <div class="about-feature-card group flex h-full w-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
 
                     <!-- FOTO -->
                     <div class="about-feature-photo relative overflow-hidden bg-orange-100">
@@ -629,8 +641,10 @@
                     </div>
 
                 </div>
+                </div>
                 <!-- KARTU 3: MENDUKUNG POTENSI -->
-                <div class="about-feature-card group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
+                <div class="hero-fade-up scroll-replay flex h-full" style="animation-delay: .34s;">
+                <div class="about-feature-card group flex h-full w-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md" tabindex="0">
 
                     <!-- FOTO -->
                     <div class="about-feature-photo relative overflow-hidden bg-blue-100">
@@ -676,6 +690,7 @@
                     </div>
 
                 </div>
+                </div>
 
             </div>
 
@@ -703,7 +718,7 @@
 
     <!-- ================= PROGRAM PENDIDIKAN ================= -->
     <section id="program"
-    class="relative overflow-hidden bg-white px-6 pb-32 pt-12 lg:pb-36 lg:pt-16 scroll-mt-24">
+    class="relative overflow-hidden bg-white px-6 pb-36 pt-12 lg:pb-44 lg:pt-16 scroll-mt-24">
 
         <!-- ORNAMEN -->
         <div class="pointer-events-none absolute -left-16 top-20 h-40 w-40 rounded-full bg-orange-100"></div>
@@ -718,11 +733,11 @@
                     Program Pendidikan
                 </span> -->
 
-                <h2 class="mt-1 text-3xl font-extrabold text-blue-950 sm:text-4xl">
+                <h2 class="hero-fade-up scroll-replay mt-1 text-3xl font-extrabold text-blue-950 sm:text-4xl">
                     Pilihan Program untuk Si Kecil
                 </h2>
 
-                <p class="mx-auto mt-4 max-w-2xl leading-8 text-slate-600">
+                <p class="hero-fade-up scroll-replay mx-auto mt-4 max-w-2xl leading-8 text-slate-600" style="animation-delay: .18s;">
                     PAUD Haqqul Yaqin menyediakan program pendidikan
                     untuk mendukung perjalanan belajar anak usia dini.
                 </p>
@@ -734,7 +749,8 @@
             <div class="program-grid mt-16 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:gap-9">
 
                 <!-- PROGRAM KB -->
-                <article class="program-card group flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white">
+                <div class="hero-fade-up scroll-replay flex h-full" style="animation-delay: .12s;">
+                <article class="program-card group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white">
 
                     <!-- FOTO -->
                     <div class="program-image relative overflow-hidden bg-orange-50">
@@ -774,10 +790,12 @@
                     </div>
 
                 </article>
+                </div>
 
 
                 <!-- PROGRAM TK -->
-                <article class="program-card group flex h-full flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white">
+                <div class="hero-fade-up scroll-replay flex h-full" style="animation-delay: .26s;">
+                <article class="program-card group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white">
 
                     <!-- FOTO -->
                     <div class="program-image relative overflow-hidden bg-blue-50">
@@ -817,147 +835,578 @@
                     </div>
 
                 </article>
+                </div>
 
             </div>
 
         </div>
-    </section>
 
+        <!-- GELOMBANG PEMBATAS AKADEMIK - KEGIATAN -->
+        <div class="pointer-events-none absolute bottom-0 left-0 z-20 w-full overflow-hidden leading-none">
+            <svg
+                class="block h-20 w-full sm:h-24 md:h-28"
+                style="transform: translateY(1px);"
+                viewBox="0 0 1440 120"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
 
-    <!-- ================= BERITA SEKOLAH ================= -->
-    <section id="berita" class="relative overflow-hidden bg-[#FFF8ED] px-6 py-20 scroll-mt-24 lg:py-24">
-        <style>
-            #berita .news-card-photo { display: block; overflow: hidden; border-radius: 1rem; }
-            #berita .news-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 650ms cubic-bezier(.22, 1, .36, 1), filter 500ms ease; }
-            #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: scale(1.06); filter: saturate(1.08); }
-            #berita .news-card-title { color: #102a56; transition: color 220ms ease; }
-            #berita .news-card-title:hover, #berita .news-card-title:focus-visible { color: #f97316; }
-            @media (prefers-reduced-motion: reduce) {
-                #berita .news-card-photo img, #berita .news-card-title { transition: none !important; }
-                #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: none; }
-            }
-        </style>
-        <!-- Gelombang putih di batas Akademik ke Berita -->
-        <div class="pointer-events-none absolute left-0 top-0 z-0 w-full overflow-hidden leading-none">
-            <svg class="block h-16 w-full sm:h-20" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M0 0H1440V35 C1260 95 1140 95 960 55 C790 5 660 5 480 55 C300 95 180 95 0 35Z" fill="#FFFFFF" />
+                <path
+                    d="M0 35
+                    C180 95 300 95 480 55
+                    C660 5 790 5 960 55
+                    C1140 100 1300 95 1440 35
+                    L1440 120 L0 120 Z"
+                    fill="#DCEEF7" />
             </svg>
         </div>
-        <div class="relative z-10 mx-auto max-w-[1040px] pt-8">
-            <style>
-                #berita .news-grid { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-                #berita .news-card-photo { height: auto; aspect-ratio: 4 / 3; }
-                #berita .news-card-photo img { transition: transform 650ms cubic-bezier(.22, 1, .36, 1), filter 500ms ease; }
-                #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: scale(1.06); filter: saturate(1.08); }
-                #berita .news-card-title { color: #102a56; transition: color 220ms ease; }
-                #berita .news-card-title:hover, #berita .news-card-title:focus-visible { color: #f97316; }
-                @media (prefers-reduced-motion: reduce) {
-                    #berita .news-card-photo img, #berita .news-card-title { transition: none !important; }
-                    #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: none; }
-                }
-                @media (max-width: 900px) { #berita .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-                @media (max-width: 600px) { #berita .news-grid { grid-template-columns: minmax(0, 1fr); } }
-            </style>
-            <div class="mx-auto max-w-2xl text-center">
-                <span class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">Kabar Sekolah</span>
-                <h2 class="mt-4 text-3xl font-black text-blue-950 sm:text-4xl">Berita &amp; Informasi PAUD</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">Ikuti kabar terbaru dan informasi dari PAUD Haqqul Yaqin.</p>
-            </div>
-            <div class="news-grid mt-10">
-                @php
-                    $beritaContoh = [
-                        ['foto' => 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80', 'judul' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit'],
-                        ['foto' => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80', 'judul' => 'Sed do eiusmod tempor incididunt ut labore et dolore'],
-                        ['foto' => 'https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=900&q=80', 'judul' => 'Ut enim ad minim veniam, quis nostrud exercitation'],
-                    ];
-                @endphp
-                @foreach ($beritaContoh as $berita)
-                    <article class="news-card min-w-0">
-                        <a href="#berita" class="news-card-photo aspect-[16/10]" aria-label="Lihat foto berita: {{ $berita['judul'] }}">
-                            <img src="{{ $berita['foto'] }}" alt="Foto berita PAUD Haqqul Yaqin" loading="lazy">
-                        </a>
-                        <p class="mt-4 text-xs font-medium text-slate-500">{{ now()->translatedFormat('j F Y') }}</p>
-                        <h3 class="news-card-title mt-2 text-base font-extrabold leading-snug"><a href="#berita">{{ $berita['judul'] }}</a></h3>
-                        <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor, aenean massa.</p>
-                        <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-orange-700">
-                            <span class="rounded-full bg-orange-100 px-2.5 py-1">Berita</span>
-                            <span class="rounded-full bg-orange-100 px-2.5 py-1">PAUD</span>
-                            <span class="rounded-full bg-orange-100 px-2.5 py-1">Sekolah</span>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </div>
     </section>
+
 
     <!-- ================= KEGIATAN SEKOLAH ================= -->
-    <section id="kegiatan" class="relative overflow-hidden bg-[#168CF2] px-4 py-12 sm:px-6 sm:py-16 scroll-mt-24 lg:py-20">
-        <!-- Gelombang kuning muda pada batas atas Kegiatan -->
-        <div class="pointer-events-none absolute left-0 top-0 z-0 w-full overflow-hidden leading-none">
-            <svg class="block h-16 w-full sm:h-20" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M0 0H1440V35 C1260 95 1140 95 960 55 C790 5 660 5 480 55 C300 95 180 95 0 35Z" fill="#FFF8ED" />
-            </svg>
-        </div>
-        <div class="mx-auto max-w-6xl pt-10">
-            <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl">
-                <div id="activity-slides" class="relative min-h-[460px] sm:min-h-[560px]">
+    <section id="kegiatan" class="relative overflow-hidden bg-[#DCEEF7] px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 scroll-mt-24 lg:pb-24 lg:pt-14">
+        <style>
+            #kegiatan {
+                background-color: #DCEEF7;
+            }
+            #kegiatan .activity-stage {
+                position: relative;
+                width: 100%;
+                height: 440px;
+                overflow: hidden;
+                border-radius: 1.5rem;
+                background-color: #0f3f7a;
+                box-shadow: 0 22px 48px rgba(8, 47, 99, 0.28);
+            }
+            @media (min-width: 640px) {
+                #kegiatan .activity-stage {
+                    height: 510px;
+                }
+            }
+            @media (min-width: 1024px) {
+                #kegiatan .activity-stage {
+                    height: 550px;
+                }
+            }
+            #kegiatan .activity-slide {
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 650ms cubic-bezier(.22, 1, .36, 1);
+                z-index: 1;
+            }
+            #kegiatan .activity-slide.is-active {
+                opacity: 1;
+                pointer-events: auto;
+                z-index: 2;
+            }
+            #kegiatan .activity-slide-img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+                transition: transform 800ms cubic-bezier(.22, 1, .36, 1), filter 600ms ease;
+                will-change: transform;
+            }
+            #kegiatan .activity-stage:hover .activity-slide.is-active .activity-slide-img {
+                transform: scale(1.08);
+                filter: brightness(1.05) saturate(1.08);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #kegiatan .activity-slide-img {
+                    transition: none !important;
+                }
+                #kegiatan .activity-stage:hover .activity-slide.is-active .activity-slide-img {
+                    transform: none;
+                }
+            }
+            #kegiatan .activity-slide-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    to top,
+                    rgba(14, 79, 168, 0.94) 0%,
+                    rgba(14, 79, 168, 0.72) 34%,
+                    rgba(15, 48, 102, 0.24) 64%,
+                    rgba(15, 48, 102, 0.06) 100%
+                );
+            }
+            #kegiatan .activity-nav-btn {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 20;
+                width: 44px;
+                height: 44px;
+                border-radius: 9999px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(34, 128, 232, 0.85);
+                color: #ffffff;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                box-shadow: 0 8px 20px rgba(8, 47, 99, 0.28);
+                cursor: pointer;
+                transition: background-color 200ms ease, transform 200ms ease;
+            }
+            #kegiatan .activity-nav-btn:hover {
+                background: rgba(29, 78, 216, 0.95);
+                transform: translateY(-50%) scale(1.06);
+            }
+            #kegiatan .activity-dot {
+                height: 9px;
+                width: 9px;
+                border-radius: 9999px;
+                background: rgba(36, 84, 119, 0.25);
+                border: 0;
+                padding: 0;
+                cursor: pointer;
+                transition: width 300ms ease, background-color 300ms ease;
+            }
+            #kegiatan .activity-dot.is-active {
+                width: 34px;
+                background: #F59E0B;
+            }
+            #kegiatan .activity-thumbs {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.75rem;
+                margin-top: 1.5rem;
+            }
+            @media (min-width: 640px) {
+                #kegiatan .activity-thumbs {
+                    grid-template-columns: repeat(6, minmax(0, 1fr));
+                    gap: 1rem;
+                }
+            }
+            #kegiatan .activity-thumb {
+                position: relative;
+                display: block;
+                width: 100%;
+                aspect-ratio: 16 / 10;
+                overflow: hidden;
+                border-radius: 0.85rem;
+                border: 2.5px solid transparent;
+                padding: 0;
+                background: #0f3f7a;
+                opacity: 0.68;
+                cursor: pointer;
+                transition: opacity 250ms ease, border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
+            }
+            #kegiatan .activity-thumb:hover {
+                opacity: 0.95;
+                transform: translateY(-2px);
+            }
+            #kegiatan .activity-thumb.is-active {
+                opacity: 1;
+                border-color: #F59E0B;
+                box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), 0 10px 22px rgba(36, 84, 119, 0.22);
+            }
+            #kegiatan .activity-thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 350ms ease;
+            }
+            #kegiatan .activity-thumb:hover img {
+                transform: scale(1.06);
+            }
+            #kegiatan .activity-thumb::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(15, 55, 120, 0.22);
+                transition: opacity 250ms ease;
+                pointer-events: none;
+            }
+            #kegiatan .activity-thumb.is-active::after {
+                opacity: 0;
+            }
+        </style>
+
+        <!-- DEKORASI BACKGROUND -->
+        <div class="pointer-events-none absolute -left-24 top-16 h-64 w-64 rounded-full bg-white/45"></div>
+        <div class="pointer-events-none absolute -right-20 bottom-12 h-72 w-72 rounded-full bg-[#A9D2E6]/45"></div>
+
+        <div class="relative z-10 mx-auto max-w-6xl">
+
+            <!-- JUDUL SECTION KEGIATAN -->
+            <div class="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+                <span class="hero-fade-up scroll-replay inline-flex items-center rounded-full bg-orange-100 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-orange-700 shadow-sm">
+                    Kegiatan Sekolah
+                </span>
+                <h2 class="hero-fade-up scroll-replay mt-4 text-3xl font-black text-blue-950 sm:text-4xl" style="animation-delay: .12s;">
+                    Galeri Kegiatan PAUD Haqqul Yaqin
+                </h2>
+                <p class="hero-fade-up scroll-replay mt-3 text-sm leading-7 text-[#45677D] sm:text-base" style="animation-delay: .22s;">
+                    Dokumentasi berbagai aktivitas belajar, bermain, dan momen kebersamaan anak-anak di lingkungan sekolah.
+                </p>
+            </div>
+
+            <!-- SLIDER UTAMA KEGIATAN -->
+            <div id="activity-slider-wrapper" class="hero-fade-up scroll-replay relative" style="animation-delay: .28s;">
+                <div id="activity-slides" class="activity-stage">
                     @php
                         $kegiatanContoh = [
-                            ['foto' => 'fotoprogramKB.jpg', 'tag' => 'BELAJAR SAMBIL BERMAIN', 'judul' => 'Pengalaman Belajar Seru Bersama Teman', 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Anak-anak belajar, bereksplorasi, dan tumbuh bersama dalam suasana yang menyenangkan.', 'tanggal' => '2026-12-09'],
-                            ['foto' => 'fotoprogramTK.jpg', 'tag' => 'AKTIVITAS SEKOLAH', 'judul' => 'Aktivitas Kreatif untuk Si Kecil', 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Kegiatan dirancang untuk mendukung kreativitas dan perkembangan anak.', 'tanggal' => '2026-12-09'],
-                            ['foto' => 'penuh_kepedulian.jpg', 'tag' => 'KEGIATAN PAUD', 'judul' => 'Momen Kebersamaan di PAUD Haqqul Yaqin', 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Setiap kegiatan menjadi kesempatan untuk belajar dan berbagi.', 'tanggal' => '2026-12-09'],
+                            [
+                                'foto' => 'fotoprogramKB.jpg',
+                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'KELOMPOK BERMAIN'],
+                                'judul' => 'Belajar Seru melalui Permainan Bersama',
+                                'deskripsi' => 'Anak-anak Kelompok Bermain belajar, bereksplorasi, dan melatih motorik bersama teman-teman melalui permainan edukatif yang menyenangkan.',
+                                'lokasi' => 'Mertoyudan, Magelang',
+                                'tanggal' => '2026-12-10',
+                            ],
+                            [
+                                'foto' => 'fotoprogramTK.jpg',
+                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'TAMAN KANAK-KANAK'],
+                                'judul' => 'Aktivitas Kreatif untuk Mengasah Imajinasi Si Kecil',
+                                'deskripsi' => 'Kegiatan seni dan kreativitas harian membantu anak mengenal lingkungan, melatih kepercayaan diri, serta mengembangkan potensi sejak dini.',
+                                'lokasi' => 'Mertoyudan, Magelang',
+                                'tanggal' => '2026-11-28',
+                            ],
+                            [
+                                'foto' => 'belajar_menyenangkan.jpg',
+                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'KEBERSAMAAN'],
+                                'judul' => 'Tumbuh dan Belajar Bersama Teman Sebaya',
+                                'deskripsi' => 'Momen kebersamaan di kelas dan halaman sekolah menjadi pengalaman sosial yang hangat untuk membangun kemandirian anak.',
+                                'lokasi' => 'PAUD Haqqul Yaqin',
+                                'tanggal' => '2026-11-15',
+                            ],
+                            [
+                                'foto' => 'penuh_kepedulian.jpg',
+                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'PENDAMPINGAN'],
+                                'judul' => 'Lingkungan Belajar yang Hangat dan Penuh Kepedulian',
+                                'deskripsi' => 'Para pendidik mendampingi setiap anak dengan penuh perhatian agar si kecil merasa nyaman, aman, dan bersemangat saat belajar.',
+                                'lokasi' => 'PAUD Haqqul Yaqin',
+                                'tanggal' => '2026-10-29',
+                            ],
+                            [
+                                'foto' => 'mendukung_potensi.jpg',
+                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'POTENSI ANAK'],
+                                'judul' => 'Eksplorasi Minat dan Potensi Anak Setiap Hari',
+                                'deskripsi' => 'Beragam kegiatan tematik dirancang sesuai tahap tumbuh kembang untuk menumbuhkan rasa ingin tahu dan bakat masing-masing anak.',
+                                'lokasi' => 'Mertoyudan, Magelang',
+                                'tanggal' => '2026-10-14',
+                            ],
+                            [
+                                'foto' => 'paud-haqqul-yaqin.jpg',
+                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'PAUD HAQQUL YAQIN'],
+                                'judul' => 'Suasana Ceria di Lingkungan PAUD Haqqul Yaqin',
+                                'deskripsi' => 'Lingkungan sekolah yang ramah anak mendukung proses belajar, bermain, dan bertumbuh bersama setiap hari.',
+                                'lokasi' => 'Mertoyudan, Magelang',
+                                'tanggal' => '2026-09-25',
+                            ],
                         ];
                     @endphp
+
                     @foreach ($kegiatanContoh as $index => $kegiatanItem)
-                        <article class="activity-slide absolute inset-0 {{ $index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0' }} transition-opacity duration-700" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
-                            <img src="{{ asset('images/' . $kegiatanItem['foto']) }}" alt="Foto {{ strtolower($kegiatanItem['tag']) }}" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
-                            <div class="absolute inset-0 bg-gradient-to-t from-blue-950/85 via-blue-950/35 to-blue-900/10"></div>
-                            <div class="absolute inset-0 flex items-end p-6 sm:p-10 lg:p-12">
+                        <article class="activity-slide {{ $index === 0 ? 'is-active' : '' }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                            <img src="{{ asset('images/' . $kegiatanItem['foto']) }}" alt="{{ $kegiatanItem['judul'] }}" class="activity-slide-img" loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
+                            <div class="activity-slide-overlay"></div>
+
+                            <div class="absolute inset-0 z-10 flex items-end p-6 sm:p-10 lg:p-12">
                                 <div class="max-w-3xl text-white">
-                                    <span class="inline-flex rounded-full bg-yellow-400 px-3 py-1.5 text-[10px] font-black tracking-wide text-blue-950 sm:text-xs">{{ $kegiatanItem['tag'] }}</span>
-                                    <h2 class="mt-4 text-2xl font-black leading-tight sm:text-4xl">{{ $kegiatanItem['judul'] }}</h2>
-                                    <p class="mt-3 max-w-2xl text-sm leading-6 text-blue-50 sm:text-base sm:leading-7">{{ $kegiatanItem['deskripsi'] }}</p>
-                                    <div class="mt-4 flex items-center gap-2 text-sm font-semibold text-yellow-300"><span aria-hidden="true">⌖</span><span>PAUD Haqqul Yaqin</span><span class="ml-3" aria-hidden="true">▣</span><time datetime="{{ $kegiatanItem['tanggal'] }}">{{ \Carbon\Carbon::parse($kegiatanItem['tanggal'])->translatedFormat('j F Y') }}</time></div>
+                                    <div class="flex flex-wrap gap-2">
+                                        @foreach ($kegiatanItem['badges'] as $badge)
+                                            <span class="rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-blue-950 shadow-sm sm:text-xs">{{ $badge }}</span>
+                                        @endforeach
+                                    </div>
+                                    <h3 class="mt-4 text-xl font-black leading-tight text-white drop-shadow-sm sm:text-3xl lg:text-[2rem]">
+                                        {{ $kegiatanItem['judul'] }}
+                                    </h3>
+                                    <p class="mt-2.5 max-w-2xl text-xs leading-6 text-blue-50/95 sm:text-sm sm:leading-7 lg:text-base">
+                                        {{ $kegiatanItem['deskripsi'] }}
+                                    </p>
+                                    <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-blue-100 sm:text-sm">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <svg class="h-4 w-4 shrink-0 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                            {{ $kegiatanItem['lokasi'] }}
+                                        </span>
+                                        <time class="inline-flex items-center gap-1.5" datetime="{{ $kegiatanItem['tanggal'] }}">
+                                            <svg class="h-4 w-4 shrink-0 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                            </svg>
+                                            {{ $kegiatanItem['tanggal'] }}
+                                        </time>
+                                    </div>
                                 </div>
                             </div>
                         </article>
                     @endforeach
-                    <button type="button" id="activity-prev" aria-label="Kegiatan sebelumnya" class="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-blue-500/90 p-3 text-white shadow-lg transition hover:bg-blue-600">‹</button>
-                    <button type="button" id="activity-next" aria-label="Kegiatan berikutnya" class="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-blue-500/90 p-3 text-white shadow-lg transition hover:bg-blue-600">›</button>
+
+                    <!-- TOMBOL NAVIGASI SLIDER -->
+                    <button type="button" id="activity-prev" aria-label="Kegiatan sebelumnya" class="activity-nav-btn" style="left: 16px;">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" id="activity-next" aria-label="Kegiatan berikutnya" class="activity-nav-btn" style="right: 16px;">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- INDIKATOR DOTS -->
+                <div id="activity-dots" class="mt-5 flex items-center justify-center gap-2" aria-label="Pilih kegiatan">
+                    @foreach ($kegiatanContoh as $index => $kegiatanItem)
+                        <button type="button" class="activity-dot {{ $index === 0 ? 'is-active' : '' }}" data-slide="{{ $index }}" aria-label="Tampilkan kegiatan {{ $index + 1 }}"></button>
+                    @endforeach
+                </div>
+
+                <!-- THUMBNAIL PRATINJAU -->
+                <div class="activity-thumbs" aria-label="Pratinjau kegiatan">
+                    @foreach ($kegiatanContoh as $index => $kegiatanItem)
+                        <button type="button" class="activity-thumb {{ $index === 0 ? 'is-active' : '' }}" data-slide="{{ $index }}" aria-label="Lihat kegiatan: {{ $kegiatanItem['judul'] }}" aria-pressed="{{ $index === 0 ? 'true' : 'false' }}">
+                            <img src="{{ asset('images/' . $kegiatanItem['foto']) }}" alt="{{ $kegiatanItem['judul'] }}" loading="lazy">
+                        </button>
+                    @endforeach
                 </div>
             </div>
-            <div id="activity-dots" class="mt-5 flex justify-center gap-2" aria-label="Pilih kegiatan">
-                @foreach ($kegiatanContoh as $index => $kegiatanItem)
-                    <button type="button" class="activity-dot h-2.5 w-2.5 rounded-full bg-white/50 transition-all {{ $index === 0 ? 'w-8 bg-yellow-400' : '' }}" data-slide="{{ $index }}" aria-label="Tampilkan kegiatan {{ $index + 1 }}"></button>
+
+        </div>
+    </section>
+
+    <!-- ================= BERITA SEKOLAH ================= -->
+    <section id="berita" class="relative overflow-hidden bg-[#FFF8ED] px-6 py-20 scroll-mt-24 lg:py-24">
+        <style>
+            #berita .news-grid {
+                display: grid;
+                width: 100%;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.75rem;
+            }
+            @media (max-width: 900px) {
+                #berita .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            }
+            @media (max-width: 600px) {
+                #berita .news-grid { grid-template-columns: minmax(0, 1fr); }
+            }
+            #berita .news-card {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                width: 100%;
+                overflow: hidden;
+                border-radius: 1.5rem;
+                background: #ffffff;
+                border: 1px solid rgba(251, 146, 60, 0.16);
+                box-shadow: 0 6px 24px rgba(30, 64, 120, 0.06);
+                transition:
+                    transform 450ms cubic-bezier(.22, 1, .36, 1),
+                    box-shadow 450ms ease,
+                    border-color 350ms ease;
+            }
+            #berita .news-card:hover,
+            #berita .news-card:focus-within {
+                transform: translateY(-10px);
+                box-shadow: 0 22px 44px rgba(30, 64, 120, 0.14), 0 8px 18px rgba(249, 115, 22, 0.10);
+                border-color: rgba(249, 115, 22, 0.45);
+            }
+            #berita .news-card-photo {
+                position: relative;
+                display: block;
+                overflow: hidden;
+                aspect-ratio: 4 / 3;
+                background-color: #dbeafe;
+            }
+            #berita .news-card-photo img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition:
+                    transform 750ms cubic-bezier(.22, 1, .36, 1),
+                    filter 550ms ease;
+            }
+            #berita .news-card:hover .news-card-photo img,
+            #berita .news-card:focus-within .news-card-photo img {
+                transform: scale(1.12);
+                filter: brightness(1.06) saturate(1.12);
+            }
+            #berita .news-card-photo::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 2;
+                pointer-events: none;
+                background: linear-gradient(
+                    115deg,
+                    transparent 25%,
+                    rgba(255, 255, 255, 0.38) 50%,
+                    transparent 75%
+                );
+                transform: translateX(-125%);
+                transition: transform 850ms ease;
+            }
+            #berita .news-card:hover .news-card-photo::after,
+            #berita .news-card:focus-within .news-card-photo::after {
+                transform: translateX(125%);
+            }
+            #berita .news-card-title {
+                color: #102a56;
+                transition: color 250ms ease, transform 300ms ease;
+            }
+            #berita .news-card:hover .news-card-title,
+            #berita .news-card:focus-within .news-card-title {
+                color: #ea580c;
+                transform: translateX(3px);
+            }
+            #berita .news-card-badge {
+                transition: transform 300ms ease, background-color 250ms ease, color 250ms ease;
+            }
+            #berita .news-card:hover .news-card-badge {
+                transform: translateY(-2px);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #berita .news-card,
+                #berita .news-card-photo img,
+                #berita .news-card-photo::after,
+                #berita .news-card-title,
+                #berita .news-card-badge {
+                    transition: none !important;
+                }
+                #berita .news-card:hover,
+                #berita .news-card:focus-within,
+                #berita .news-card:hover .news-card-photo img,
+                #berita .news-card:focus-within .news-card-photo img {
+                    transform: none;
+                }
+            }
+        </style>
+        <!-- Gelombang biru muda di batas Kegiatan ke Berita -->
+        <div class="pointer-events-none absolute left-0 top-0 z-0 w-full overflow-hidden leading-none">
+            <svg class="block h-16 w-full sm:h-20" style="transform: translateY(-1px);" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M0 0H1440V35 C1260 95 1140 95 960 55 C790 5 660 5 480 55 C300 95 180 95 0 35Z" fill="#DCEEF7" />
+            </svg>
+        </div>
+        <div class="relative z-10 mx-auto max-w-[1080px] pt-8">
+            <div class="mx-auto max-w-2xl text-center">
+                <span class="hero-fade-up scroll-replay inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">Kabar Sekolah</span>
+                <h2 class="hero-fade-up scroll-replay mt-4 text-3xl font-black text-blue-950 sm:text-4xl" style="animation-delay: .12s;">Berita &amp; Informasi PAUD</h2>
+                <p class="hero-fade-up scroll-replay mt-3 text-sm leading-7 text-slate-600" style="animation-delay: .22s;">Ikuti kabar terbaru, dokumentasi kegiatan, dan informasi penting dari PAUD Haqqul Yaqin.</p>
+            </div>
+            <div class="news-grid mt-10">
+                @php
+                    $beritaContoh = [
+                        [
+                            'foto' => 'famget.jpg',
+                            'tanggal' => '10 Desember 2026',
+                            'judul' => 'Kebersamaan Hangat dalam Kegiatan Family Gathering PAUD Haqqul Yaqin',
+                            'ringkasan' => 'Orang tua, guru, dan anak-anak mengikuti kegiatan kebersamaan yang penuh keceriaan untuk mempererat silaturahmi keluarga besar sekolah.',
+                            'tags' => ['Berita', 'Kebersamaan', 'PAUD'],
+                        ],
+                        [
+                            'foto' => 'fotoprogramKB.jpg',
+                            'tanggal' => '28 November 2026',
+                            'judul' => 'Keseruan Anak Kelompok Bermain dalam Permainan Edukatif Harian',
+                            'ringkasan' => 'Melalui aktivitas bermain bersama, anak-anak Kelompok Bermain melatih motorik, keberanian, serta keterampilan bersosialisasi dengan ceria.',
+                            'tags' => ['Berita', 'Kelompok Bermain', 'Sekolah'],
+                        ],
+                        [
+                            'foto' => 'fotoprogramTK.jpg',
+                            'tanggal' => '15 November 2026',
+                            'judul' => 'Mengasah Kreativitas dan Kemandirian Siswa Taman Kanak-Kanak',
+                            'ringkasan' => 'Beragam aktivitas tematik dan kreatif di kelas TK membantu si kecil bertumbuh lebih mandiri serta siap melangkah ke jenjang berikutnya.',
+                            'tags' => ['Berita', 'Taman Kanak-Kanak', 'Kreativitas'],
+                        ],
+                    ];
+                @endphp
+                @foreach ($beritaContoh as $index => $berita)
+                    <div class="hero-fade-up scroll-replay flex h-full" style="animation-delay: {{ 0.1 + ($index * 0.14) }}s;">
+                        <article class="news-card min-w-0">
+                            <a href="#berita" class="news-card-photo" aria-label="Lihat foto berita: {{ $berita['judul'] }}">
+                                <img src="{{ asset('images/' . $berita['foto']) }}" alt="{{ $berita['judul'] }}" loading="lazy">
+                                <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-blue-950/45 via-transparent to-transparent"></span>
+                            </a>
+                            <div class="flex flex-1 flex-col p-5 sm:p-6">
+                                <p class="text-xs font-semibold text-slate-500">{{ $berita['tanggal'] }}</p>
+                                <h3 class="news-card-title mt-2 text-base font-extrabold leading-snug">
+                                    <a href="#berita">{{ $berita['judul'] }}</a>
+                                </h3>
+                                <p class="mt-2.5 line-clamp-3 text-sm leading-6 text-slate-600">{{ $berita['ringkasan'] }}</p>
+                                <div class="mt-auto flex flex-wrap gap-2 pt-4 text-xs font-semibold text-orange-700">
+                                    @foreach ($berita['tags'] as $tag)
+                                        <span class="news-card-badge rounded-full bg-orange-100 px-2.5 py-1">{{ $tag }}</span>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </article>
+                    </div>
                 @endforeach
             </div>
         </div>
     </section>
 
+
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const slides = [...document.querySelectorAll('.activity-slide')];
-            const dots = [...document.querySelectorAll('.activity-dot')];
+            const wrapper = document.getElementById('activity-slider-wrapper');
+            const slides = [...document.querySelectorAll('#kegiatan .activity-slide')];
+            const dots = [...document.querySelectorAll('#kegiatan .activity-dot')];
+            const thumbs = [...document.querySelectorAll('#kegiatan .activity-thumb')];
             if (!slides.length) return;
+
             let active = 0;
+            let timerId = null;
+
             const show = (index) => {
                 active = (index + slides.length) % slides.length;
                 slides.forEach((slide, i) => {
-                    slide.classList.toggle('opacity-100', i === active);
-                    slide.classList.toggle('opacity-0', i !== active);
-                    slide.classList.toggle('pointer-events-none', i !== active);
+                    slide.classList.toggle('is-active', i === active);
                     slide.setAttribute('aria-hidden', i === active ? 'false' : 'true');
                 });
                 dots.forEach((dot, i) => {
-                    dot.classList.toggle('w-8', i === active);
-                    dot.classList.toggle('bg-yellow-400', i === active);
-                    dot.classList.toggle('bg-white/50', i !== active);
+                    dot.classList.toggle('is-active', i === active);
+                });
+                thumbs.forEach((thumb, i) => {
+                    thumb.classList.toggle('is-active', i === active);
+                    thumb.setAttribute('aria-pressed', i === active ? 'true' : 'false');
                 });
             };
-            document.getElementById('activity-prev')?.addEventListener('click', () => show(active - 1));
-            document.getElementById('activity-next')?.addEventListener('click', () => show(active + 1));
-            dots.forEach(dot => dot.addEventListener('click', () => show(Number(dot.dataset.slide))));
-            setInterval(() => show(active + 1), 6000);
+
+            const startAuto = () => {
+                stopAuto();
+                timerId = setInterval(() => show(active + 1), 4000);
+            };
+
+            const stopAuto = () => {
+                if (timerId) {
+                    clearInterval(timerId);
+                    timerId = null;
+                }
+            };
+
+            document.getElementById('activity-prev')?.addEventListener('click', () => {
+                show(active - 1);
+                startAuto();
+            });
+            document.getElementById('activity-next')?.addEventListener('click', () => {
+                show(active + 1);
+                startAuto();
+            });
+            dots.forEach((dot) => dot.addEventListener('click', () => {
+                show(Number(dot.dataset.slide));
+                startAuto();
+            }));
+            thumbs.forEach((thumb) => thumb.addEventListener('click', () => {
+                show(Number(thumb.dataset.slide));
+                startAuto();
+            }));
+
+            startAuto();
         });
     </script>
 
@@ -970,7 +1419,7 @@
     <div class="pointer-events-none absolute right-[10%] bottom-16 h-7 w-7 rounded-full bg-[#A9D2E6]/50"></div>
 
     <!-- JUDUL PPDB DI LUAR GELOMBANG -->
-    <div class="relative z-20 mb-5 text-center">
+    <div class="hero-fade-up scroll-replay relative z-20 mb-5 text-center">
         <span class="inline-block rounded-full bg-orange-100 px-5 py-2 text-xl font-black text-orange-700 md:text-2xl lg:text-3xl">
             Penerimaan Peserta Didik Baru
         </span>
@@ -1028,17 +1477,17 @@
         <div class="relative z-10 flex min-h-[560px] flex-col items-center justify-center gap-0 px-5 py-14 text-center sm:min-h-[520px] sm:px-12 sm:py-12 lg:min-h-[500px] lg:px-20 lg:py-12">
 
             <!-- JUDUL -->
-            <h2 class="mx-auto max-w-3xl text-base font-extrabold leading-tight text-[#245477] sm:text-lg lg:text-xl">
+            <h2 class="hero-fade-up scroll-replay mx-auto max-w-3xl text-base font-extrabold leading-tight text-[#245477] sm:text-lg lg:text-xl">
                 Mulai Perjalanan Belajar Si Kecil Bersama Kami
             </h2>
 
             <!-- DESKRIPSI -->
-            <p class="mx-auto mt-3 max-w-2xl text-xs leading-6 text-[#45677D] sm:text-sm sm:leading-7">
+            <p class="hero-fade-up scroll-replay mx-auto mt-3 max-w-2xl text-xs leading-6 text-[#45677D] sm:text-sm sm:leading-7" style="animation-delay: .14s;">
                 Isi formulir secara online. Setelah dikirim, data masuk ke admin untuk diverifikasi. Cetak bukti pendaftaran dan serahkan berkas pendukung langsung ke sekolah.
             </p>
 
             <!-- CARD PENDAFTARAN -->
-            <div class="mx-auto mt-5 w-full max-w-3xl text-left sm:mt-6">
+            <div class="hero-fade-up scroll-replay mx-auto mt-5 w-full max-w-3xl text-left sm:mt-6" style="animation-delay: .24s;">
 
                 <div class="rounded-2xl border-2 border-orange-300 bg-white/95 p-4 shadow-md sm:p-5 lg:p-6">
 
@@ -1130,7 +1579,7 @@
     <div class="relative mx-auto max-w-7xl pt-8">
 
         <!-- IDENTITAS SEKOLAH DAN NAVIGASI -->
-        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+        <div class="hero-fade-up scroll-replay flex flex-col justify-between gap-8 md:flex-row md:items-center">
 
             <!-- IDENTITAS -->
             <div>
@@ -1190,7 +1639,7 @@
 
 
             <!-- KONTAK -->
-            <div>
+            <div class="hero-fade-up scroll-replay" style="animation-delay: .1s;">
 
                 <h3 class="text-lg font-extrabold text-white">
                     Hubungi Kami
@@ -1279,7 +1728,7 @@
 
 
             <!-- ALAMAT SEKOLAH -->
-            <div>
+            <div class="hero-fade-up scroll-replay" style="animation-delay: .22s;">
 
                 <h3 class="text-lg font-extrabold text-white">
                     Lokasi Sekolah
@@ -1344,7 +1793,7 @@
         const replayItems = document.querySelectorAll('.scroll-replay');
         const replayObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
-        }, { threshold: 0.2 });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
         replayItems.forEach((item) => replayObserver.observe(item));
 
