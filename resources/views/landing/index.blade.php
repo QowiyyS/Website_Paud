@@ -321,7 +321,7 @@
             </div>
 
             <a href="#berita" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Berita</a>
-            <a href="#kontak" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kontak</a>
+            <a href="{{ route('kontak') }}" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kontak</a>
         </div>
 
         <!-- AKSI PENDAFTARAN DAN LOGIN -->
@@ -820,44 +820,85 @@
 
             </div>
 
-
+        </div>
     </section>
 
 
     <!-- ================= BERITA SEKOLAH ================= -->
-    <section id="berita" class="relative overflow-hidden bg-[#F8FBFF] px-6 py-16 scroll-mt-24 lg:py-20">
-        <div class="mx-auto max-w-7xl">
+    <section id="berita" class="relative overflow-hidden bg-[#FFF8ED] px-6 py-20 scroll-mt-24 lg:py-24">
+        <style>
+            #berita .news-card-photo { display: block; overflow: hidden; border-radius: 1rem; }
+            #berita .news-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 650ms cubic-bezier(.22, 1, .36, 1), filter 500ms ease; }
+            #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: scale(1.06); filter: saturate(1.08); }
+            #berita .news-card-title { color: #102a56; transition: color 220ms ease; }
+            #berita .news-card-title:hover, #berita .news-card-title:focus-visible { color: #f97316; }
+            @media (prefers-reduced-motion: reduce) {
+                #berita .news-card-photo img, #berita .news-card-title { transition: none !important; }
+                #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: none; }
+            }
+        </style>
+        <!-- Gelombang putih di batas Akademik ke Berita -->
+        <div class="pointer-events-none absolute left-0 top-0 z-0 w-full overflow-hidden leading-none">
+            <svg class="block h-16 w-full sm:h-20" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M0 0H1440V35 C1260 95 1140 95 960 55 C790 5 660 5 480 55 C300 95 180 95 0 35Z" fill="#FFFFFF" />
+            </svg>
+        </div>
+        <div class="relative z-10 mx-auto max-w-[1040px] pt-8">
+            <style>
+                #berita .news-grid { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+                #berita .news-card-photo { height: auto; aspect-ratio: 4 / 3; }
+                #berita .news-card-photo img { transition: transform 650ms cubic-bezier(.22, 1, .36, 1), filter 500ms ease; }
+                #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: scale(1.06); filter: saturate(1.08); }
+                #berita .news-card-title { color: #102a56; transition: color 220ms ease; }
+                #berita .news-card-title:hover, #berita .news-card-title:focus-visible { color: #f97316; }
+                @media (prefers-reduced-motion: reduce) {
+                    #berita .news-card-photo img, #berita .news-card-title { transition: none !important; }
+                    #berita .news-card-photo:hover img, #berita .news-card-photo:focus-visible img { transform: none; }
+                }
+                @media (max-width: 900px) { #berita .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+                @media (max-width: 600px) { #berita .news-grid { grid-template-columns: minmax(0, 1fr); } }
+            </style>
             <div class="mx-auto max-w-2xl text-center">
                 <span class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">Kabar Sekolah</span>
                 <h2 class="mt-4 text-3xl font-black text-blue-950 sm:text-4xl">Berita &amp; Informasi PAUD</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">Ikuti kabar terbaru, agenda, dan kegiatan seru di PAUD Haqqul Yaqin.</p>
+                <p class="mt-3 text-sm leading-7 text-slate-600">Ikuti kabar terbaru dan informasi dari PAUD Haqqul Yaqin.</p>
             </div>
-            <div class="mt-10 grid items-stretch gap-5 md:grid-cols-3">
-                <article class="group flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl transition group-hover:bg-blue-600 group-hover:grayscale">📚</span>
-                    <h3 class="mt-5 text-base font-black text-blue-950">Kegiatan Belajar Anak</h3>
-                    <p class="mt-2 flex-1 text-sm leading-7 text-slate-600">Belajar melalui bermain, eksplorasi, dan pengalaman yang menyenangkan.</p>
-                    <span class="mt-5 text-xs font-black text-blue-700">Selengkapnya →</span>
-                </article>
-                <article class="group flex h-full flex-col rounded-2xl border border-orange-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-xl transition group-hover:bg-orange-500 group-hover:grayscale">🎨</span>
-                    <h3 class="mt-5 text-base font-black text-blue-950">Kegiatan Kreatif</h3>
-                    <p class="mt-2 flex-1 text-sm leading-7 text-slate-600">Aktivitas seni dan kreativitas untuk membantu anak tumbuh percaya diri.</p>
-                    <span class="mt-5 text-xs font-black text-orange-700">Selengkapnya →</span>
-                </article>
-                <article class="group flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl transition group-hover:bg-blue-600 group-hover:grayscale">📣</span>
-                    <h3 class="mt-5 text-base font-black text-blue-950">Pengumuman Sekolah</h3>
-                    <p class="mt-2 flex-1 text-sm leading-7 text-slate-600">Informasi pendaftaran dan agenda sekolah tersedia melalui kontak resmi kami.</p>
-                    <span class="mt-5 text-xs font-black text-blue-700">Selengkapnya →</span>
-                </article>
+            <div class="news-grid mt-10">
+                @php
+                    $beritaContoh = [
+                        ['foto' => 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80', 'judul' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit'],
+                        ['foto' => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80', 'judul' => 'Sed do eiusmod tempor incididunt ut labore et dolore'],
+                        ['foto' => 'https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=900&q=80', 'judul' => 'Ut enim ad minim veniam, quis nostrud exercitation'],
+                    ];
+                @endphp
+                @foreach ($beritaContoh as $berita)
+                    <article class="news-card min-w-0">
+                        <a href="#berita" class="news-card-photo aspect-[16/10]" aria-label="Lihat foto berita: {{ $berita['judul'] }}">
+                            <img src="{{ $berita['foto'] }}" alt="Foto berita PAUD Haqqul Yaqin" loading="lazy">
+                        </a>
+                        <p class="mt-4 text-xs font-medium text-slate-500">{{ now()->translatedFormat('j F Y') }}</p>
+                        <h3 class="news-card-title mt-2 text-base font-extrabold leading-snug"><a href="#berita">{{ $berita['judul'] }}</a></h3>
+                        <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor, aenean massa.</p>
+                        <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-orange-700">
+                            <span class="rounded-full bg-orange-100 px-2.5 py-1">Berita</span>
+                            <span class="rounded-full bg-orange-100 px-2.5 py-1">PAUD</span>
+                            <span class="rounded-full bg-orange-100 px-2.5 py-1">Sekolah</span>
+                        </div>
+                    </article>
+                @endforeach
             </div>
         </div>
     </section>
 
     <!-- ================= KEGIATAN SEKOLAH ================= -->
     <section id="kegiatan" class="relative overflow-hidden bg-[#168CF2] px-4 py-12 sm:px-6 sm:py-16 scroll-mt-24 lg:py-20">
-        <div class="mx-auto max-w-6xl">
+        <!-- Gelombang kuning muda pada batas atas Kegiatan -->
+        <div class="pointer-events-none absolute left-0 top-0 z-0 w-full overflow-hidden leading-none">
+            <svg class="block h-16 w-full sm:h-20" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M0 0H1440V35 C1260 95 1140 95 960 55 C790 5 660 5 480 55 C300 95 180 95 0 35Z" fill="#FFF8ED" />
+            </svg>
+        </div>
+        <div class="mx-auto max-w-6xl pt-10">
             <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl">
                 <div id="activity-slides" class="relative min-h-[460px] sm:min-h-[560px]">
                     @php
@@ -1065,21 +1106,7 @@
 
 
 
-<!-- ================= KONTAK ================= -->
-<section id="kontak" class="relative overflow-hidden bg-[#FFF8ED] px-6 py-16 scroll-mt-24 lg:py-20">
-    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-        <div>
-            <span class="inline-flex rounded-full bg-blue-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-blue-700">Kontak Resmi</span>
-            <h2 class="mt-4 max-w-lg text-3xl font-black leading-tight text-blue-950 sm:text-4xl">Mari Berkenalan dengan Sekolah Kami</h2>
-            <p class="mt-4 max-w-xl text-sm leading-7 text-slate-600">Hubungi kepala sekolah untuk informasi pendaftaran, program belajar, jadwal kunjungan, dan layanan sekolah.</p>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-3">
-            <a href="https://wa.me/6281225852505" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">💬</span><h3 class="mt-3 font-black text-blue-950">WhatsApp</h3><p class="mt-1 text-xs text-slate-500">Chat kepala sekolah</p></a>
-            <a href="tel:+6281225852505" class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">☎</span><h3 class="mt-3 font-black text-blue-950">Telepon</h3><p class="mt-1 text-xs text-slate-500">+62 812-2585-2505</p></a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=PAUD+Haqqul+Yaqin+Mertoyudan+Magelang" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-orange-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span class="text-2xl">📍</span><h3 class="mt-3 font-black text-blue-950">Lokasi</h3><p class="mt-1 text-xs text-slate-500">Buka Google Maps</p></a>
-        </div>
-    </div>
-</section>
+
 
 <!-- ================= FOOTER ================= -->
 <footer class="relative overflow-hidden bg-blue-950 px-6 pb-6 pt-20 text-white">
@@ -1368,3 +1395,5 @@
 
     });
 </script>
+
+@endsection
