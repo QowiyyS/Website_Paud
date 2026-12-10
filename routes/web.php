@@ -21,6 +21,10 @@ Route::view('/', 'landing.index')->name('landing');
 // Halaman Kontak
 Route::view('/kontak', 'kontak.index')->name('kontak');
 
+// Halaman Akademik
+Route::view('/akademik/kurikulum', 'akademik.kurikulum')->name('akademik.kurikulum');
+Route::view('/akademik/kalender', 'akademik.kalender')->name('akademik.kalender');
+
 // Alur Pendaftaran Online Siswa Baru
 Route::get('/pendaftaran', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
 Route::post('/pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');

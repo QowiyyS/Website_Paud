@@ -115,8 +115,8 @@
 
                 <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
                     <a href="{{ route('landing') }}#program" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ringkasan Akademik</a>
-                    <a href="{{ route('landing') }}#program" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kurikulum</a>
-                    <a href="{{ route('landing') }}#program" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kalender Pendidikan</a>
+                    <a href="{{ route('akademik.kurikulum') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kurikulum</a>
+                    <a href="{{ route('akademik.kalender') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kalender Pendidikan</a>
                     <a href="{{ route('landing') }}#program" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Jadwal Pelajaran</a>
                 </div>
             </div>
