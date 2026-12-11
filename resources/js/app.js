@@ -1,6 +1,20 @@
 import './bootstrap';
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Tutup dropdown navbar segera setelah item diklik & cegah dropdown tersangkut karena focus
+    document.querySelectorAll('#nav-container .group').forEach(group => {
+        group.addEventListener('mouseleave', () => {
+            group.classList.remove('dropdown-closed');
+        });
+
+        group.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                group.classList.add('dropdown-closed');
+                link.blur();
+            });
+        });
+    });
+
     const navLinks = document.querySelectorAll('.nav-menu-link');
     const sectionIds = ['#beranda', '#tentang', '#program', '#pendaftaran'];
     const sections = sectionIds

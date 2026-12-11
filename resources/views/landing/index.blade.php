@@ -27,8 +27,7 @@
         transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
     }
 
-    .group:hover > .nav-dropdown,
-    .group:focus-within > .nav-dropdown {
+    .group:not(.dropdown-closed):hover > .nav-dropdown {
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
@@ -72,6 +71,21 @@
 
     .float-soft-delay {
         animation: float-soft 5.5s ease-in-out 1s infinite;
+    }
+
+    @keyframes twinkle-soft {
+        0%, 100% { opacity: .32; transform: scale(.85) rotate(0deg); }
+        50% { opacity: .95; transform: scale(1.16) rotate(18deg); }
+    }
+
+    .twinkle-soft {
+        display: inline-block;
+        animation: twinkle-soft 3.4s ease-in-out infinite;
+    }
+
+    .twinkle-soft-delay {
+        display: inline-block;
+        animation: twinkle-soft 4.1s ease-in-out 1.3s infinite;
     }
 
     .hero-fade-up.is-visible {
@@ -298,27 +312,27 @@
         <div class="flex min-w-0 flex-1 items-center justify-center gap-1 overflow-visible" id="nav-container">
             <a href="#beranda" class="nav-menu-link rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-blue-700 transition hover:bg-blue-100">Beranda</a>
 
-            <div class="group relative" tabindex="0">
+            <div class="group relative">
                 <a href="#tentang" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Profil</a>
                 <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-60 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
-                    <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Profil Sekolah</a>
+                    <a href="{{ route('profil.sekolah') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Profil Sekolah</a>
                     <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Tentang Kami</a>
-                    <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Visi &amp; Misi</a>
-                    <a href="#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">GTK</a>
+                    <a href="{{ route('profil.visi-misi') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Visi &amp; Misi</a>
+                    <a href="{{ route('profil.gtk') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">GTK</a>
                 </div>
             </div>
 
-            <div class="group relative" tabindex="0">
+            <div class="group relative">
                 <a href="#program" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Akademik</a>
                 <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
                     <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ringkasan Akademik</a>
                     <a href="{{ route('akademik.kurikulum') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kurikulum</a>
                     <a href="{{ route('akademik.kalender') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kalender Pendidikan</a>
-                    <a href="#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Jadwal Pelajaran</a>
+                    <a href="{{ route('akademik.jadwal') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Jadwal Pelajaran</a>
                 </div>
             </div>
 
-            <div class="group relative" tabindex="0">
+            <div class="group relative">
                 <a href="#kegiatan" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kegiatan</a>
                 <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
                     <a href="#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Program Sekolah</a>
@@ -523,6 +537,12 @@
 
         <div class="pointer-events-none absolute -right-16 bottom-10 h-48 w-48 rounded-full bg-orange-200/50"></div>
 
+        <!-- AKSEN KECIL SAMPING -->
+        <span aria-hidden="true" class="float-soft pointer-events-none absolute hidden select-none lg:block" style="left: 4.5%; top: 14%; font-size: 20px; color: #fb923c;">✦</span>
+        <span aria-hidden="true" class="twinkle-soft-delay pointer-events-none absolute hidden select-none lg:block" style="left: 3%; top: 58%; font-size: 14px; color: #60a5fa;">✦</span>
+        <span aria-hidden="true" class="twinkle-soft pointer-events-none absolute hidden select-none lg:block" style="right: 5%; top: 16%; font-size: 18px; color: #60a5fa;">✦</span>
+        <span aria-hidden="true" class="float-soft-delay pointer-events-none absolute hidden select-none lg:block" style="right: 3.5%; top: 62%; font-size: 15px; color: #fb923c;">✦</span>
+
         <div class="relative z-10 mx-auto max-w-7xl">
 
             <!-- JUDUL SECTION -->
@@ -723,6 +743,14 @@
         <!-- ORNAMEN -->
         <div class="pointer-events-none absolute -left-16 top-20 h-40 w-40 rounded-full bg-orange-100"></div>
         <div class="pointer-events-none absolute -right-16 bottom-10 h-48 w-48 rounded-full bg-blue-100"></div>
+
+        <!-- AKSEN KECIL SAMPING -->
+        <span aria-hidden="true" class="float-soft pointer-events-none absolute hidden select-none lg:block" style="left: 6%; top: 16%; font-size: 22px; color: #fb923c;">✦</span>
+        <span aria-hidden="true" class="twinkle-soft-delay pointer-events-none absolute hidden select-none lg:block" style="left: 3.8%; top: 64%; font-size: 15px; color: #60a5fa;">✦</span>
+        <span aria-hidden="true" class="float-soft-delay pointer-events-none absolute hidden select-none lg:block" style="left: 7.5%; bottom: 18%; width: 10px; height: 10px; border-radius: 9999px; border: 2px solid #fdba74;"></span>
+        <span aria-hidden="true" class="twinkle-soft pointer-events-none absolute hidden select-none lg:block" style="right: 6%; top: 14%; font-size: 20px; color: #60a5fa;">✦</span>
+        <span aria-hidden="true" class="float-soft-delay pointer-events-none absolute hidden select-none lg:block" style="right: 4%; top: 52%; font-size: 16px; color: #fb923c;">✦</span>
+        <span aria-hidden="true" class="float-soft pointer-events-none absolute hidden select-none lg:block" style="right: 7.5%; top: 28%; width: 11px; height: 11px; border-radius: 9999px; border: 2px solid #93c5fd;"></span>
 
         <div class="relative z-10 mx-auto max-w-7xl">
 
@@ -1033,6 +1061,12 @@
         <div class="pointer-events-none absolute -left-24 top-16 h-64 w-64 rounded-full bg-white/45"></div>
         <div class="pointer-events-none absolute -right-20 bottom-12 h-72 w-72 rounded-full bg-[#A9D2E6]/45"></div>
 
+        <!-- AKSEN KECIL SAMPING -->
+        <span aria-hidden="true" class="twinkle-soft pointer-events-none absolute hidden select-none lg:block" style="left: 4.5%; top: 18%; font-size: 20px; color: #fb923c;">✦</span>
+        <span aria-hidden="true" class="float-soft-delay pointer-events-none absolute hidden select-none lg:block" style="left: 3.2%; bottom: 22%; font-size: 15px; color: #2563eb; opacity: .55;">✦</span>
+        <span aria-hidden="true" class="float-soft pointer-events-none absolute hidden select-none lg:block" style="right: 4.5%; top: 20%; font-size: 19px; color: #2563eb; opacity: .55;">✦</span>
+        <span aria-hidden="true" class="twinkle-soft-delay pointer-events-none absolute hidden select-none lg:block" style="right: 3.5%; bottom: 24%; font-size: 16px; color: #fb923c;">✦</span>
+
         <div class="relative z-10 mx-auto max-w-6xl">
 
             <!-- JUDUL SECTION KEGIATAN -->
@@ -1291,6 +1325,12 @@
                 <path d="M0 0H1440V35 C1260 95 1140 95 960 55 C790 5 660 5 480 55 C300 95 180 95 0 35Z" fill="#DCEEF7" />
             </svg>
         </div>
+
+        <!-- AKSEN KECIL SAMPING -->
+        <span aria-hidden="true" class="float-soft pointer-events-none absolute hidden select-none lg:block" style="left: 4.5%; top: 22%; font-size: 20px; color: #fb923c;">✦</span>
+        <span aria-hidden="true" class="twinkle-soft-delay pointer-events-none absolute hidden select-none lg:block" style="left: 3.5%; bottom: 18%; font-size: 14px; color: #60a5fa;">✦</span>
+        <span aria-hidden="true" class="twinkle-soft pointer-events-none absolute hidden select-none lg:block" style="right: 4.5%; top: 24%; font-size: 18px; color: #60a5fa;">✦</span>
+        <span aria-hidden="true" class="float-soft-delay pointer-events-none absolute hidden select-none lg:block" style="right: 3.5%; bottom: 20%; font-size: 16px; color: #fb923c;">✦</span>
         <div class="relative z-10 mx-auto max-w-[1080px] pt-8">
             <div class="mx-auto max-w-2xl text-center">
                 <span class="hero-fade-up scroll-replay inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">Kabar Sekolah</span>
@@ -1417,6 +1457,10 @@
     <!-- DEKORASI -->
     <div class="pointer-events-none absolute left-[8%] top-12 h-5 w-5 rounded-full bg-[#FFB45E]/40"></div>
     <div class="pointer-events-none absolute right-[10%] bottom-16 h-7 w-7 rounded-full bg-[#A9D2E6]/50"></div>
+    <span aria-hidden="true" class="twinkle-soft pointer-events-none absolute hidden select-none lg:block" style="left: 4.5%; top: 38%; font-size: 20px; color: #fb923c;">✦</span>
+    <span aria-hidden="true" class="float-soft-delay pointer-events-none absolute hidden select-none lg:block" style="left: 6%; bottom: 18%; font-size: 14px; color: #60a5fa;">✦</span>
+    <span aria-hidden="true" class="float-soft pointer-events-none absolute hidden select-none lg:block" style="right: 5%; top: 26%; font-size: 19px; color: #60a5fa;">✦</span>
+    <span aria-hidden="true" class="twinkle-soft-delay pointer-events-none absolute hidden select-none lg:block" style="right: 4.5%; bottom: 32%; font-size: 15px; color: #fb923c;">✦</span>
 
     <!-- JUDUL PPDB DI LUAR GELOMBANG -->
     <div class="hero-fade-up scroll-replay relative z-20 mb-5 text-center">

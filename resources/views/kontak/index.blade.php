@@ -5,6 +5,49 @@
 @section('content')
 
 <style>
+    @keyframes status-pulse {
+        0%, 100% { transform: scale(.7); opacity: .3; }
+        50% { transform: scale(1.65); opacity: .95; }
+    }
+
+    @keyframes hero-fade-up {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    .hero-fade-up.is-visible {
+        animation: hero-fade-up 0.9s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes float-soft {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-9px) rotate(6deg); }
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: .32; transform: scale(.85) rotate(0deg); }
+        50% { opacity: .95; transform: scale(1.15) rotate(18deg); }
+    }
+
+    .float-soft { animation: float-soft 4.5s ease-in-out infinite; }
+    .float-soft-delay { animation: float-soft 5.5s ease-in-out 1s infinite; }
+    .twinkle { display: inline-block; animation: twinkle 3.3s ease-in-out infinite; }
+    .twinkle-delay { display: inline-block; animation: twinkle 4s ease-in-out 1.2s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-fade-up,
+        .hero-fade-up.is-visible {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+        }
+    }
+
     html,
     body {
         margin: 0;
@@ -19,8 +62,7 @@
         transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
     }
 
-    .group:hover>.nav-dropdown,
-    .group:focus-within>.nav-dropdown {
+    .group:not(.dropdown-closed):hover > .nav-dropdown {
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
@@ -93,21 +135,21 @@
                 Beranda
             </a>
 
-            <div class="group relative" tabindex="0">
+            <div class="group relative">
                 <a href="{{ route('landing') }}#tentang"
                     class="flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">
                     Profil
                 </a>
 
                 <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-60 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
-                    <a href="{{ route('landing') }}#tentang" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Profil Sekolah</a>
+                    <a href="{{ route('profil.sekolah') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Profil Sekolah</a>
                     <a href="{{ route('landing') }}#tentang" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Tentang Kami</a>
-                    <a href="{{ route('landing') }}#tentang" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Visi &amp; Misi</a>
-                    <a href="{{ route('landing') }}#tentang" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">GTK</a>
+                    <a href="{{ route('profil.visi-misi') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Visi &amp; Misi</a>
+                    <a href="{{ route('profil.gtk') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">GTK</a>
                 </div>
             </div>
 
-            <div class="group relative" tabindex="0">
+            <div class="group relative">
                 <a href="{{ route('landing') }}#program"
                     class="flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">
                     Akademik
@@ -117,11 +159,11 @@
                     <a href="{{ route('landing') }}#program" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ringkasan Akademik</a>
                     <a href="{{ route('akademik.kurikulum') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kurikulum</a>
                     <a href="{{ route('akademik.kalender') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kalender Pendidikan</a>
-                    <a href="{{ route('landing') }}#program" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Jadwal Pelajaran</a>
+                    <a href="{{ route('akademik.jadwal') }}" class="block rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Jadwal Pelajaran</a>
                 </div>
             </div>
 
-            <div class="group relative" tabindex="0">
+            <div class="group relative">
                 <a href="{{ route('landing') }}#program"
                     class="flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">
                     Kegiatan
@@ -159,13 +201,20 @@
             <a href="{{ route('pendaftaran.create') }}"
                 class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm"
                 style="background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 8px 18px rgba(234, 88, 12, .25);">
-                <span class="text-base">●</span>
+                <span aria-hidden="true" style="position: relative; display: inline-flex; width: 16px; height: 16px; flex: 0 0 16px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(110, 231, 183, .28);">
+                    <span style="position: absolute; width: 16px; height: 16px; border-radius: 9999px; background: rgba(110, 231, 183, .45); animation: status-pulse 1.4s ease-in-out infinite;"></span>
+                    <span style="position: relative; width: 11px; height: 11px; border-radius: 9999px; background: #6ee7b7; box-shadow: 0 0 8px rgba(110, 231, 183, .95);"></span>
+                </span>
                 Daftar SPMB
             </a>
 
             <a href="{{ route('login') }}"
                 class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm"
                 style="background: linear-gradient(135deg, #245477, #12304a); box-shadow: 0 8px 18px rgba(18, 48, 74, .25);">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display: block; width: 16px; height: 16px; flex: 0 0 16px;">
+                    <path d="M14 5h3.5A1.5 1.5 0 0 1 19 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+                    <path d="M4 12h10m0 0-3.5-3.5M14 12 10.5 15.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
                 Masuk
             </a>
             @endauth
@@ -175,18 +224,24 @@
 </header>
 
 <!-- ================= KONTEN KONTAK ================= -->
-<main class="flex flex-col justify-center bg-[#FFF8ED] px-5 py-14 sm:px-8 lg:py-20"
+<main class="relative flex flex-col justify-center overflow-hidden bg-[#FFF8ED] px-5 py-14 sm:px-8 lg:py-20"
     style="min-height: calc(100vh - 124px);">
+
+    <!-- AKSEN KECIL SAMPING -->
+    <span aria-hidden="true" class="float-soft pointer-events-none absolute hidden select-none lg:block" style="left: 3.8%; top: 18%; font-size: 20px; color: #fb923c;">✦</span>
+    <span aria-hidden="true" class="twinkle-delay pointer-events-none absolute hidden select-none lg:block" style="left: 2.8%; bottom: 20%; font-size: 14px; color: #60a5fa;">✦</span>
+    <span aria-hidden="true" class="twinkle pointer-events-none absolute hidden select-none lg:block" style="right: 3.8%; top: 16%; font-size: 19px; color: #60a5fa;">✦</span>
+    <span aria-hidden="true" class="float-soft-delay pointer-events-none absolute hidden select-none lg:block" style="right: 3%; bottom: 22%; font-size: 15px; color: #fb923c;">✦</span>
 
     <div class="mx-auto w-full max-w-7xl">
 
         <!-- JUDUL -->
         <div class="mb-10">
-            <h2 class="mt-2 text-3xl font-extrabold text-blue-950 sm:text-4xl">
+            <h2 class="hero-fade-up scroll-replay mt-2 text-3xl font-extrabold text-blue-950 sm:text-4xl">
                 Hubungi Kami
             </h2>
 
-            <p class="mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+            <p class="hero-fade-up scroll-replay mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base" style="animation-delay: .14s;">
                 Silakan hubungi kami melalui informasi kontak berikut
                 atau kunjungi lokasi PAUD Haqqul Yaqin.
             </p>
@@ -196,7 +251,7 @@
         <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
 
             <!-- KOLOM KIRI: INFORMASI KONTAK -->
-            <section class="h-full rounded-2xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
+            <section class="hero-fade-up scroll-replay h-full rounded-2xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8" style="animation-delay: .22s;">
 
                 <h3 class="border-b border-slate-100 pb-4 text-lg font-extrabold text-blue-950">
                     Informasi Kontak
@@ -297,7 +352,7 @@
             </section>
 
             <!-- KOLOM KANAN: LOKASI / MAPS -->
-            <section class="flex h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+            <section class="hero-fade-up scroll-replay flex h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm" style="animation-delay: .32s;">
 
                 <div class="px-6 pb-6 pt-6 sm:px-8 sm:pb-7 sm:pt-8">
                     <h3 class="text-lg font-extrabold text-blue-950">
@@ -346,12 +401,30 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="m-0 bg-blue-950 px-6 py-6 text-center text-xs text-blue-300">
-    <p>
-        &copy; {{ date('Y') }} PAUD Haqqul Yaqin. All rights reserved.
-    </p>
-    <p class="mt-2 font-medium text-blue-200">
-        Belajar • Bermain • Bertumbuh
-    </p>
+    <div class="hero-fade-up scroll-replay">
+        <p>
+            &copy; {{ date('Y') }} PAUD Haqqul Yaqin. All rights reserved.
+        </p>
+        <p class="mt-2 font-medium text-blue-200">
+            Belajar • Bermain • Bertumbuh
+        </p>
+    </div>
 </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const revealItems = document.querySelectorAll('.scroll-replay');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+
+        revealItems.forEach((item) => revealObserver.observe(item));
+    });
+</script>
 
 @endsection
