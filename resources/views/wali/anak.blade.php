@@ -1,453 +1,409 @@
 @extends('layouts.panel')
 
-@section('title', 'Data Ananda | PAUD Haqqul Yaqin')
-@section('page-title', 'Data Ananda')
+@section('title', 'Profil Ananda | PAUD Haqqul Yaqin')
+@section('page-title', 'Profil Ananda')
+@section('page-subtitle', 'Rapor perkembangan dan biodata ' . $anak->nama_anak)
 
 @section('panel-content')
+@php
+    $aInisial = collect(explode(' ', trim($anak->nama_anak ?? 'A')))
+        ->filter()
+        ->take(2)
+        ->map(fn ($w) => strtoupper(substr($w, 0, 1)))
+        ->implode('');
+    $isKb = str_starts_with(strtoupper($anak->kelompok ?? ''), 'KB');
+    $raporList = $anak->rapor->sortByDesc('id_rapor')->values();
+    $jumlahTerbit = $raporList->where('status_rapor', 'diterbitkan')->count();
+    $defaultTab = ($errors->any() || session('success')) ? 'biodata' : 'rapor';
+@endphp
+
 <div class="mx-auto max-w-5xl">
 
-    <!-- KEMBALI KE PORTAL WALI -->
-    <a href="{{ route('wali.dashboard') }}"
-        class="inline-flex items-center gap-1 text-xs font-bold text-blue-700 transition hover:text-orange-600">
-        ← Kembali ke beranda wali
+    <!-- TOMBOL KEMBALI -->
+    <a href="{{ route('wali.dashboard') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-white px-3.5 py-2 text-xs font-bold text-blue-950 shadow-sm transition hover:bg-orange-50">
+        ← Kembali ke Beranda Wali
     </a>
 
-
-        <!-- HEADER DATA ANANDA -->
-        <header class="mt-4 overflow-hidden rounded-[2rem] border-2 border-orange-200/80 bg-white shadow-sm">
-            <div class="flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
-                <div class="flex items-center gap-4">
-                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl {{ $anak->jenis_kelamin === 'L' ? 'bg-blue-100' : 'bg-orange-100' }} text-3xl">
-                        {{ $anak->jenis_kelamin === 'L' ? '👦' : '👧' }}
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-black uppercase tracking-widest text-orange-500">Profil Ananda</p>
-                        <h1 class="mt-1 text-2xl font-black text-blue-950 sm:text-3xl">{{ $anak->nama_anak }}</h1>
-                        <p class="mt-1 text-xs font-medium text-slate-500">NIS {{ $anak->nis }} · Kelompok {{ $anak->kelompok }}</p>
-                    </div>
+    <!-- HEADER PROFIL ANANDA -->
+    <header class="mt-4 overflow-hidden rounded-3xl border border-orange-200/80 bg-white p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-4 min-w-0">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-lg font-black {{ $anak->jenis_kelamin === 'L' ? 'bg-blue-950 text-orange-400' : 'bg-orange-500 text-white' }}">
+                    {{ $aInisial }}
                 </div>
-                <div class="rounded-xl bg-blue-50 px-4 py-3 text-xs text-blue-900 sm:max-w-xs">
-                    <p class="font-black">Kelola informasi ananda</p>
-                    <p class="mt-1 leading-5 text-blue-700">Lihat rapor atau perbarui data yang perlu dilengkapi.</p>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase {{ $isKb ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : 'bg-blue-50 text-blue-900 ring-1 ring-blue-200' }}">
+                            Kelompok {{ $anak->kelompok }}
+                        </span>
+                        <span class="font-mono text-xs font-semibold text-slate-500">NIS {{ $anak->nis }}</span>
+                    </div>
+                    <h1 class="mt-1 truncate text-xl sm:text-2xl font-black text-blue-950">{{ $anak->nama_anak }}</h1>
+                    <p class="mt-0.5 text-xs text-slate-500">
+                        {{ $anak->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}
+                        @if($anak->nama_panggilan) · Panggilan: {{ $anak->nama_panggilan }} @endif
+                    </p>
                 </div>
             </div>
-        </header>
 
+            <div class="rounded-2xl border border-orange-100 bg-[#FFF8ED] px-4 py-3 text-xs sm:max-w-xs">
+                <p class="font-extrabold text-blue-950">Panduan Singkat</p>
+                <p class="mt-1 leading-5 text-slate-600">Pilih tab <strong>Rapor Ananda</strong> untuk membaca atau mencetak rapor, atau tab <strong>Biodata &amp; Keluarga</strong> untuk melengkapi data.</p>
+            </div>
+        </div>
 
-        <!-- NOTIFIKASI SUKSES -->
-        @if(session('success'))
-        <div class="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm font-semibold text-blue-800">
+        <!-- TAB NAVIGASI INTERAKTIF -->
+        <div class="mt-6 flex flex-wrap gap-2 border-t border-orange-100 pt-4" role="tablist">
+            <button type="button" data-wali-tab="rapor" role="tab"
+                class="flex-1 sm:flex-none rounded-xl px-5 py-2.5 text-xs font-extrabold transition cursor-pointer">
+                Rapor Ananda
+                <span class="ml-1.5 rounded-full bg-white/20 px-2 py-0.5 text-[10px]">{{ $jumlahTerbit }}</span>
+            </button>
+            <button type="button" data-wali-tab="biodata" role="tab"
+                class="flex-1 sm:flex-none rounded-xl px-5 py-2.5 text-xs font-extrabold transition cursor-pointer">
+                Biodata &amp; Data Keluarga
+            </button>
+        </div>
+    </header>
+
+    <!-- NOTIFIKASI -->
+    @if(session('success'))
+        <div class="mt-5 rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 shadow-sm">
             {{ session('success') }}
         </div>
-        @endif
-
-        <!-- NOTIFIKASI ERROR -->
-        @if($errors->any())
-        <div class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            Periksa kembali isian data ananda.
-        </div>
-        @endif
-
-
-        <!-- AKSI UTAMA -->
-        <section class="mt-6 grid gap-4 sm:grid-cols-2">
-            <a href="#rapor" class="group rounded-2xl border-2 border-blue-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
-                <div class="flex items-center justify-between"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl">📄</span><span class="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-bold text-blue-700">Lihat sekarang</span></div>
-                <h2 class="mt-4 text-lg font-black text-blue-950">Rapor Ananda</h2>
-                <p class="mt-1 text-xs leading-6 text-slate-500">Lihat rapor yang sudah diterbitkan sekolah dan buka untuk dicetak.</p>
-                <span class="mt-4 inline-flex text-xs font-black text-blue-700 group-hover:gap-1">Buka Rapor <span class="ml-1">→</span></span>
-            </a>
-            <a href="#data-diri" class="group rounded-2xl border-2 border-orange-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-md">
-                <div class="flex items-center justify-between"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-xl">👤</span><span class="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-bold text-orange-700">Dapat diedit</span></div>
-                <h2 class="mt-4 text-lg font-black text-blue-950">Data Ananda</h2>
-                <p class="mt-1 text-xs leading-6 text-slate-500">Periksa dan lengkapi informasi anak, kesehatan, serta data orang tua.</p>
-                <span class="mt-4 inline-flex text-xs font-black text-orange-700">Edit Data <span class="ml-1">→</span></span>
-            </a>
-        </section>
-
-
-        <!-- BAGIAN DATA DIRI -->
-        <section id="data-diri"
-            class="mt-6 scroll-mt-6 rounded-[2rem] border border-orange-200/80 bg-white p-6 shadow-sm sm:p-8">
-
-            <!-- JUDUL DATA DIRI -->
-            <div class="mb-6 border-b border-orange-100 pb-4">
-
-                <div class="flex items-center gap-3">
-
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-xl">
-                        👤
-                    </div>
-
-                    <div>
-                        <h2 class="text-xl font-black text-blue-950">
-                            Informasi Data Diri Ananda
-                        </h2>
-
-                        <p class="mt-1 text-xs text-slate-500">
-                            Orang tua dapat memperbarui informasi apabila terdapat perubahan.
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- FORM DATA DIRI -->
-            <form action="{{ route('wali.anak.update', $anak->id_anak) }}"
-                method="POST"
-                class="grid gap-4 sm:grid-cols-2">
-
-                @csrf
-                @method('PUT')
-
-
-                <!-- IDENTITAS ANAK -->
-                <div class="sm:col-span-2">
-                    <h3 class="mb-1 text-sm font-extrabold text-blue-900">
-                        Identitas Anak
-                    </h3>
-                    <p class="text-xs text-slate-500">
-                        Informasi dasar mengenai ananda.
-                    </p>
-                </div>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Nama lengkap
-                    <input name="nama_anak"
-                        required
-                        value="{{ old('nama_anak', $anak->nama_anak) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    NIS
-                    <input disabled
-                        value="{{ $anak->nis }}"
-                        class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-normal text-slate-500">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Nama panggilan
-                    <input name="nama_panggilan"
-                        value="{{ old('nama_panggilan', $anak->nama_panggilan) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Jenis kelamin
-                    <select name="jenis_kelamin"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
-
-                        <option value="L" @selected(old('jenis_kelamin', $anak->jenis_kelamin) === 'L')>
-                            Laki-laki
-                        </option>
-
-                        <option value="P" @selected(old('jenis_kelamin', $anak->jenis_kelamin) === 'P')>
-                            Perempuan
-                        </option>
-
-                    </select>
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Tempat lahir
-                    <input name="tempat_lahir"
-                        value="{{ old('tempat_lahir', $anak->tempat_lahir) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Tanggal lahir
-                    <input type="date"
-                        name="tanggal_lahir"
-                        value="{{ old('tanggal_lahir', $anak->tanggal_lahir) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Usia
-                    <input name="usia"
-                        value="{{ old('usia', $anak->usia) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Alamat
-                    <textarea name="alamat"
-                        rows="2"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">{{ old('alamat', $anak->alamat) }}</textarea>
-                </label>
-
-
-                <!-- INFORMASI FISIK DAN KEBIASAAN -->
-                <div class="mt-3 border-t border-orange-100 pt-5 sm:col-span-2">
-                    <h3 class="text-sm font-extrabold text-blue-900">
-                        Informasi Fisik dan Kebiasaan
-                    </h3>
-                    <p class="mt-1 text-xs text-slate-500">
-                        Informasi tambahan untuk mendukung perhatian dan pendampingan ananda di sekolah.
-                    </p>
-                </div>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Berat badan
-                    <input name="berat_badan"
-                        value="{{ old('berat_badan', $anak->berat_badan) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Tinggi badan
-                    <input name="tinggi_badan"
-                        value="{{ old('tinggi_badan', $anak->tinggi_badan) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Lingkar kepala
-                    <input name="lingkar_kepala"
-                        value="{{ old('lingkar_kepala', $anak->lingkar_kepala) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Anak ke-
-                    <input type="number"
-                        name="anak_ke"
-                        value="{{ old('anak_ke', $anak->anak_ke) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Jumlah saudara
-                    <input type="number"
-                        name="jumlah_saudara"
-                        value="{{ old('jumlah_saudara', $anak->jumlah_saudara) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Cita-cita
-                    <input name="cita_cita"
-                        value="{{ old('cita_cita', $anak->cita_cita) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Hobi
-                    <input name="hobby"
-                        value="{{ old('hobby', $anak->hobby) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700 sm:col-span-2">
-                    Riwayat penyakit
-                    <textarea name="riwayat_penyakit"
-                        rows="2"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">{{ old('riwayat_penyakit', $anak->riwayat_penyakit) }}</textarea>
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Makanan yang dihindari
-                    <input name="makanan_dihindari"
-                        value="{{ old('makanan_dihindari', $anak->makanan_dihindari) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Minuman yang dihindari
-                    <input name="minuman_dihindari"
-                        value="{{ old('minuman_dihindari', $anak->minuman_dihindari) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-
-                <!-- DATA ORANG TUA / WALI -->
-                <div class="mt-3 border-t border-orange-100 pt-5 sm:col-span-2">
-                    <h3 class="text-sm font-extrabold text-blue-900">
-                        Data Orang Tua / Wali
-                    </h3>
-                    <p class="mt-1 text-xs text-slate-500">
-                        Informasi orang tua atau wali dari ananda.
-                    </p>
-                </div>
-
-                @foreach(['ayah' => 'Ayah', 'ibu' => 'Ibu'] as $waliKey => $waliLabel)
-
-                <label class="text-sm font-bold text-slate-700">
-                    Nama {{ strtolower($waliLabel) }}
-                    <input name="nama_{{ $waliKey }}"
-                        value="{{ old('nama_'.$waliKey, $anak->{'nama_'.$waliKey}) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Tempat/tanggal lahir {{ strtolower($waliLabel) }}
-                    <input name="ttl_{{ $waliKey }}"
-                        value="{{ old('ttl_'.$waliKey, $anak->{'ttl_'.$waliKey}) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Pekerjaan {{ strtolower($waliLabel) }}
-                    <input name="pekerjaan_{{ $waliKey }}"
-                        value="{{ old('pekerjaan_'.$waliKey, $anak->{'pekerjaan_'.$waliKey}) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Pendidikan {{ strtolower($waliLabel) }}
-                    <input name="pendidikan_{{ $waliKey }}"
-                        value="{{ old('pendidikan_'.$waliKey, $anak->{'pendidikan_'.$waliKey}) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Pendapatan {{ strtolower($waliLabel) }}
-                    <input name="pendapatan_{{ $waliKey }}"
-                        value="{{ old('pendapatan_'.$waliKey, $anak->{'pendapatan_'.$waliKey}) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Usia {{ strtolower($waliLabel) }}
-                    <input name="usia_{{ $waliKey }}"
-                        value="{{ old('usia_'.$waliKey, $anak->{'usia_'.$waliKey}) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    No. telepon/WhatsApp {{ strtolower($waliLabel) }}
-                    <input name="no_hp_{{ $waliKey }}"
-                        value="{{ old('no_hp_'.$waliKey, $anak->{'no_hp_'.$waliKey}) }}"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
-                </label>
-
-                <label class="text-sm font-bold text-slate-700">
-                    Alamat {{ strtolower($waliLabel) }}
-                    <textarea name="alamat_{{ $waliKey }}"
-                        rows="2"
-                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">{{ old('alamat_'.$waliKey, $anak->{'alamat_'.$waliKey}) }}</textarea>
-                </label>
-
+    @endif
+    @if($errors->any())
+        <div class="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 shadow-sm">
+            <p class="font-bold">Periksa kembali isian biodata ananda:</p>
+            <ul class="mt-1 list-disc pl-5 text-xs">
+                @foreach($errors->all() as $err)
+                    <li>{{ $err }}</li>
                 @endforeach
+            </ul>
+        </div>
+    @endif
 
-
-                <!-- TOMBOL SIMPAN -->
-                <div class="mt-4 border-t border-orange-100 pt-5 sm:col-span-2">
-
-                    <button type="submit"
-                        class="inline-flex items-center justify-center gap-2 rounded-full bg-[#245477] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#173B5B]">
-
-                        <span>💾</span>
-                        Simpan Perubahan
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </section>
-
-
-        <!-- BAGIAN RAPOR ANANDA -->
-        <section id="rapor"
-            class="mt-6 scroll-mt-6 rounded-[2rem] border border-blue-200/80 bg-white p-6 shadow-sm sm:p-8">
-
-            <!-- JUDUL RAPOR -->
-            <div class="mb-6 border-b border-blue-100 pb-4">
-
-                <div class="flex items-center gap-3">
-
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl">
-                        📚
-                    </div>
-
-                    <div>
-                        <h2 class="text-xl font-black text-blue-950">
-                            Rapor Ananda
-                        </h2>
-
-                        <p class="mt-1 text-xs text-slate-500">
-                            Lihat hasil perkembangan dan pembelajaran ananda.
-                        </p>
-                    </div>
-
-                </div>
-
+    <!-- ==================== PANEL 1: RAPOR ANANDA ==================== -->
+    <section id="rapor" data-wali-panel="rapor" class="mt-5 rounded-3xl border border-orange-200/80 bg-white p-5 sm:p-7 shadow-sm">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 pb-4">
+            <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">Laporan Perkembangan</p>
+                <h2 class="mt-0.5 text-lg sm:text-xl font-black text-blue-950">Rapor Digital Ananda</h2>
+                <p class="mt-0.5 text-xs text-slate-500">Rapor yang telah disahkan Kepala Sekolah dapat langsung dibuka dan dicetak (PDF/Print).</p>
             </div>
-
-
-            <!-- DAFTAR RAPOR -->
-            <div class="space-y-3">
-
-                @forelse($anak->rapor as $rapor)
-
-                <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
-
-                    <div>
-                        <p class="font-bold text-blue-950">
-                            {{ $rapor->periode->nama_periode ?? 'Periode rapor' }}
-                        </p>
-
-                        <p class="mt-1 text-xs text-slate-600">
-                            {{ $rapor->status_rapor }}
-                        </p>
-                    </div>
-
-                    @if($rapor->status_rapor === 'diterbitkan')
-
-                    <a href="{{ route('rapor.show', $rapor->id_rapor) }}"
-                        class="rounded-full bg-[#245477] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#173B5B]">
-                        Buka & Cetak →
-                    </a>
-
-                    @else
-
-                    <span class="rounded-full bg-orange-50 px-3 py-2 text-xs font-semibold text-orange-700">
-                        Belum diterbitkan
-                    </span>
-
-                    @endif
-
-                </div>
-
-                @empty
-
-                <div class="rounded-2xl border border-dashed border-blue-200 bg-blue-50/50 px-4 py-8 text-center">
-
-                    <div class="text-3xl">📄</div>
-
-                    <p class="mt-3 font-bold text-blue-950">
-                        Belum Ada Rapor
-                    </p>
-
-                    <p class="mt-1 text-xs text-slate-500">
-                        Rapor ananda akan ditampilkan di sini setelah diterbitkan oleh pihak sekolah.
-                    </p>
-
-                </div>
-
-                @endforelse
-
-            </div>
-
-        </section>
-
-
-        <!-- KEMBALI KE ATAS -->
-        <div class="mt-6 text-center">
-            <a href="#top"
-                onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;"
-                class="text-xs font-semibold text-blue-700 transition hover:text-orange-600">
-                ↑ Kembali ke atas
-            </a>
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
+                {{ $jumlahTerbit }} rapor siap cetak
+            </span>
         </div>
 
-    </main>
+        <div class="space-y-3">
+            @forelse($raporList as $rapor)
+                @php
+                    $terbitAt = $rapor->diterbitkan_pada
+                        ? \Carbon\Carbon::parse($rapor->diterbitkan_pada)->locale('id')
+                        : ($rapor->dibuat_pada ? \Carbon\Carbon::parse($rapor->dibuat_pada)->locale('id') : null);
+                @endphp
+                <div class="flex flex-col gap-3 rounded-2xl border border-orange-100 bg-[#FFF8ED]/50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 transition hover:border-orange-300 hover:bg-white">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <p class="text-sm sm:text-base font-black text-blue-950">
+                                {{ $rapor->periode->nama_periode ?? 'Periode Rapor' }}
+                            </p>
+                            @if($rapor->periode?->tahun_ajaran)
+                                <span class="rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-blue-900 ring-1 ring-blue-200">
+                                    T.A {{ $rapor->periode->tahun_ajaran }}
+                                </span>
+                            @endif
+                        </div>
+                        <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                            @if($rapor->status_rapor === 'diterbitkan')
+                                <span class="inline-flex items-center gap-1.5 font-bold text-emerald-700">
+                                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                                    Sudah Diterbitkan
+                                </span>
+                                @if($terbitAt)
+                                    <span class="text-slate-400">· {{ $terbitAt->translatedFormat('j F Y') }}</span>
+                                @endif
+                            @else
+                                <span class="inline-flex items-center gap-1.5 font-semibold text-amber-700">
+                                    <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                                    Sedang dalam tahap pemeriksaan sekolah
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="shrink-0">
+                        @if($rapor->status_rapor === 'diterbitkan')
+                            <a href="{{ route('rapor.show', $rapor->id_rapor) }}" class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-blue-950 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-900">
+                                Buka &amp; Cetak Rapor →
+                            </a>
+                        @else
+                            <span class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-800">
+                                Menunggu Penerbitan
+                            </span>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="rounded-2xl border-2 border-dashed border-orange-200 bg-[#FFF8ED]/50 px-5 py-10 text-center">
+                    <p class="text-sm font-black text-blue-950">Belum Ada Rapor Tersedia</p>
+                    <p class="mx-auto mt-1.5 max-w-md text-xs leading-6 text-slate-500">
+                        Rapor triwulan ananda akan otomatis muncul di halaman ini setelah disusun guru dan disahkan oleh Kepala Sekolah.
+                    </p>
+                </div>
+            @endforelse
+        </div>
+    </section>
+
+    <!-- ==================== PANEL 2: BIODATA & DATA KELUARGA ==================== -->
+    <section id="data-diri" data-wali-panel="biodata" class="mt-5 hidden rounded-3xl border border-orange-200/80 bg-white p-5 sm:p-7 shadow-sm">
+        <div class="mb-6 border-b border-orange-100 pb-4">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">Pembaruan Data</p>
+            <h2 class="mt-0.5 text-lg sm:text-xl font-black text-blue-950">Biodata Ananda &amp; Data Orang Tua</h2>
+            <p class="mt-0.5 text-xs text-slate-500">Orang tua dapat memperbarui informasi kapan saja apabila terdapat perubahan data.</p>
+        </div>
+
+        <form action="{{ route('wali.anak.update', $anak->id_anak) }}" method="POST" class="space-y-6">
+            @csrf
+            @method('PUT')
+
+            <!-- 1. IDENTITAS ANAK -->
+            <div class="rounded-2xl border border-orange-100 bg-[#FFF8ED]/40 p-4 sm:p-5">
+                <h3 class="text-sm font-black text-blue-950">1. Identitas Dasar Anak</h3>
+                <p class="mt-0.5 text-xs text-slate-500">Informasi identitas utama ananda di sekolah.</p>
+
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label class="text-xs font-bold text-slate-700">
+                        Nama Lengkap <span class="text-red-500">*</span>
+                        <input name="nama_anak" required value="{{ old('nama_anak', $anak->nama_anak) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Nomor Induk Siswa (NIS)
+                        <input disabled value="{{ $anak->nis }}"
+                            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 font-mono text-sm font-normal text-slate-500">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Nama Panggilan
+                        <input name="nama_panggilan" value="{{ old('nama_panggilan', $anak->nama_panggilan) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Jenis Kelamin
+                        <select name="jenis_kelamin"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                            <option value="L" @selected(old('jenis_kelamin', $anak->jenis_kelamin) === 'L')>Laki-laki</option>
+                            <option value="P" @selected(old('jenis_kelamin', $anak->jenis_kelamin) === 'P')>Perempuan</option>
+                        </select>
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Tempat Lahir
+                        <input name="tempat_lahir" value="{{ old('tempat_lahir', $anak->tempat_lahir) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Tanggal Lahir
+                        <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $anak->tanggal_lahir) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Usia
+                        <input name="usia" value="{{ old('usia', $anak->usia) }}" placeholder="Contoh: 5 tahun"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700 sm:col-span-2">
+                        Alamat Tempat Tinggal
+                        <textarea name="alamat" rows="2"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">{{ old('alamat', $anak->alamat) }}</textarea>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 2. KESEHATAN & KEBIASAAN -->
+            <div class="rounded-2xl border border-orange-100 bg-[#FFF8ED]/40 p-4 sm:p-5">
+                <h3 class="text-sm font-black text-blue-950">2. Informasi Fisik, Kesehatan &amp; Kebiasaan</h3>
+                <p class="mt-0.5 text-xs text-slate-500">Membantu guru memberikan perhatian dan pendampingan terbaik di sekolah.</p>
+
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <label class="text-xs font-bold text-slate-700">
+                        Berat Badan
+                        <input name="berat_badan" value="{{ old('berat_badan', $anak->berat_badan) }}" placeholder="Contoh: 16 kg"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Tinggi Badan
+                        <input name="tinggi_badan" value="{{ old('tinggi_badan', $anak->tinggi_badan) }}" placeholder="Contoh: 105 cm"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Lingkar Kepala
+                        <input name="lingkar_kepala" value="{{ old('lingkar_kepala', $anak->lingkar_kepala) }}" placeholder="Contoh: 50 cm"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Anak ke-
+                        <input type="number" min="1" name="anak_ke" value="{{ old('anak_ke', $anak->anak_ke) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Jumlah Saudara
+                        <input type="number" min="0" name="jumlah_saudara" value="{{ old('jumlah_saudara', $anak->jumlah_saudara) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Cita-cita
+                        <input name="cita_cita" value="{{ old('cita_cita', $anak->cita_cita) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Hobi
+                        <input name="hobby" value="{{ old('hobby', $anak->hobby) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Makanan yang Dihindari / Alergi
+                        <input name="makanan_dihindari" value="{{ old('makanan_dihindari', $anak->makanan_dihindari) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700">
+                        Minuman yang Dihindari
+                        <input name="minuman_dihindari" value="{{ old('minuman_dihindari', $anak->minuman_dihindari) }}"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                    </label>
+
+                    <label class="text-xs font-bold text-slate-700 sm:col-span-2 lg:col-span-3">
+                        Riwayat Penyakit / Catatan Kesehatan
+                        <textarea name="riwayat_penyakit" rows="2"
+                            class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">{{ old('riwayat_penyakit', $anak->riwayat_penyakit) }}</textarea>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 3. DATA ORANG TUA (AYAH & IBU) -->
+            @foreach(['ayah' => '3. Data Ayah', 'ibu' => '4. Data Ibu'] as $waliKey => $sectionHeading)
+                <div class="rounded-2xl border border-orange-100 bg-[#FFF8ED]/40 p-4 sm:p-5">
+                    <h3 class="text-sm font-black text-blue-950">{{ $sectionHeading }}</h3>
+                    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <label class="text-xs font-bold text-slate-700">
+                            Nama Lengkap
+                            <input name="nama_{{ $waliKey }}" value="{{ old('nama_'.$waliKey, $anak->{'nama_'.$waliKey}) }}"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                        </label>
+
+                        <label class="text-xs font-bold text-slate-700">
+                            Tempat / Tanggal Lahir
+                            <input name="ttl_{{ $waliKey }}" value="{{ old('ttl_'.$waliKey, $anak->{'ttl_'.$waliKey}) }}"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                        </label>
+
+                        <label class="text-xs font-bold text-slate-700">
+                            Pekerjaan
+                            <input name="pekerjaan_{{ $waliKey }}" value="{{ old('pekerjaan_'.$waliKey, $anak->{'pekerjaan_'.$waliKey}) }}"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                        </label>
+
+                        <label class="text-xs font-bold text-slate-700">
+                            Pendidikan Terakhir
+                            <input name="pendidikan_{{ $waliKey }}" value="{{ old('pendidikan_'.$waliKey, $anak->{'pendidikan_'.$waliKey}) }}"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                        </label>
+
+                        <label class="text-xs font-bold text-slate-700">
+                            Pendapatan
+                            <input name="pendapatan_{{ $waliKey }}" value="{{ old('pendapatan_'.$waliKey, $anak->{'pendapatan_'.$waliKey}) }}"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                        </label>
+
+                        <label class="text-xs font-bold text-slate-700">
+                            Usia
+                            <input name="usia_{{ $waliKey }}" value="{{ old('usia_'.$waliKey, $anak->{'usia_'.$waliKey}) }}"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                        </label>
+
+                        <label class="text-xs font-bold text-slate-700">
+                            No. Telepon / WhatsApp
+                            <input name="no_hp_{{ $waliKey }}" value="{{ old('no_hp_'.$waliKey, $anak->{'no_hp_'.$waliKey}) }}"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">
+                        </label>
+
+                        <label class="text-xs font-bold text-slate-700 sm:col-span-2">
+                            Alamat
+                            <textarea name="alamat_{{ $waliKey }}" rows="2"
+                                class="mt-1.5 w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:border-orange-400 focus:outline-none">{{ old('alamat_'.$waliKey, $anak->{'alamat_'.$waliKey}) }}</textarea>
+                        </label>
+                    </div>
+                </div>
+            @endforeach
+
+            <!-- TOMBOL SIMPAN -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-orange-100 pt-5">
+                <p class="text-xs text-slate-500">Pastikan data yang diisi sudah sesuai sebelum menyimpan.</p>
+                <button type="submit" class="w-full sm:w-auto rounded-xl bg-orange-500 px-6 py-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-orange-600 cursor-pointer">
+                    Simpan Perubahan Biodata
+                </button>
+            </div>
+        </form>
+    </section>
 
 </div>
+
+@push('scripts')
+<script>
+(() => {
+    const tabs = document.querySelectorAll('[data-wali-tab]');
+    const panels = document.querySelectorAll('[data-wali-panel]');
+    if (!tabs.length) return;
+
+    const activateTab = name => {
+        tabs.forEach(btn => {
+            const active = btn.dataset.waliTab === name;
+            btn.classList.toggle('bg-blue-950', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('shadow-sm', active);
+            btn.classList.toggle('bg-[#FFF8ED]', !active);
+            btn.classList.toggle('text-blue-950', !active);
+            btn.classList.toggle('border', !active);
+            btn.classList.toggle('border-orange-200', !active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach(panel => {
+            panel.classList.toggle('hidden', panel.dataset.waliPanel !== name);
+        });
+    };
+
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.waliTab;
+            activateTab(target);
+            history.replaceState(null, '', target === 'biodata' ? '#data-diri' : '#rapor');
+        });
+    });
+
+    const hash = window.location.hash;
+    if (hash === '#data-diri') {
+        activateTab('biodata');
+    } else if (hash === '#rapor') {
+        activateTab('rapor');
+    } else {
+        activateTab(@json($defaultTab));
+    }
+})();
+</script>
+@endpush
 @endsection
