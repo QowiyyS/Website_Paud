@@ -79,8 +79,8 @@
                     </div>
                 </div>
 
-                <div class="overflow-hidden rounded-2xl border border-orange-100">
-                    <table class="w-full text-left text-sm">
+                <div class="overflow-x-auto rounded-2xl border border-orange-100">
+                    <table class="w-full min-w-[500px] text-left text-sm">
                         <thead class="border-b border-orange-100 bg-[#FFF8ED]/80 text-[11px] font-black uppercase tracking-wider text-slate-600">
                             <tr>
                                 <th class="px-4 py-3">NIS</th>

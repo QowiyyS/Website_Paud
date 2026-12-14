@@ -6,15 +6,23 @@
 <style>
     .paud-auth-wrapper { min-height: 100vh; display: flex; flex-direction: column; background-color: #FFF8ED; }
     .paud-auth-left { display: none; }
-    .paud-auth-right { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2.5rem 1.25rem; background-color: #FFF8ED; }
-    .paud-auth-card { width: 100%; max-width: 440px; background-color: #fff; border-radius: 1.75rem; padding: 2.25rem 2rem; box-shadow: 0 20px 45px -15px rgba(23, 37, 84, .12); border: 1px solid #ffedd5; }
+    .paud-auth-right { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem 1rem; background-color: #FFF8ED; }
+    .paud-auth-card { width: 100%; max-width: 440px; background-color: #fff; border-radius: 1.5rem; padding: 1.5rem 1.25rem; box-shadow: 0 20px 45px -15px rgba(23, 37, 84, .12); border: 1px solid #ffedd5; }
     .paud-input-field { width: 100%; border-radius: .9rem; border: 1.5px solid #e2e8f0; background-color: #f8fafc; padding: .75rem 2.75rem !important; font-size: .875rem; font-weight: 500; color: #1e293b; transition: all .2s ease; }
     .paud-input-field:focus { outline: none; border-color: #f97316; background-color: #fff; box-shadow: 0 0 0 4px #ffedd5; }
+    @media (min-width: 480px) {
+        .paud-auth-right { padding: 2.25rem 1.5rem; }
+        .paud-auth-card { border-radius: 1.75rem; padding: 2.25rem 2rem; }
+    }
     @media (min-width: 1024px) {
         .paud-auth-wrapper { flex-direction: row; }
-        .paud-auth-left { display: flex; width: 52%; position: relative; flex-direction: column; justify-content: space-between; overflow: hidden; background-color: #172554; padding: 3rem; color: #fff; }
-        .paud-auth-right { width: 48%; background-color: #fff; padding: 2.5rem 3rem; }
+        .paud-auth-left { display: flex; width: 52%; position: relative; flex-direction: column; justify-content: space-between; overflow: hidden; background-color: #172554; padding: 2.25rem; color: #fff; }
+        .paud-auth-right { width: 48%; background-color: #fff; padding: 2rem 2.25rem; }
         .paud-auth-card { box-shadow: none; border: none; padding: 0; }
+    }
+    @media (min-width: 1280px) {
+        .paud-auth-left { padding: 3rem; }
+        .paud-auth-right { padding: 2.5rem 3rem; }
     }
 </style>
 
@@ -49,13 +57,13 @@
 
     <div class="paud-auth-right">
         <div class="paud-auth-card">
-            <div class="mb-6 flex items-center justify-between lg:hidden">
-                <a href="{{ route('landing') }}" class="inline-flex items-center gap-2.5">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-10 w-10 object-contain">
-                    <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD" class="h-10 w-10 object-contain">
-                    <span class="text-sm font-black text-blue-950">PAUD Haqqul Yaqin</span>
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-2 lg:hidden">
+                <a href="{{ route('landing') }}" class="inline-flex min-w-0 items-center gap-2">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10">
+                    <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD" class="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10">
+                    <span class="truncate text-xs font-black text-blue-950 sm:text-sm">PAUD Haqqul Yaqin</span>
                 </a>
-                <a href="{{ route('landing') }}" class="text-xs font-bold text-slate-500 transition hover:text-orange-600">← Beranda</a>
+                <a href="{{ route('landing') }}" class="shrink-0 text-xs font-bold text-slate-500 transition hover:text-orange-600">← Beranda</a>
             </div>
 
             <div>
@@ -87,7 +95,7 @@
                     </div>
                     @error('password')<p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>@enderror
                 </div>
-                <div class="flex items-center justify-between text-xs"><label class="flex cursor-pointer select-none items-center gap-2 text-slate-600"><input type="checkbox" name="remember" class="rounded border-slate-300 text-orange-500 focus:ring-orange-400"><span>Ingat saya</span></label><span class="text-[11px] font-medium text-slate-400">Lupa sandi? Hubungi Admin PAUD</span></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs"><label class="flex cursor-pointer select-none items-center gap-2 text-slate-600"><input type="checkbox" name="remember" class="rounded border-slate-300 text-orange-500 focus:ring-orange-400"><span>Ingat saya</span></label><span class="text-[11px] font-medium text-slate-400">Lupa sandi? Hubungi Admin PAUD</span></div>
                 <button type="submit" class="w-full cursor-pointer rounded-2xl bg-orange-500 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 transition duration-200 hover:bg-orange-600 active:scale-[.99]">Masuk ke Portal →</button>
             </form>
 

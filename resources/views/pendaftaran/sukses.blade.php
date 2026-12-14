@@ -71,60 +71,60 @@
                         Ringkasan Data Calon Siswa
                     </h3>
 
-                    <dl class="space-y-1.5 text-slate-700">
+                    <dl class="space-y-2.5 text-slate-700">
 
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="flex flex-col gap-0.5 min-[440px]:flex-row min-[440px]:items-start min-[440px]:justify-between min-[440px]:gap-3">
                             <dt class="shrink-0 font-medium text-slate-500">
                                 Nama Lengkap
                             </dt>
-                            <dd class="text-right font-bold text-blue-950">
+                            <dd class="min-[440px]:text-right font-bold text-blue-950 break-words">
                                 {{ $pendaftaran->nama_lengkap }} ({{ $pendaftaran->nama_panggilan ?: '-' }})
                             </dd>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="flex flex-col gap-0.5 min-[440px]:flex-row min-[440px]:items-start min-[440px]:justify-between min-[440px]:gap-3">
                             <dt class="shrink-0 font-medium text-slate-500">
                                 Jenis Kelamin / Usia
                             </dt>
-                            <dd class="text-right font-semibold text-slate-700">
+                            <dd class="min-[440px]:text-right font-semibold text-slate-700">
                                 {{ $pendaftaran->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}
                                 • {{ $pendaftaran->usia ?: '-' }}
                             </dd>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="flex flex-col gap-0.5 min-[440px]:flex-row min-[440px]:items-start min-[440px]:justify-between min-[440px]:gap-3">
                             <dt class="shrink-0 font-medium text-slate-500">
                                 Tempat, Tgl Lahir
                             </dt>
-                            <dd class="text-right font-semibold text-slate-700">
+                            <dd class="min-[440px]:text-right font-semibold text-slate-700">
                                 {{ $pendaftaran->tempat_lahir }},
                                 {{ $pendaftaran->tanggal_lahir ? $pendaftaran->tanggal_lahir->translatedFormat('d F Y') : '-' }}
                             </dd>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="flex flex-col gap-0.5 min-[440px]:flex-row min-[440px]:items-start min-[440px]:justify-between min-[440px]:gap-3">
                             <dt class="shrink-0 font-medium text-slate-500">
                                 Orang Tua (Ayah / Ibu)
                             </dt>
-                            <dd class="text-right font-semibold text-slate-700">
+                            <dd class="min-[440px]:text-right font-semibold text-slate-700 break-words">
                                 {{ $pendaftaran->nama_ayah ?: '-' }} / {{ $pendaftaran->nama_ibu ?: '-' }}
                             </dd>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="flex flex-col gap-0.5 min-[440px]:flex-row min-[440px]:items-start min-[440px]:justify-between min-[440px]:gap-3">
                             <dt class="shrink-0 font-medium text-slate-500">
                                 Kontak WhatsApp
                             </dt>
-                            <dd class="text-right font-semibold text-blue-700">
+                            <dd class="min-[440px]:text-right font-semibold text-blue-700">
                                 +{{ $pendaftaran->kontak_utama }}
                             </dd>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="flex flex-col gap-0.5 min-[440px]:flex-row min-[440px]:items-start min-[440px]:justify-between min-[440px]:gap-3">
                             <dt class="shrink-0 font-medium text-slate-500">
                                 Alamat
                             </dt>
-                            <dd class="max-w-xs break-words text-right font-semibold text-slate-700">
+                            <dd class="min-[440px]:max-w-xs break-words min-[440px]:text-right font-semibold text-slate-700">
                                 {{ $pendaftaran->alamat }}
                             </dd>
                         </div>

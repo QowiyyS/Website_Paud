@@ -42,7 +42,7 @@
     <!-- TABEL DATA ANAK -->
     <div class="mt-4 overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="w-full min-w-[680px] text-left text-sm">
                 <thead class="border-b border-orange-100 bg-[#FFF8ED]/80 text-[11px] font-black uppercase tracking-wider text-slate-600">
                     <tr>
                         <th class="px-5 py-3.5">NIS</th>

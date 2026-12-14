@@ -24,7 +24,7 @@
 
     <form action="{{ route('admin.guru.index') }}" method="GET" class="mt-5 flex flex-wrap items-center gap-2">
         <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau kode login"
-               class="w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none">
+               class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none sm:w-64">
         <button type="submit" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cari</button>
         @if($search)
             <a href="{{ route('admin.guru.index') }}" class="text-sm text-red-600 hover:underline">Reset</a>
@@ -34,7 +34,7 @@
 
     <div class="mt-4 overflow-hidden rounded-xl border border-orange-100 bg-white">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="w-full min-w-[480px] text-left text-sm">
                 <thead class="border-b border-orange-100 bg-orange-50/40 text-xs uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-4 py-3 font-semibold">Nama</th>

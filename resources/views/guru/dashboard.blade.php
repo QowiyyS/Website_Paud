@@ -68,7 +68,7 @@
     </div>
 
     <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
+        <table class="w-full min-w-[540px] text-left text-sm">
             <thead class="border-b border-orange-100 text-xs uppercase tracking-wider text-slate-500">
                 <tr>
                     <th class="px-3 py-3 font-semibold">NIS</th>
@@ -89,8 +89,8 @@
                     </td>
                     <td class="px-3 py-3 text-slate-700">{{ $anak->kelompok }}</td>
                     <td class="px-3 py-3 text-slate-700">{{ $anak->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</td>
-                    <td class="px-3 py-3 text-right">
-                        <a href="{{ route('rapor.create', ['anak' => $anak->id_anak]) }}" class="rounded-full bg-orange-500 px-4 py-1.5 text-xs font-bold text-white hover:bg-orange-600">
+                    <td class="whitespace-nowrap px-3 py-3 text-right">
+                        <a href="{{ route('rapor.create', ['anak' => $anak->id_anak]) }}" class="inline-block rounded-full bg-orange-500 px-4 py-1.5 text-xs font-bold text-white hover:bg-orange-600">
                             Input Rapor
                         </a>
                     </td>

@@ -54,8 +54,8 @@
     </div>
 
     <!-- STATISTIK ANGKA UTAMA -->
-    <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div class="rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm">
+    <div class="mt-6 grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-orange-200/80 bg-white p-4 shadow-sm sm:p-5">
             <p class="text-[11px] font-extrabold uppercase tracking-wider text-orange-500">Total Siswa</p>
             <p class="mt-2 text-3xl font-black text-blue-950">{{ $totalSiswa }}</p>
             <p class="mt-2 border-t border-orange-100 pt-2 text-xs font-medium text-slate-500">
@@ -91,17 +91,17 @@
                     Lihat Semua Pendaftar
                 </a>
             </div>
-            <div class="overflow-hidden rounded-2xl border border-orange-200 bg-white">
-                <table class="w-full text-left text-xs sm:text-sm">
+            <div class="overflow-x-auto rounded-2xl border border-orange-200 bg-white">
+                <table class="w-full min-w-[480px] text-left text-xs sm:text-sm">
                     <tbody class="divide-y divide-orange-100">
                         @foreach($pendaftaranTerbaru->where('status', 'menunggu') as $pt)
                             <tr class="hover:bg-orange-50/40">
-                                <td class="px-5 py-3.5">
+                                <td class="px-4 py-3.5 sm:px-5">
                                     <p class="font-bold text-blue-950">{{ $pt->nama_lengkap }}</p>
                                     <p class="text-xs text-slate-500">Program: {{ $pt->program }} · No. Reg: <span class="font-mono">{{ $pt->nomor_registrasi }}</span> · Wali: {{ $pt->nama_wali_utama }} (+{{ $pt->kontak_utama }})</p>
                                 </td>
-                                <td class="px-5 py-3.5 text-right">
-                                    <a href="{{ route('admin.pendaftaran.show', $pt->id_pendaftaran) }}" class="rounded-full bg-orange-500 px-4 py-1.5 text-xs font-bold text-white hover:bg-orange-600 transition">
+                                <td class="whitespace-nowrap px-4 py-3.5 text-right sm:px-5">
+                                    <a href="{{ route('admin.pendaftaran.show', $pt->id_pendaftaran) }}" class="inline-block rounded-full bg-orange-500 px-4 py-1.5 text-xs font-bold text-white hover:bg-orange-600 transition">
                                         Periksa Berkas
                                     </a>
                                 </td>
@@ -125,17 +125,17 @@
                     Lihat Semua
                 </a>
             </div>
-            <div class="overflow-hidden rounded-2xl border border-amber-200 bg-white">
-                <table class="w-full text-left text-sm">
+            <div class="overflow-x-auto rounded-2xl border border-amber-200 bg-white">
+                <table class="w-full min-w-[480px] text-left text-sm">
                     <tbody class="divide-y divide-amber-100">
                         @foreach($raporMenunggu as $rm)
                             <tr class="hover:bg-amber-50/40">
-                                <td class="px-5 py-3.5">
+                                <td class="px-4 py-3.5 sm:px-5">
                                     <p class="font-bold text-blue-950">{{ $rm->anak->nama_anak }}</p>
                                     <p class="text-xs text-slate-500">{{ $rm->anak->kelompok }} · {{ $rm->periode->nama_periode }} ({{ $rm->periode->tahun_ajaran }}) · Penyusun: {{ $rm->pembuat->nama_lengkap ?? 'Guru' }}</p>
                                 </td>
-                                <td class="px-5 py-3.5 text-right">
-                                    <a href="{{ route('admin.rapor.show', $rm->id_rapor) }}" class="rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition">
+                                <td class="whitespace-nowrap px-4 py-3.5 text-right sm:px-5">
+                                    <a href="{{ route('admin.rapor.show', $rm->id_rapor) }}" class="inline-block rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition">
                                         Periksa & Setujui
                                     </a>
                                 </td>

@@ -7,19 +7,19 @@
 
     <!-- ================= NAVBAR / HEADER ================= -->
     <header class="sticky top-0 z-40 border-b-2 border-orange-200/80 bg-[#FFF8ED]/95 px-4 py-3.5 shadow-sm backdrop-blur-md sm:px-8">
-        <div class="mx-auto flex max-w-5xl items-center justify-between">
-            <a href="{{ route('landing') }}" class="group flex items-center gap-3">
-                <div class="flex items-center gap-1.5 rounded-xl bg-white px-2 py-1.5 shadow-sm ring-1 ring-blue-100">
-                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-9 w-9 object-contain">
-                    <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-9 w-9 object-contain">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-2">
+            <a href="{{ route('landing') }}" class="group flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <div class="flex shrink-0 items-center gap-1 rounded-xl bg-white px-1.5 py-1 shadow-sm ring-1 ring-blue-100 sm:gap-1.5 sm:px-2 sm:py-1.5">
+                    <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-8 w-8 object-contain sm:h-9 sm:w-9">
+                    <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-8 w-8 object-contain sm:h-9 sm:w-9">
                 </div>
-                <div>
-                    <h1 class="text-xs font-black tracking-wide text-blue-900 sm:text-sm">PAUD HAQQUL YAQIN</h1>
-                    <p class="text-[9px] font-bold tracking-widest text-orange-500 uppercase">Formulir Pendaftaran Siswa Baru</p>
+                <div class="min-w-0">
+                    <h1 class="truncate text-xs font-black tracking-wide text-blue-900 sm:text-sm">PAUD HAQQUL YAQIN</h1>
+                    <p class="truncate text-[8px] font-bold tracking-widest text-orange-500 uppercase sm:text-[9px]">Formulir Pendaftaran Siswa Baru</p>
                 </div>
             </a>
 
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                 <a href="{{ route('landing') }}" class="inline-flex items-center gap-1 rounded-full bg-blue-900 px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-950">
                     <span>← Kembali</span>
                 </a>
@@ -99,7 +99,7 @@
 
             <!-- BAGIAN 1: IDENTITAS SISWA -->
             <div class="rounded-3xl border border-orange-200 bg-white p-5 shadow-sm sm:p-6 space-y-4">
-                <h3 class="text-sm font-black uppercase tracking-wider text-blue-950 border-b border-orange-100 pb-2 flex items-center justify-between">
+                <h3 class="text-sm font-black uppercase tracking-wider text-blue-950 border-b border-orange-100 pb-2 flex flex-wrap items-center justify-between gap-1">
                     <span>I. IDENTITAS SISWA</span>
                     <span class="text-[11px] font-normal text-slate-500 normal-case">Sesuai Akta Kelahiran</span>
                 </h3>
@@ -156,7 +156,7 @@
                 </div>
 
                 <!-- 5, 6, 7, 8. USIA, BERAT BADAN, TINGGI BADAN, LINGKAR KEPALA -->
-                <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                <div class="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:grid-cols-4">
                     <div>
                         <label for="usia" class="block text-xs font-bold text-slate-700 mb-1">
                             5. Usia Anak
@@ -273,7 +273,7 @@
 
             <!-- BAGIAN 2: IDENTITAS ORANG TUA / WALI MURID - AYAH -->
             <div class="rounded-3xl border border-orange-200 bg-white p-5 shadow-sm sm:p-6 space-y-4">
-                <h3 class="text-sm font-black uppercase tracking-wider text-blue-950 border-b border-orange-100 pb-2 flex items-center justify-between">
+                <h3 class="text-sm font-black uppercase tracking-wider text-blue-950 border-b border-orange-100 pb-2 flex flex-wrap items-center justify-between gap-1">
                     <span>II. IDENTITAS ORANG TUA / WALI MURID — 1. AYAH</span>
                     <span class="text-[11px] font-normal text-slate-500 normal-case">Data Ayah Kandung / Wali</span>
                 </h3>

@@ -33,30 +33,6 @@
         }
     }
 
-    .nav-dropdown {
-        visibility: hidden;
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(6px);
-        transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
-    }
-
-    .group:not(.dropdown-closed):hover > .nav-dropdown {
-        visibility: visible;
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
-
-    .nav-dropdown > a {
-        white-space: nowrap;
-        transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
-    }
-
-    .nav-dropdown > a:hover {
-        transform: translateX(6px);
-    }
-
     .visi-box {
         transition: transform 400ms cubic-bezier(.22, 1, .36, 1), box-shadow 400ms ease;
     }
@@ -142,92 +118,18 @@
     .misi-card > .misi-content {
         position: relative;
         z-index: 2;
+        padding: 1.35rem 1.25rem 2rem;
+    }
+
+    @media (min-width: 640px) {
+        .misi-card > .misi-content {
+            padding: 2rem 2rem 2.4rem;
+        }
     }
 </style>
 
 <!-- ================= NAVBAR ================= -->
-<header class="sticky top-0 z-50 border-t-2 border-blue-950/90 border-b border-blue-100 bg-[#FFFDFC]/95 shadow-sm backdrop-blur-md">
-    <nav class="mx-auto flex max-w-7xl flex-nowrap items-center gap-3 overflow-visible px-4 py-3 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8">
-
-        <!-- IDENTITAS SEKOLAH -->
-        <a href="{{ route('landing') }}#beranda" class="group flex shrink-0 items-center gap-3">
-            <span class="flex h-11 w-[92px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-2 py-1.5 shadow-md ring-1 ring-blue-100 transition group-hover:rotate-1">
-                <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-9 w-9 object-contain">
-                <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-9 w-9 object-contain">
-            </span>
-            <div>
-                <h1 class="text-sm font-black tracking-wide text-blue-950 sm:text-base">PAUD HAQQUL YAQIN</h1>
-                <p class="mt-0.5 text-[9px] font-bold tracking-wider text-orange-500 sm:text-[10px]">BELAJAR • BERMAIN • BERTUMBUH</p>
-            </div>
-        </a>
-
-        <!-- MENU NAVIGASI -->
-        <div class="flex min-w-0 flex-1 items-center justify-center gap-1 overflow-visible" id="nav-container">
-            <a href="{{ route('landing') }}#beranda" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Beranda</a>
-
-            <div class="group relative">
-                <a href="{{ route('landing') }}#tentang" class="nav-menu-link flex items-center rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-blue-700 transition hover:bg-blue-100">Profil</a>
-                <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-60 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
-                    <a href="{{ route('profil.sekolah') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Profil Sekolah</a>
-                    <a href="{{ route('landing') }}#tentang" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Tentang Kami</a>
-                    <a href="{{ route('profil.visi-misi') }}" class="flex items-center gap-3 rounded-xl bg-orange-50 px-3 py-3 text-sm font-bold text-orange-600">Visi &amp; Misi</a>
-                    <a href="{{ route('profil.gtk') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">GTK</a>
-                </div>
-            </div>
-
-            <div class="group relative">
-                <a href="{{ route('landing') }}#program" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Akademik</a>
-                <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
-                    <a href="{{ route('landing') }}#program" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ringkasan Akademik</a>
-                    <a href="{{ route('akademik.kurikulum') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kurikulum</a>
-                    <a href="{{ route('akademik.kalender') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Kalender Pendidikan</a>
-                    <a href="{{ route('akademik.jadwal') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Jadwal Pelajaran</a>
-                </div>
-            </div>
-
-            <div class="group relative">
-                <a href="{{ route('landing') }}#kegiatan" class="nav-menu-link flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kegiatan</a>
-                <div class="nav-dropdown absolute left-0 top-full z-50 mt-0 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-950/15">
-                    <a href="{{ route('landing') }}#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Program Sekolah</a>
-                    <a href="{{ route('landing') }}#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Ekstrakurikuler</a>
-                    <a href="{{ route('landing') }}#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Agenda Sekolah</a>
-                    <a href="{{ route('landing') }}#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Pengumuman</a>
-                    <a href="{{ route('landing') }}#kegiatan" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-blue-950 hover:bg-blue-50">Galeri Kegiatan</a>
-                </div>
-            </div>
-
-            <a href="{{ route('landing') }}#berita" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Berita</a>
-            <a href="{{ route('kontak') }}" class="nav-menu-link rounded-lg px-3 py-2 text-sm font-semibold text-blue-950 transition hover:bg-orange-50 hover:text-orange-700">Kontak</a>
-        </div>
-
-        <!-- AKSI PENDAFTARAN DAN LOGIN -->
-        <div class="flex shrink-0 items-center gap-2">
-            @auth
-                <a href="{{ auth()->user()->peran === 'admin' ? route('admin.dashboard') : (auth()->user()->peran === 'guru' ? route('guru.dashboard') : route('wali.dashboard')) }}"
-                    class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm" style="background: linear-gradient(135deg, #245477, #1d4ed8); box-shadow: 0 8px 18px rgba(36, 84, 119, .25);">
-                    <span class="text-base">↪</span> Dashboard
-                </a>
-            @else
-                <a href="{{ route('pendaftaran.create') }}"
-                    class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm" style="background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 8px 18px rgba(234, 88, 12, .25);">
-                    <span aria-hidden="true" style="position: relative; display: inline-flex; width: 16px; height: 16px; flex: 0 0 16px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(110, 231, 183, .28);">
-                        <span style="position: absolute; width: 16px; height: 16px; border-radius: 9999px; background: rgba(110, 231, 183, .45); animation: status-pulse 1.4s ease-in-out infinite;"></span>
-                        <span style="position: relative; width: 11px; height: 11px; border-radius: 9999px; background: #6ee7b7; box-shadow: 0 0 8px rgba(110, 231, 183, .95);"></span>
-                    </span>
-                    Daftar SPMB
-                </a>
-                <a href="{{ route('login') }}"
-                    class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:px-5 sm:text-sm" style="background: linear-gradient(135deg, #245477, #12304a); box-shadow: 0 8px 18px rgba(18, 48, 74, .25);">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display: block; width: 16px; height: 16px; flex: 0 0 16px;">
-                        <path d="M14 5h3.5A1.5 1.5 0 0 1 19 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
-                        <path d="M4 12h10m0 0-3.5-3.5M14 12 10.5 15.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    Masuk
-                </a>
-            @endauth
-        </div>
-    </nav>
-</header>
+@include('partials.public-navbar', ['active' => 'profil.visi-misi'])
 
 <main>
     <!-- ================= HERO VISI & MISI ================= -->
@@ -341,7 +243,7 @@
                     <span class="twinkle pointer-events-none absolute" style="right: 26px; top: 20px; font-size: 18px; color: #fb923c; z-index: 3;">✦</span>
                     <span class="twinkle-delay pointer-events-none absolute" style="right: 62px; top: 52px; font-size: 11px; color: #fb923c; z-index: 3;">✦</span>
                     <svg class="misi-deco-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0,14 C60,26 120,2 200,14 C280,26 340,4 400,14 L400,26 L0,26 Z" fill="#fed7aa" /></svg>
-                    <div class="misi-content flex items-start gap-5" style="padding: 2rem 2rem 2.4rem;">
+                    <div class="misi-content flex flex-col items-start gap-4 min-[420px]:flex-row min-[420px]:gap-5">
                     <span class="misi-badge flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-orange-500 text-lg font-black text-white shadow-md shadow-orange-500/25" style="width: 52px; height: 52px;">
                         1
                     </span>
@@ -360,7 +262,7 @@
                     <span class="twinkle pointer-events-none absolute" style="right: 26px; top: 20px; font-size: 18px; color: #3b82f6; z-index: 3;">✦</span>
                     <span class="twinkle-delay pointer-events-none absolute" style="right: 62px; top: 52px; font-size: 11px; color: #3b82f6; z-index: 3;">✦</span>
                     <svg class="misi-deco-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0,14 C60,26 120,2 200,14 C280,26 340,4 400,14 L400,26 L0,26 Z" fill="#bfdbfe" /></svg>
-                    <div class="misi-content flex items-start gap-5" style="padding: 2rem 2rem 2.4rem;">
+                    <div class="misi-content flex flex-col items-start gap-4 min-[420px]:flex-row min-[420px]:gap-5">
                     <span class="misi-badge flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-lg font-black text-white shadow-md shadow-blue-700/25" style="width: 52px; height: 52px;">
                         2
                     </span>
@@ -379,7 +281,7 @@
                     <span class="twinkle pointer-events-none absolute" style="right: 26px; top: 20px; font-size: 18px; color: #10b981; z-index: 3;">✦</span>
                     <span class="twinkle-delay pointer-events-none absolute" style="right: 62px; top: 52px; font-size: 11px; color: #10b981; z-index: 3;">✦</span>
                     <svg class="misi-deco-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0,14 C60,26 120,2 200,14 C280,26 340,4 400,14 L400,26 L0,26 Z" fill="#a7f3d0" /></svg>
-                    <div class="misi-content flex items-start gap-5" style="padding: 2rem 2rem 2.4rem;">
+                    <div class="misi-content flex flex-col items-start gap-4 min-[420px]:flex-row min-[420px]:gap-5">
                     <span class="misi-badge flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-lg font-black text-white shadow-md shadow-emerald-600/25" style="width: 52px; height: 52px;">
                         3
                     </span>
@@ -398,7 +300,7 @@
                     <span class="twinkle pointer-events-none absolute" style="right: 26px; top: 20px; font-size: 18px; color: #f59e0b; z-index: 3;">✦</span>
                     <span class="twinkle-delay pointer-events-none absolute" style="right: 62px; top: 52px; font-size: 11px; color: #f59e0b; z-index: 3;">✦</span>
                     <svg class="misi-deco-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0,14 C60,26 120,2 200,14 C280,26 340,4 400,14 L400,26 L0,26 Z" fill="#fde68a" /></svg>
-                    <div class="misi-content flex items-start gap-5" style="padding: 2rem 2rem 2.4rem;">
+                    <div class="misi-content flex flex-col items-start gap-4 min-[420px]:flex-row min-[420px]:gap-5">
                     <span class="misi-badge flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-lg font-black text-white shadow-md shadow-amber-500/25" style="width: 52px; height: 52px;">
                         4
                     </span>

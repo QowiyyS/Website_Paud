@@ -20,8 +20,40 @@
         }
         .sidebar-paud {
             width: 260px;
+            max-width: 82vw;
+            z-index: 1045;
             background: linear-gradient(180deg, var(--paud-navy) 0%, var(--paud-navy-dark) 100%);
             box-shadow: 4px 0 15px rgba(30, 58, 138, 0.08);
+            transition: transform 0.22s ease;
+        }
+        .admin-main-content {
+            margin-left: 0;
+            min-width: 0;
+            width: 100%;
+            transition: margin-left 0.22s ease;
+        }
+        .admin-sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 1040;
+        }
+        @media (max-width: 991.98px) {
+            .sidebar-paud {
+                transform: translateX(-100%);
+            }
+            .sidebar-paud.is-open {
+                transform: translateX(0);
+            }
+            .admin-sidebar-backdrop.is-open {
+                display: block;
+            }
+        }
+        @media (min-width: 992px) {
+            .admin-main-content {
+                margin-left: 260px;
+            }
         }
         .sidebar-paud .brand-sub {
             color: #fdba74;
@@ -62,8 +94,9 @@
 </head>
 <body>
 <div class="d-flex">
+    <div id="adminBackdrop" class="admin-sidebar-backdrop" onclick="document.getElementById('adminSidebar').classList.remove('is-open'); this.classList.remove('is-open');"></div>
     <!-- Sidebar -->
-    <div class="sidebar-paud text-white p-3 vh-100 position-fixed d-flex flex-column justify-content-between">
+    <div id="adminSidebar" class="sidebar-paud text-white p-3 vh-100 position-fixed d-flex flex-column justify-content-between">
         <div>
             <div class="px-2 pt-2 pb-3 border-bottom border-white border-opacity-10 mb-3">
                 <h5 class="fw-bold mb-1">PAUD Haqqul Yaqin</h5>
@@ -93,7 +126,12 @@
     </div>
 
     <!-- Main Content -->
-    <div class="flex-grow-1 p-4" style="margin-left: 260px;">
+    <div class="admin-main-content flex-grow-1 p-3 p-md-4">
+        <div class="d-lg-none mb-3">
+            <button type="button" class="btn btn-sm btn-light border shadow-sm fw-bold" onclick="document.getElementById('adminSidebar').classList.toggle('is-open'); document.getElementById('adminBackdrop').classList.toggle('is-open');">
+                ☰ Menu Panel
+            </button>
+        </div>
         @if(session('success'))
             <div class="alert alert-success rounded-3 border-0 shadow-sm">{{ session('success') }}</div>
         @endif

@@ -23,13 +23,13 @@
                     : 'Susun narasi, simpan draf, atau ajukan ke Kepala Sekolah.' }}
             </p>
         </div>
-        <a href="{{ route('rapor.create') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-center text-xs font-semibold text-white hover:bg-slate-800">
+        <a href="{{ route('rapor.create') }}" class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-center text-xs font-semibold text-white hover:bg-slate-800 sm:w-auto">
             Buat Rapor Baru
         </a>
     </div>
 
-    <form action="{{ route('rapor.index') }}" method="GET" class="mt-5 flex flex-wrap items-center gap-2">
-        <select name="periode" onchange="this.form.submit()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-orange-400 focus:outline-none">
+    <form action="{{ route('rapor.index') }}" method="GET" class="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+        <select name="periode" onchange="this.form.submit()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-orange-400 focus:outline-none sm:w-auto">
             <option value="">Semua triwulan</option>
             @foreach($periodes as $p)
                 <option value="{{ $p->id_periode }}" {{ $periodeId == $p->id_periode ? 'selected' : '' }}>
@@ -37,22 +37,24 @@
                 </option>
             @endforeach
         </select>
-        <select name="status" onchange="this.form.submit()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-orange-400 focus:outline-none">
+        <select name="status" onchange="this.form.submit()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-orange-400 focus:outline-none sm:w-auto">
             <option value="">Semua status</option>
             <option value="draf" {{ $status == 'draf' ? 'selected' : '' }}>Draf</option>
             <option value="diajukan" {{ $status == 'diajukan' ? 'selected' : '' }}>Menunggu kepsek</option>
             <option value="perlu_revisi" {{ $status == 'perlu_revisi' ? 'selected' : '' }}>Perlu revisi</option>
             <option value="diterbitkan" {{ $status == 'diterbitkan' ? 'selected' : '' }}>Diterbitkan</option>
         </select>
-        @if($periodeId || $status)
-            <a href="{{ route('rapor.index') }}" class="text-sm text-red-600 hover:underline">Reset</a>
-        @endif
-        <span class="ml-auto text-xs text-slate-500">{{ $rapors->total() }} dokumen</span>
+        <div class="flex items-center justify-between gap-2 sm:ml-auto sm:justify-end">
+            @if($periodeId || $status)
+                <a href="{{ route('rapor.index') }}" class="text-sm text-red-600 hover:underline">Reset</a>
+            @endif
+            <span class="text-xs text-slate-500">{{ $rapors->total() }} dokumen</span>
+        </div>
     </form>
 
     <div class="mt-4 overflow-hidden rounded-xl border border-orange-100 bg-white">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="w-full min-w-[580px] text-left text-sm">
                 <thead class="border-b border-orange-100 bg-orange-50/40 text-xs uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-4 py-3 font-semibold">Siswa</th>

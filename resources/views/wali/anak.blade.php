@@ -68,7 +68,7 @@
 
         <!-- BAGIAN DATA DIRI -->
         <section id="data-diri"
-            class="mt-6 scroll-mt-6 rounded-[2rem] border border-orange-200/80 bg-white p-6 shadow-sm sm:p-8">
+            class="mt-6 scroll-mt-6 rounded-3xl border border-orange-200/80 bg-white p-4 shadow-sm sm:rounded-[2rem] sm:p-8">
 
             <!-- JUDUL DATA DIRI -->
             <div class="mb-6 border-b border-orange-100 pb-4">
@@ -339,7 +339,7 @@
                 <div class="mt-4 border-t border-orange-100 pt-5 sm:col-span-2">
 
                     <button type="submit"
-                        class="inline-flex items-center justify-center gap-2 rounded-full bg-[#245477] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#173B5B]">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#245477] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#173B5B] sm:w-auto">
 
                         <span>💾</span>
                         Simpan Perubahan
@@ -355,7 +355,7 @@
 
         <!-- BAGIAN RAPOR ANANDA -->
         <section id="rapor"
-            class="mt-6 scroll-mt-6 rounded-[2rem] border border-blue-200/80 bg-white p-6 shadow-sm sm:p-8">
+            class="mt-6 scroll-mt-6 rounded-3xl border border-blue-200/80 bg-white p-4 shadow-sm sm:rounded-[2rem] sm:p-8">
 
             <!-- JUDUL RAPOR -->
             <div class="mb-6 border-b border-blue-100 pb-4">
@@ -446,8 +446,6 @@
                 ↑ Kembali ke atas
             </a>
         </div>
-
-    </main>
 
 </div>
 @endsection
