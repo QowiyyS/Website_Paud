@@ -52,14 +52,14 @@
                             ['label' => 'Guru & Staf', 'url' => route('admin.guru.index'), 'active' => request()->routeIs('admin.guru.*'), 'badge' => null],
                         ],
                         'Publik' => [
-                            ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
+                            ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null],
                         ],
                     ];
                 } elseif (auth()->user()->isWali()) {
                     $menuGroups = [
                         'Portal Wali' => [
                             ['label' => 'Dashboard', 'url' => route('wali.dashboard'), 'active' => request()->routeIs('wali.dashboard'), 'badge' => null],
-                            ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
+                            ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null],
                         ],
                     ];
                 } else {
@@ -69,7 +69,7 @@
                             ['label' => 'Rapor Triwulan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
                         ],
                         'Publik' => [
-                            ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null, 'blank' => true],
+                            ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null],
                         ],
                     ];
                 }

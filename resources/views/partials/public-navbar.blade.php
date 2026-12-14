@@ -126,24 +126,35 @@
             </a>
         </div>
 
-        <!-- AKSI PENDAFTARAN, LOGIN & TOMBOL MENU MOBILE -->
+        <!-- AKSI PENDAFTARAN, LOGIN / DASHBOARD & TOMBOL MENU MOBILE -->
+        @php
+            $dashboardUrl = auth()->check()
+                ? (auth()->user()->isAdmin()
+                    ? route('admin.dashboard')
+                    : (auth()->user()->isGuru() ? route('guru.dashboard') : route('wali.dashboard')))
+                : route('login');
+        @endphp
         <div class="flex shrink-0 items-center gap-2">
+            <a href="{{ route('pendaftaran.create') }}"
+               class="hidden whitespace-nowrap items-center gap-2 rounded-full px-3.5 py-2 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
+               style="background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 8px 18px rgba(234, 88, 12, .25);">
+                <span aria-hidden="true" style="position: relative; display: inline-flex; width: 14px; height: 14px; flex: 0 0 14px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(110, 231, 183, .28);">
+                    <span style="position: absolute; width: 14px; height: 14px; border-radius: 9999px; background: rgba(110, 231, 183, .45); animation: public-status-pulse 1.4s ease-in-out infinite;"></span>
+                    <span style="position: relative; width: 9px; height: 9px; border-radius: 9999px; background: #6ee7b7; box-shadow: 0 0 8px rgba(110, 231, 183, .95);"></span>
+                </span>
+                Daftar SPMB
+            </a>
+
             @auth
-                <a href="{{ auth()->user()->peran === 'admin' ? route('admin.dashboard') : (auth()->user()->peran === 'guru' ? route('guru.dashboard') : route('wali.dashboard')) }}"
-                   class="hidden whitespace-nowrap items-center gap-2 rounded-full px-4 py-2 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
-                   style="background: linear-gradient(135deg, #245477, #1d4ed8); box-shadow: 0 8px 18px rgba(36, 84, 119, .25);">
-                    <span>↪</span> Dashboard
+                <a href="{{ $dashboardUrl }}"
+                   class="hidden whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
+                   style="background: linear-gradient(135deg, #245477, #12304a); box-shadow: 0 8px 18px rgba(18, 48, 74, .25);">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display: block; width: 15px; height: 15px; flex: 0 0 15px;">
+                        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Dashboard
                 </a>
             @else
-                <a href="{{ route('pendaftaran.create') }}"
-                   class="hidden whitespace-nowrap items-center gap-2 rounded-full px-3.5 py-2 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
-                   style="background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 8px 18px rgba(234, 88, 12, .25);">
-                    <span aria-hidden="true" style="position: relative; display: inline-flex; width: 14px; height: 14px; flex: 0 0 14px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(110, 231, 183, .28);">
-                        <span style="position: absolute; width: 14px; height: 14px; border-radius: 9999px; background: rgba(110, 231, 183, .45); animation: public-status-pulse 1.4s ease-in-out infinite;"></span>
-                        <span style="position: relative; width: 9px; height: 9px; border-radius: 9999px; background: #6ee7b7; box-shadow: 0 0 8px rgba(110, 231, 183, .95);"></span>
-                    </span>
-                    Daftar SPMB
-                </a>
                 <a href="{{ route('login') }}"
                    class="hidden whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
                    style="background: linear-gradient(135deg, #245477, #12304a); box-shadow: 0 8px 18px rgba(18, 48, 74, .25);">
@@ -245,21 +256,21 @@
 
             <!-- AKSI MOBILE (< SM) -->
             <div class="grid grid-cols-1 gap-2 border-t border-blue-100 pt-3 sm:hidden">
+                <a href="{{ route('pendaftaran.create') }}"
+                   class="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black text-white shadow-md"
+                   style="background: linear-gradient(135deg, #f97316, #ea580c);">
+                    <span aria-hidden="true" style="position: relative; display: inline-flex; width: 14px; height: 14px; flex: 0 0 14px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(110, 231, 183, .28);">
+                        <span style="position: relative; width: 9px; height: 9px; border-radius: 9999px; background: #6ee7b7;"></span>
+                    </span>
+                    Daftar SPMB Online
+                </a>
                 @auth
-                    <a href="{{ auth()->user()->peran === 'admin' ? route('admin.dashboard') : (auth()->user()->peran === 'guru' ? route('guru.dashboard') : route('wali.dashboard')) }}"
+                    <a href="{{ $dashboardUrl }}"
                        class="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black text-white shadow-md"
-                       style="background: linear-gradient(135deg, #245477, #1d4ed8);">
-                        <span>↪</span> Buka Dashboard
+                       style="background: linear-gradient(135deg, #245477, #12304a);">
+                        Buka Dashboard
                     </a>
                 @else
-                    <a href="{{ route('pendaftaran.create') }}"
-                       class="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black text-white shadow-md"
-                       style="background: linear-gradient(135deg, #f97316, #ea580c);">
-                        <span aria-hidden="true" style="position: relative; display: inline-flex; width: 14px; height: 14px; flex: 0 0 14px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(110, 231, 183, .28);">
-                            <span style="position: relative; width: 9px; height: 9px; border-radius: 9999px; background: #6ee7b7;"></span>
-                        </span>
-                        Daftar SPMB Online
-                    </a>
                     <a href="{{ route('login') }}"
                        class="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black text-white shadow-md"
                        style="background: linear-gradient(135deg, #245477, #12304a);">
