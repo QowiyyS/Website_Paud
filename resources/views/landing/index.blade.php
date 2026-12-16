@@ -1275,7 +1275,7 @@
                     ];
                 @endphp
                 @foreach ($beritaContoh as $index => $berita)
-                    <div class="hero-fade-up scroll-replay flex h-full" style="animation-delay: {{ 0.1 + ($index * 0.14) }}s;">
+                    <div class="hero-fade-up scroll-replay flex h-full" @style(['animation-delay: ' . (0.1 + ($index * 0.14)) . 's'])>
                         <article class="news-card min-w-0">
                             <a href="#berita" class="news-card-photo" aria-label="Lihat foto berita: {{ $berita['judul'] }}">
                                 <img src="{{ asset('images/' . $berita['foto']) }}" alt="{{ $berita['judul'] }}" loading="lazy">
