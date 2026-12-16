@@ -12,16 +12,16 @@ chown -R www-data:www-data storage bootstrap/cache
 chmod -R 775 storage bootstrap/cache
 php artisan storage:link --force >/dev/null 2>&1 || true
 
-# Clear & optimize Laravel caches
-php artisan optimize:clear
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-
-# Run database migrations automatically (non-fatal if DB not attached yet)
+# Run database migrations automatically before cache operations (non-fatal if DB not attached yet)
 if [ -n "${DB_HOST:-}" ] || [ -n "${DATABASE_URL:-}" ] || [ -n "${MYSQLHOST:-}" ]; then
     php artisan migrate --force || echo "Warning: migration skipped or failed"
 fi
+
+# Clear & optimize Laravel caches
+php artisan optimize:clear || true
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
 
 # Start Apache in foreground
 exec apache2-foreground
