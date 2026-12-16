@@ -42,8 +42,12 @@ return new class extends Migration
 
             $table->string('status_rapor')->default('draf');
 
-            $table->text('dibuat_pada')
-                ->default(DB::raw("(datetime('now','localtime'))"));
+            if (DB::getDriverName() === 'sqlite') {
+                $table->text('dibuat_pada')
+                    ->default(DB::raw("(datetime('now','localtime'))"));
+            } else {
+                $table->timestamp('dibuat_pada')->useCurrent();
+            }
 
             $table->text('diajukan_pada')->nullable();
             $table->text('diterbitkan_pada')->nullable();
@@ -69,91 +73,95 @@ return new class extends Migration
             );
         });
 
-        DB::statement("
-            CREATE TRIGGER head_raport_check_approval_insert
-            BEFORE INSERT ON head_raport
-            FOR EACH ROW
-            WHEN NEW.status_rapor IN ('disetujui', 'diterbitkan')
-            AND (NEW.disetujui_oleh IS NULL OR NEW.disetujui_pada IS NULL)
-            BEGIN
-                SELECT RAISE(ABORT, 'Rapor harus disetujui terlebih dahulu');
-            END
-        ");
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement("
+                CREATE TRIGGER head_raport_check_approval_insert
+                BEFORE INSERT ON head_raport
+                FOR EACH ROW
+                WHEN NEW.status_rapor IN ('disetujui', 'diterbitkan')
+                AND (NEW.disetujui_oleh IS NULL OR NEW.disetujui_pada IS NULL)
+                BEGIN
+                    SELECT RAISE(ABORT, 'Rapor harus disetujui terlebih dahulu');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER head_raport_check_publication_insert
-            BEFORE INSERT ON head_raport
-            FOR EACH ROW
-            WHEN NEW.status_rapor = 'diterbitkan'
-            AND (NEW.diterbitkan_oleh IS NULL OR NEW.diterbitkan_pada IS NULL)
-            BEGIN
-                SELECT RAISE(ABORT, 'Data penerbitan rapor belum lengkap');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER head_raport_check_publication_insert
+                BEFORE INSERT ON head_raport
+                FOR EACH ROW
+                WHEN NEW.status_rapor = 'diterbitkan'
+                AND (NEW.diterbitkan_oleh IS NULL OR NEW.diterbitkan_pada IS NULL)
+                BEGIN
+                    SELECT RAISE(ABORT, 'Data penerbitan rapor belum lengkap');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER head_raport_check_approval_update
-            BEFORE UPDATE ON head_raport
-            FOR EACH ROW
-            WHEN NEW.status_rapor IN ('disetujui', 'diterbitkan')
-            AND (NEW.disetujui_oleh IS NULL OR NEW.disetujui_pada IS NULL)
-            BEGIN
-                SELECT RAISE(ABORT, 'Rapor harus disetujui terlebih dahulu');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER head_raport_check_approval_update
+                BEFORE UPDATE ON head_raport
+                FOR EACH ROW
+                WHEN NEW.status_rapor IN ('disetujui', 'diterbitkan')
+                AND (NEW.disetujui_oleh IS NULL OR NEW.disetujui_pada IS NULL)
+                BEGIN
+                    SELECT RAISE(ABORT, 'Rapor harus disetujui terlebih dahulu');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER head_raport_check_publication_update
-            BEFORE UPDATE ON head_raport
-            FOR EACH ROW
-            WHEN NEW.status_rapor = 'diterbitkan'
-            AND (NEW.diterbitkan_oleh IS NULL OR NEW.diterbitkan_pada IS NULL)
-            BEGIN
-                SELECT RAISE(ABORT, 'Data penerbitan rapor belum lengkap');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER head_raport_check_publication_update
+                BEFORE UPDATE ON head_raport
+                FOR EACH ROW
+                WHEN NEW.status_rapor = 'diterbitkan'
+                AND (NEW.diterbitkan_oleh IS NULL OR NEW.diterbitkan_pada IS NULL)
+                BEGIN
+                    SELECT RAISE(ABORT, 'Data penerbitan rapor belum lengkap');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER head_raport_check_status_insert
-            BEFORE INSERT ON head_raport
-            FOR EACH ROW
-            WHEN NEW.status_rapor NOT IN (
-                'draf',
-                'diajukan',
-                'perlu_revisi',
-                'disetujui',
-                'diterbitkan'
-            )
-            BEGIN
-                SELECT RAISE(ABORT, 'Status rapor tidak valid');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER head_raport_check_status_insert
+                BEFORE INSERT ON head_raport
+                FOR EACH ROW
+                WHEN NEW.status_rapor NOT IN (
+                    'draf',
+                    'diajukan',
+                    'perlu_revisi',
+                    'disetujui',
+                    'diterbitkan'
+                )
+                BEGIN
+                    SELECT RAISE(ABORT, 'Status rapor tidak valid');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER head_raport_check_status_update
-            BEFORE UPDATE ON head_raport
-            FOR EACH ROW
-            WHEN NEW.status_rapor NOT IN (
-                'draf',
-                'diajukan',
-                'perlu_revisi',
-                'disetujui',
-                'diterbitkan'
-            )
-            BEGIN
-                SELECT RAISE(ABORT, 'Status rapor tidak valid');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER head_raport_check_status_update
+                BEFORE UPDATE ON head_raport
+                FOR EACH ROW
+                WHEN NEW.status_rapor NOT IN (
+                    'draf',
+                    'diajukan',
+                    'perlu_revisi',
+                    'disetujui',
+                    'diterbitkan'
+                )
+                BEGIN
+                    SELECT RAISE(ABORT, 'Status rapor tidak valid');
+                END
+            ");
+        }
     }
 
     public function down(): void
     {
-        DB::statement('DROP TRIGGER IF EXISTS head_raport_check_approval_insert');
-        DB::statement('DROP TRIGGER IF EXISTS head_raport_check_publication_insert');
-        DB::statement('DROP TRIGGER IF EXISTS head_raport_check_approval_update');
-        DB::statement('DROP TRIGGER IF EXISTS head_raport_check_publication_update');
-        DB::statement('DROP TRIGGER IF EXISTS head_raport_check_status_insert');
-        DB::statement('DROP TRIGGER IF EXISTS head_raport_check_status_update');
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('DROP TRIGGER IF EXISTS head_raport_check_approval_insert');
+            DB::statement('DROP TRIGGER IF EXISTS head_raport_check_publication_insert');
+            DB::statement('DROP TRIGGER IF EXISTS head_raport_check_approval_update');
+            DB::statement('DROP TRIGGER IF EXISTS head_raport_check_publication_update');
+            DB::statement('DROP TRIGGER IF EXISTS head_raport_check_status_insert');
+            DB::statement('DROP TRIGGER IF EXISTS head_raport_check_status_update');
+        }
 
         Schema::dropIfExists('head_raport');
     }

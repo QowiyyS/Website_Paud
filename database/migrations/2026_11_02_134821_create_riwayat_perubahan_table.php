@@ -32,8 +32,12 @@ return new class extends Migration
             $table->text('isi_sebelum')->nullable();
             $table->text('isi_sesudah')->nullable();
 
-            $table->text('waktu_perubahan')
-                ->default(DB::raw("(datetime('now','localtime'))"));
+            if (DB::getDriverName() === 'sqlite') {
+                $table->text('waktu_perubahan')
+                    ->default(DB::raw("(datetime('now','localtime'))"));
+            } else {
+                $table->timestamp('waktu_perubahan')->useCurrent();
+            }
 
             $table->index(
                 ['id_rapor', 'waktu_perubahan'],

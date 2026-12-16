@@ -28,53 +28,57 @@ return new class extends Migration
             $table->index('kelompok', 'idx_anak_kelompok');
         });
 
-        DB::statement("
-            CREATE TRIGGER anak_check_insert
-            BEFORE INSERT ON anak
-            FOR EACH ROW
-            WHEN
-                (
-                    NEW.jenis_kelamin IS NOT NULL
-                    AND NEW.jenis_kelamin NOT IN ('L', 'P')
-                )
-                OR (
-                    NEW.tanggal_lahir IS NOT NULL
-                    AND (
-                        date(NEW.tanggal_lahir) IS NULL
-                        OR date(NEW.tanggal_lahir) <> NEW.tanggal_lahir
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement("
+                CREATE TRIGGER anak_check_insert
+                BEFORE INSERT ON anak
+                FOR EACH ROW
+                WHEN
+                    (
+                        NEW.jenis_kelamin IS NOT NULL
+                        AND NEW.jenis_kelamin NOT IN ('L', 'P')
                     )
-                )
-            BEGIN
-                SELECT RAISE(ABORT, 'Data anak tidak valid');
-            END
-        ");
+                    OR (
+                        NEW.tanggal_lahir IS NOT NULL
+                        AND (
+                            date(NEW.tanggal_lahir) IS NULL
+                            OR date(NEW.tanggal_lahir) <> NEW.tanggal_lahir
+                        )
+                    )
+                BEGIN
+                    SELECT RAISE(ABORT, 'Data anak tidak valid');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER anak_check_update
-            BEFORE UPDATE ON anak
-            FOR EACH ROW
-            WHEN
-                (
-                    NEW.jenis_kelamin IS NOT NULL
-                    AND NEW.jenis_kelamin NOT IN ('L', 'P')
-                )
-                OR (
-                    NEW.tanggal_lahir IS NOT NULL
-                    AND (
-                        date(NEW.tanggal_lahir) IS NULL
-                        OR date(NEW.tanggal_lahir) <> NEW.tanggal_lahir
+            DB::statement("
+                CREATE TRIGGER anak_check_update
+                BEFORE UPDATE ON anak
+                FOR EACH ROW
+                WHEN
+                    (
+                        NEW.jenis_kelamin IS NOT NULL
+                        AND NEW.jenis_kelamin NOT IN ('L', 'P')
                     )
-                )
-            BEGIN
-                SELECT RAISE(ABORT, 'Data anak tidak valid');
-            END
-        ");
+                    OR (
+                        NEW.tanggal_lahir IS NOT NULL
+                        AND (
+                            date(NEW.tanggal_lahir) IS NULL
+                            OR date(NEW.tanggal_lahir) <> NEW.tanggal_lahir
+                        )
+                    )
+                BEGIN
+                    SELECT RAISE(ABORT, 'Data anak tidak valid');
+                END
+            ");
+        }
     }
 
     public function down(): void
     {
-        DB::statement('DROP TRIGGER IF EXISTS anak_check_insert');
-        DB::statement('DROP TRIGGER IF EXISTS anak_check_update');
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('DROP TRIGGER IF EXISTS anak_check_insert');
+            DB::statement('DROP TRIGGER IF EXISTS anak_check_update');
+        }
 
         Schema::dropIfExists('anak');
     }

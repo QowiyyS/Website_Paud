@@ -23,31 +23,35 @@ return new class extends Migration
             );
         });
 
-        DB::statement("
-            CREATE TRIGGER periode_rapor_check_insert
-            BEFORE INSERT ON periode_rapor
-            FOR EACH ROW
-            WHEN NEW.nama_periode NOT IN ('Semester 1', 'Semester 2')
-            BEGIN
-                SELECT RAISE(ABORT, 'Nama periode tidak valid');
-            END
-        ");
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement("
+                CREATE TRIGGER periode_rapor_check_insert
+                BEFORE INSERT ON periode_rapor
+                FOR EACH ROW
+                WHEN NEW.nama_periode NOT IN ('Semester 1', 'Semester 2')
+                BEGIN
+                    SELECT RAISE(ABORT, 'Nama periode tidak valid');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER periode_rapor_check_update
-            BEFORE UPDATE ON periode_rapor
-            FOR EACH ROW
-            WHEN NEW.nama_periode NOT IN ('Semester 1', 'Semester 2')
-            BEGIN
-                SELECT RAISE(ABORT, 'Nama periode tidak valid');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER periode_rapor_check_update
+                BEFORE UPDATE ON periode_rapor
+                FOR EACH ROW
+                WHEN NEW.nama_periode NOT IN ('Semester 1', 'Semester 2')
+                BEGIN
+                    SELECT RAISE(ABORT, 'Nama periode tidak valid');
+                END
+            ");
+        }
     }
 
     public function down(): void
     {
-        DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_insert');
-        DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_update');
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_insert');
+            DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_update');
+        }
 
         Schema::dropIfExists('periode_rapor');
     }
