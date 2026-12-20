@@ -7,17 +7,22 @@
 @source "../**/*.vue";
 
 @layer base {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+        max-width: 100%;
+    }
+
     button, a {
         transition-property: transform, background-color, color, box-shadow, border-color;
         transition-duration: 200ms;
-    }
-
-    button:hover, a:hover {
-        transform: translateY(-2px);
-    }
-
-    button:active, a:active {
-        transform: translateY(0) scale(0.98);
     }
 }
 
@@ -26,9 +31,34 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/* ===== SHARED PUBLIC NAVBAR DROPDOWN ===== */
+.nav-dropdown {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.group:not(.dropdown-closed):hover > .nav-dropdown {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.nav-dropdown > a {
+    white-space: nowrap;
+    transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.nav-dropdown > a:hover {
+    transform: translateX(6px);
+}
+
 @keyframes status-pulse {
-    0%, 100% { transform: scale(.75); opacity: .35; }
-    50% { transform: scale(1.45); opacity: .95; }
+    0%, 100% { transform: scale(.7); opacity: .3; }
+    50% { transform: scale(1.65); opacity: .95; }
 }
 
 @keyframes fade-up {
@@ -58,5 +88,12 @@
         opacity: 1;
         transform: none;
         transition: none;
+    }
+}
+
+@media print {
+    html,
+    body {
+        overflow: visible !important;
     }
 }

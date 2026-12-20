@@ -10,6 +10,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (DB::getDriverName() !== 'sqlite') {
+            return;
+        }
+
         DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_insert');
         DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_update');
 
@@ -39,6 +43,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (DB::getDriverName() !== 'sqlite') {
+            return;
+        }
+
         DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_insert');
         DB::statement('DROP TRIGGER IF EXISTS periode_rapor_check_update');
 

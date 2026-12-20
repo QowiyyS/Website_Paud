@@ -29,35 +29,39 @@ return new class extends Migration
             $table->index('id_anak', 'idx_wali_anak_anak');
         });
 
-        DB::statement("
-            CREATE TRIGGER wali_anak_check_insert
-            BEFORE INSERT ON wali_anak
-            FOR EACH ROW
-            WHEN
-                NEW.hubungan NOT IN ('ayah', 'ibu', 'wali')
-                OR NEW.utama NOT IN (0, 1)
-            BEGIN
-                SELECT RAISE(ABORT, 'Data hubungan wali tidak valid');
-            END
-        ");
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement("
+                CREATE TRIGGER wali_anak_check_insert
+                BEFORE INSERT ON wali_anak
+                FOR EACH ROW
+                WHEN
+                    NEW.hubungan NOT IN ('ayah', 'ibu', 'wali')
+                    OR NEW.utama NOT IN (0, 1)
+                BEGIN
+                    SELECT RAISE(ABORT, 'Data hubungan wali tidak valid');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER wali_anak_check_update
-            BEFORE UPDATE ON wali_anak
-            FOR EACH ROW
-            WHEN
-                NEW.hubungan NOT IN ('ayah', 'ibu', 'wali')
-                OR NEW.utama NOT IN (0, 1)
-            BEGIN
-                SELECT RAISE(ABORT, 'Data hubungan wali tidak valid');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER wali_anak_check_update
+                BEFORE UPDATE ON wali_anak
+                FOR EACH ROW
+                WHEN
+                    NEW.hubungan NOT IN ('ayah', 'ibu', 'wali')
+                    OR NEW.utama NOT IN (0, 1)
+                BEGIN
+                    SELECT RAISE(ABORT, 'Data hubungan wali tidak valid');
+                END
+            ");
+        }
     }
 
     public function down(): void
     {
-        DB::statement('DROP TRIGGER IF EXISTS wali_anak_check_insert');
-        DB::statement('DROP TRIGGER IF EXISTS wali_anak_check_update');
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('DROP TRIGGER IF EXISTS wali_anak_check_insert');
+            DB::statement('DROP TRIGGER IF EXISTS wali_anak_check_update');
+        }
 
         Schema::dropIfExists('wali_anak');
     }

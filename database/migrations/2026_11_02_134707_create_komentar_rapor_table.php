@@ -24,8 +24,12 @@ return new class extends Migration
                 ->restrictOnDelete();
  
             $table->text('isi_komentar');
-            $table->text('dibuat_pada')
-                ->default(DB::raw("(datetime('now','localtime'))"));
+            if (DB::getDriverName() === 'sqlite') {
+                $table->text('dibuat_pada')
+                    ->default(DB::raw("(datetime('now','localtime'))"));
+            } else {
+                $table->timestamp('dibuat_pada')->useCurrent();
+            }
 
             $table->string('status_komentar')->default('terbuka');
             $table->text('diselesaikan_pada')->nullable();
@@ -36,49 +40,53 @@ return new class extends Migration
             );
         });
 
-        DB::statement("
-            CREATE TRIGGER komentar_rapor_check_insert
-            BEFORE INSERT ON komentar_rapor
-            FOR EACH ROW
-            WHEN
-                NEW.status_komentar NOT IN (
-                    'terbuka',
-                    'ditindaklanjuti',
-                    'selesai'
-                )
-                OR (
-                    NEW.status_komentar = 'selesai'
-                    AND NEW.diselesaikan_pada IS NULL
-                )
-            BEGIN
-                SELECT RAISE(ABORT, 'Status komentar tidak valid');
-            END
-        ");
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement("
+                CREATE TRIGGER komentar_rapor_check_insert
+                BEFORE INSERT ON komentar_rapor
+                FOR EACH ROW
+                WHEN
+                    NEW.status_komentar NOT IN (
+                        'terbuka',
+                        'ditindaklanjuti',
+                        'selesai'
+                    )
+                    OR (
+                        NEW.status_komentar = 'selesai'
+                        AND NEW.diselesaikan_pada IS NULL
+                    )
+                BEGIN
+                    SELECT RAISE(ABORT, 'Status komentar tidak valid');
+                END
+            ");
 
-        DB::statement("
-            CREATE TRIGGER komentar_rapor_check_update
-            BEFORE UPDATE ON komentar_rapor
-            FOR EACH ROW
-            WHEN
-                NEW.status_komentar NOT IN (
-                    'terbuka',
-                    'ditindaklanjuti',
-                    'selesai'
-                )
-                OR (
-                    NEW.status_komentar = 'selesai'
-                    AND NEW.diselesaikan_pada IS NULL
-                )
-            BEGIN
-                SELECT RAISE(ABORT, 'Status komentar tidak valid');
-            END
-        ");
+            DB::statement("
+                CREATE TRIGGER komentar_rapor_check_update
+                BEFORE UPDATE ON komentar_rapor
+                FOR EACH ROW
+                WHEN
+                    NEW.status_komentar NOT IN (
+                        'terbuka',
+                        'ditindaklanjuti',
+                        'selesai'
+                    )
+                    OR (
+                        NEW.status_komentar = 'selesai'
+                        AND NEW.diselesaikan_pada IS NULL
+                    )
+                BEGIN
+                    SELECT RAISE(ABORT, 'Status komentar tidak valid');
+                END
+            ");
+        }
     }
 
     public function down(): void
     {
-        DB::statement('DROP TRIGGER IF EXISTS komentar_rapor_check_insert');
-        DB::statement('DROP TRIGGER IF EXISTS komentar_rapor_check_update');
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('DROP TRIGGER IF EXISTS komentar_rapor_check_insert');
+            DB::statement('DROP TRIGGER IF EXISTS komentar_rapor_check_update');
+        }
 
         Schema::dropIfExists('komentar_rapor');
     }
