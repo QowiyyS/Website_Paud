@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profil Sekolah | PAUD Haqqul Yaqin')
+@section('title', 'Profil Sekolah | KB-TK Haquul Yaqin')
 
 @section('content')
 
@@ -201,7 +201,7 @@
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img
                 src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
-                alt="Gedung PAUD Haqqul Yaqin"
+                alt="Gedung KB-TK Haquul Yaqin"
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 style="object-position: center 35%;">
         </div>
@@ -223,7 +223,7 @@
 
                 <h1 class="hero-fade-up reveal-item mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl" style="animation-delay: .12s;">
                     Profil Sekolah <br>
-                    <span class="text-orange-400">PAUD Haqqul Yaqin</span>
+                    <span class="text-orange-400">KB-TK Haquul Yaqin</span>
                 </h1>
 
                 <p class="hero-fade-up reveal-item mt-5 text-base leading-relaxed text-blue-100 sm:text-lg" style="animation-delay: .22s;">
@@ -291,7 +291,7 @@
                     <svg class="card-deco-wave-sm" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 C60,18 110,2 170,10 C230,18 270,4 300,10 L300,18 L0,18 Z" fill="#fde68a" /></svg>
                     <div class="relative z-10">
                         <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Jam Belajar</p>
-                        <p class="mt-2 text-xl font-black text-blue-950">07.30 – 11.30</p>
+                        <p class="mt-2 text-xl font-black text-blue-950">08.00 – 11.30</p>
                         <p class="mt-1 text-xs text-slate-500">Senin – Jumat</p>
                     </div>
                 </div>
@@ -314,7 +314,7 @@
                     Identitas &amp; Legalitas PAUD
                 </h2>
                 <p class="hero-fade-up reveal-item mt-4 text-sm leading-7 text-slate-600 sm:text-base" style="animation-delay: .18s;">
-                    Informasi pokok satuan pendidikan, penyelenggara yayasan, serta kelengkapan legalitas operasional PAUD Haqqul Yaqin Mertoyudan.
+                    Informasi pokok satuan pendidikan, penyelenggara yayasan, serta kelengkapan legalitas operasional KB-TK Haquul Yaqin Mertoyudan.
                 </p>
             </div>
 
@@ -342,7 +342,7 @@
                     <dl class="relative z-10 mt-6 space-y-1 divide-y divide-slate-100 text-sm">
                         <div class="info-row grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
                             <dt class="font-semibold text-slate-500">Nama Lembaga</dt>
-                            <dd class="font-bold text-blue-950 sm:col-span-2">PAUD Haqqul Yaqin</dd>
+                            <dd class="font-bold text-blue-950 sm:col-span-2">KB-TK Haquul Yaqin</dd>
                         </div>
                         <div class="info-row grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
                             <dt class="font-semibold text-slate-500">Yayasan</dt>
@@ -407,7 +407,7 @@
                         </div>
                         <div class="info-row grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
                             <dt class="font-semibold text-slate-500">Jam Operasional</dt>
-                            <dd class="font-bold text-blue-950 sm:col-span-2">Senin – Jumat, 07.30 – 11.30 WIB</dd>
+                            <dd class="font-bold text-blue-950 sm:col-span-2">Senin – Jumat, 08.00 – 11.30 WIB</dd>
                         </div>
                         <div class="info-row grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
                             <dt class="font-semibold text-slate-500">Kontak Resmi</dt>
@@ -433,7 +433,7 @@
                     <div class="feature-photo mx-auto w-full max-w-md rounded-3xl shadow-2xl ring-1 ring-blue-100 lg:max-w-none">
                         <img
                             src="{{ asset('images/famget.jpg') }}"
-                            alt="Keluarga Besar PAUD Haqqul Yaqin"
+                            alt="Keluarga Besar KB-TK Haquul Yaqin"
                             class="h-full w-full object-cover object-center">
                         <div class="absolute inset-0 bg-gradient-to-t from-blue-950/85 via-blue-950/20 to-transparent"></div>
                         <div class="absolute bottom-6 left-6 right-6 text-white">
@@ -447,7 +447,7 @@
                 <div class="lg:col-span-7">
                     <span class="hero-fade-up reveal-item text-xs font-black uppercase tracking-wider text-orange-600">Komitmen Lembaga</span>
                     <h2 class="hero-fade-up reveal-item mt-2 text-2xl font-black text-blue-950 sm:text-3xl" style="animation-delay: .1s;">
-                        Mengapa Memilih PAUD Haqqul Yaqin?
+                        Mengapa Memilih KB-TK Haquul Yaqin?
                     </h2>
                     <p class="hero-fade-up reveal-item mt-4 text-sm leading-7 text-slate-600 sm:text-base" style="animation-delay: .18s;">
                         Kami berkomitmen menghadirkan pendidikan anak usia dini yang terstruktur, legal, dan penuh kasih sayang untuk membentuk karakter anak sejak dini.
@@ -492,7 +492,7 @@
     <div class="mx-auto max-w-7xl">
         <div class="flex flex-col items-center justify-between gap-4 border-b border-white/15 pb-8 sm:flex-row">
             <div>
-                <h3 class="text-lg font-black text-white">PAUD HAQQUL YAQIN</h3>
+                <h3 class="text-lg font-black text-white">KB-TK HAQUUL YAQIN</h3>
                 <p class="mt-1 text-xs font-semibold tracking-wider text-orange-300">BELAJAR • BERMAIN • BERTUMBUH</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-blue-100">
@@ -505,7 +505,7 @@
         </div>
 
         <div class="flex flex-col items-center justify-between gap-3 pt-6 text-center text-xs text-blue-300 sm:flex-row">
-            <p>&copy; {{ date('Y') }} PAUD Haqqul Yaqin. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} KB-TK Haquul Yaqin. All rights reserved.</p>
             <p class="font-medium text-blue-200">Belajar • Bermain • Bertumbuh</p>
         </div>
     </div>

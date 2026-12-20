@@ -1,7 +1,7 @@
 @extends('layouts.panel')
 
-@section('title', 'Rapor Triwulan | PAUD Haqqul Yaqin')
-@section('page-title', 'Rapor Triwulan')
+@section('title', 'Laporan Perkembangan | KB-TK Haquul Yaqin')
+@section('page-title', 'Laporan Perkembangan')
 @section('page-subtitle', $user->isAdmin() ? 'Kelola, periksa, dan sahkan dokumen rapor perkembangan anak didik' : 'Susun, ubah, dan ajukan laporan perkembangan anak didik')
 
 @section('panel-content')
@@ -58,6 +58,17 @@
             @if($periodeId || $status)
                 <a href="{{ route('rapor.index') }}" class="rounded-xl px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50 transition">Reset Filter</a>
             @endif
+            @php
+                $adaBelumDibuka = $rapors->getCollection()->contains(function ($item) use ($user) {
+                    return $user->isAdmin() ? $item->isBelumDibukaAdmin() : $item->isBelumDibukaGuru();
+                });
+            @endphp
+            @if($adaBelumDibuka)
+                <span class="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-[11px] font-semibold {{ $user->isAdmin() ? 'bg-blue-50/80 text-blue-900 ring-1 ring-blue-200' : 'bg-amber-50/90 text-amber-900 ring-1 ring-amber-200' }}">
+                    <span class="h-2.5 w-2.5 rounded-sm {{ $user->isAdmin() ? 'bg-blue-500/80' : 'bg-amber-500/80' }}"></span>
+                    {{ $user->isAdmin() ? 'Baris tersorot menandakan ajuan baru yang belum dibuka' : 'Baris tersorot menandakan catatan revisi baru yang belum dibuka' }}
+                </span>
+            @endif
             <span class="ml-auto rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 ring-1 ring-orange-200">
                 {{ $rapors->total() }} dokumen
             </span>
@@ -80,12 +91,23 @@
                 <tbody class="divide-y divide-orange-100/60">
                     @forelse($rapors as $r)
                         @php
+                            $belumDibuka = $user->isAdmin() ? $r->isBelumDibukaAdmin() : $r->isBelumDibukaGuru();
+                            $rowHighlight = '';
+                            if ($belumDibuka) {
+                                $rowHighlight = $user->isAdmin()
+                                    ? 'bg-blue-50/75 hover:bg-blue-100/60 border-l-4 border-l-blue-600'
+                                    : 'bg-amber-50/85 hover:bg-amber-100/60 border-l-4 border-l-amber-500';
+                            } else {
+                                $rowHighlight = 'hover:bg-orange-50/40';
+                            }
+
                             $dibuatAt = $r->dibuat_pada
                                 ? \Carbon\Carbon::parse($r->dibuat_pada)->locale('id')
                                 : null;
 
                             $statusTimestamp = match ($r->status_rapor) {
                                 'diterbitkan' => $r->diterbitkan_pada ?: $r->dibuat_pada,
+                                'perlu_revisi' => $r->revisi_pada ?: $r->dibuat_pada,
                                 'diajukan' => $r->diajukan_pada ?: $r->dibuat_pada,
                                 default => $r->dibuat_pada,
                             };
@@ -110,9 +132,16 @@
                                 }
                             }
                         @endphp
-                        <tr class="hover:bg-orange-50/40 transition">
+                        <tr class="transition {{ $rowHighlight }}">
                             <td class="px-5 py-3.5">
-                                <p class="font-bold text-blue-950">{{ $r->anak->nama_anak }}</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p class="font-bold text-blue-950">{{ $r->anak->nama_anak }}</p>
+                                    @if($belumDibuka)
+                                        <span class="rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white {{ $user->isAdmin() ? 'bg-blue-600' : 'bg-amber-500' }}">
+                                            {{ $user->isAdmin() ? 'Belum Dibuka' : 'Revisi Baru' }}
+                                        </span>
+                                    @endif
+                                </div>
                                 <p class="mt-0.5 text-xs text-slate-500">
                                     <span class="font-mono">{{ $r->anak->nis }}</span> ·
                                     <span class="font-semibold {{ str_starts_with(strtoupper($r->anak->kelompok ?? ''), 'KB') ? 'text-emerald-700' : 'text-blue-900' }}">{{ $r->anak->kelompok }}</span>
@@ -151,6 +180,11 @@
                                 <span class="mt-1 block text-[11px] text-slate-400" title="{{ $statusAt ? $statusAt->translatedFormat('l, j F Y H:i') . ' WIB' : '' }}">
                                     {{ $waktuRelatif }}
                                 </span>
+                                @if($r->status_rapor === 'perlu_revisi' && $r->catatan_revisi)
+                                    <p class="mt-1 max-w-xs truncate text-[11px] font-medium text-amber-900" title="{{ $r->catatan_revisi }}">
+                                        Catatan ({{ $r->bagian_revisi ?: 'Umum' }}): {{ \Illuminate\Support\Str::limit($r->catatan_revisi, 55) }}
+                                    </p>
+                                @endif
                             </td>
                             <td class="px-5 py-3.5 text-right">
                                 <div class="inline-flex items-center gap-1.5">

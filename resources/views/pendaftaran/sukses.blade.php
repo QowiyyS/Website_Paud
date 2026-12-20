@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pendaftaran Berhasil | PAUD Haqqul Yaqin')
+@section('title', 'Pendaftaran Berhasil | KB-TK Haquul Yaqin')
 
 @section('content')
 <div class="min-h-screen bg-[#FFF8ED] px-4 py-8 sm:px-6 lg:px-8">
@@ -35,7 +35,7 @@
                 <!-- DESKRIPSI -->
                 <p style="color: #FFFFFF;"
                     class="mx-auto mt-2 max-w-lg text-xs leading-relaxed sm:text-sm">
-                    Data calon peserta didik baru telah tersimpan di sistem PAUD Haqqul Yaqin. Simpan Nomor Registrasi Anda di bawah ini.
+                    Data calon peserta didik baru telah tersimpan di sistem KB-TK Haquul Yaqin. Simpan Nomor Registrasi Anda di bawah ini.
                 </p>
 
             </div>
@@ -143,7 +143,7 @@
                     </h4>
 
                     <p class="mt-2 text-center text-xs leading-relaxed text-blue-800">
-                        Klik tombol di bawah ini untuk mengirimkan konfirmasi pendaftaran secara langsung ke WhatsApp Admin PAUD Haqqul Yaqin agar berkas pendaftaran segera diverifikasi.
+                        Klik tombol di bawah ini untuk mengirimkan konfirmasi pendaftaran secara langsung ke WhatsApp Admin KB-TK Haquul Yaqin agar berkas pendaftaran segera diverifikasi.
                     </p>
 
                     <a href="{{ $waUrl }}"

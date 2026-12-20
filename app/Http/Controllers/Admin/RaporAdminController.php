@@ -19,8 +19,9 @@ class RaporAdminController extends Controller
 
     public function index(Request $request)
     {
-        $query = HeadRaport::with(['anak', 'periode', 'pembuat'])
-            ->orderByDesc('dibuat_pada')
+        $query = HeadRaport::with(['anak', 'periode', 'pembuat', 'pemeriksa'])
+            ->orderByRaw("CASE WHEN status_rapor = 'diajukan' AND dibaca_admin_pada IS NULL THEN 0 ELSE 1 END")
+            ->orderByDesc(DB::raw("COALESCE(diajukan_pada, revisi_pada, dibuat_pada)"))
             ->orderByDesc('id_rapor');
 
         if ($request->filled('status')) {
@@ -28,7 +29,12 @@ class RaporAdminController extends Controller
         }
 
         $raporList = $query->get();
-        return view('admin.rapor.index', compact('raporList'));
+        $totalSemua = HeadRaport::count();
+        $jumlahBelumDibuka = HeadRaport::where('status_rapor', 'diajukan')
+            ->whereNull('dibaca_admin_pada')
+            ->count();
+
+        return view('admin.rapor.index', compact('raporList', 'totalSemua', 'jumlahBelumDibuka'));
     }
 
     public function show($id_rapor)
@@ -37,19 +43,30 @@ class RaporAdminController extends Controller
             'anak',
             'periode',
             'pembuat',
+            'pemeriksa',
             'penyetuju',
             'penerbit',
             'blok' => function ($q) {
                 $q->with('dokumentasi')->orderBy('urutan');
             },
             'blok.komentar.pengguna',
-            'riwayat.pengguna',
+            'riwayat' => function ($q) {
+                $q->with('pengguna')->orderByDesc('waktu_perubahan')->orderByDesc('id_riwayat');
+            },
         ];
         if (Schema::hasTable('rapor_section')) {
             $relations[] = 'sections';
         }
 
         $rapor = HeadRaport::with($relations)->findOrFail($id_rapor);
+
+        if ($rapor->status_rapor === 'diajukan' && empty($rapor->dibaca_admin_pada)) {
+            $rapor->update([
+                'dibaca_admin_pada' => now()->format('Y-m-d H:i:s'),
+                'diperiksa_oleh' => $this->getAdminId(),
+            ]);
+            $rapor->refresh();
+        }
 
         return view('admin.rapor.show', compact('rapor'));
     }
@@ -62,13 +79,63 @@ class RaporAdminController extends Controller
             return back()->with('error', 'Hanya rapor berstatus "diajukan" yang dapat disetujui.');
         }
 
+        $now = now()->format('Y-m-d H:i:s');
         $rapor->update([
             'status_rapor' => 'disetujui',
+            'diperiksa_oleh' => $this->getAdminId(),
             'disetujui_oleh' => $this->getAdminId(),
-            'disetujui_pada' => now()->format('Y-m-d H:i:s'),
+            'disetujui_pada' => $now,
+            'dibaca_admin_pada' => $now,
         ]);
 
         return back()->with('success', 'Rapor telah disetujui oleh Kepala Sekolah / Admin.');
+    }
+
+    public function mintaRevisi(Request $request, $id_rapor)
+    {
+        $request->validate([
+            'bagian_revisi' => 'nullable|string|max:150',
+            'catatan_revisi' => 'required|string|max:2000',
+        ], [
+            'catatan_revisi.required' => 'Catatan revisi wajib diisi agar guru mengetahui bagian yang perlu diperbaiki.',
+            'catatan_revisi.max' => 'Catatan revisi maksimal 2000 karakter.',
+        ]);
+
+        $rapor = HeadRaport::findOrFail($id_rapor);
+
+        if (!in_array($rapor->status_rapor, ['diajukan', 'disetujui', 'perlu_revisi'], true)) {
+            return back()->with('error', 'Hanya rapor yang diajukan atau disetujui yang dapat diminta revisi.');
+        }
+
+        $bagian = trim((string) $request->input('bagian_revisi')) ?: 'Keseluruhan Rapor';
+        $catatan = trim((string) $request->input('catatan_revisi'));
+        $adminId = $this->getAdminId();
+        $now = now()->format('Y-m-d H:i:s');
+
+        DB::transaction(function () use ($rapor, $bagian, $catatan, $adminId, $now) {
+            $statusLama = $rapor->status_rapor;
+
+            $rapor->update([
+                'status_rapor' => 'perlu_revisi',
+                'diperiksa_oleh' => $adminId,
+                'bagian_revisi' => $bagian,
+                'catatan_revisi' => $catatan,
+                'revisi_pada' => $now,
+                'dibaca_admin_pada' => $now,
+                'dibaca_guru_pada' => null,
+            ]);
+
+            DB::table('riwayat_perubahan')->insert([
+                'id_rapor' => $rapor->id_rapor,
+                'id_blok' => null,
+                'id_pengguna' => $adminId,
+                'isi_sebelum' => 'Status: ' . $statusLama,
+                'isi_sesudah' => 'Diminta revisi (' . $bagian . '): ' . $catatan,
+                'waktu_perubahan' => $now,
+            ]);
+        });
+
+        return back()->with('success', 'Permintaan revisi beserta catatan telah dikirim ke guru.');
     }
 
     public function terbitkan($id_rapor)
@@ -79,10 +146,12 @@ class RaporAdminController extends Controller
             return back()->with('error', 'Rapor wajib disetujui terlebih dahulu sebelum diterbitkan.');
         }
 
+        $now = now()->format('Y-m-d H:i:s');
         $rapor->update([
             'status_rapor' => 'diterbitkan',
             'diterbitkan_oleh' => $this->getAdminId(),
-            'diterbitkan_pada' => now()->format('Y-m-d H:i:s'),
+            'diterbitkan_pada' => $now,
+            'dibaca_admin_pada' => $now,
         ]);
 
         return back()->with('success', 'Rapor berhasil diterbitkan dan kini dapat diakses oleh Wali Murid.');
@@ -126,7 +195,8 @@ class RaporAdminController extends Controller
     public function bukaUlang(Request $request, $id_rapor)
     {
         $request->validate([
-            'alasan' => 'required|string|max:500',
+            'bagian_revisi' => 'nullable|string|max:150',
+            'alasan' => 'required|string|max:2000',
         ]);
 
         $rapor = HeadRaport::findOrFail($id_rapor);
@@ -135,11 +205,22 @@ class RaporAdminController extends Controller
             return back()->with('error', 'Hanya rapor berstatus "diterbitkan" yang dapat dibuka ulang.');
         }
 
-        DB::transaction(function () use ($rapor, $request) {
+        $bagian = trim((string) $request->input('bagian_revisi')) ?: 'Keseluruhan Rapor';
+        $alasan = trim((string) $request->input('alasan'));
+        $adminId = $this->getAdminId();
+        $now = now()->format('Y-m-d H:i:s');
+
+        DB::transaction(function () use ($rapor, $bagian, $alasan, $adminId, $now) {
             $statusLama = $rapor->status_rapor;
 
             $rapor->update([
                 'status_rapor' => 'perlu_revisi',
+                'diperiksa_oleh' => $adminId,
+                'bagian_revisi' => $bagian,
+                'catatan_revisi' => $alasan,
+                'revisi_pada' => $now,
+                'dibaca_admin_pada' => $now,
+                'dibaca_guru_pada' => null,
                 'diterbitkan_oleh' => null,
                 'diterbitkan_pada' => null,
             ]);
@@ -147,13 +228,13 @@ class RaporAdminController extends Controller
             DB::table('riwayat_perubahan')->insert([
                 'id_rapor' => $rapor->id_rapor,
                 'id_blok' => null,
-                'id_pengguna' => $this->getAdminId(),
+                'id_pengguna' => $adminId,
                 'isi_sebelum' => 'Status: ' . $statusLama,
-                'isi_sesudah' => 'Dibuka ulang ke perlu_revisi. Alasan: ' . $request->alasan,
-                'waktu_perubahan' => now()->format('Y-m-d H:i:s'),
+                'isi_sesudah' => 'Dibuka ulang ke perlu_revisi (' . $bagian . '). Catatan: ' . $alasan,
+                'waktu_perubahan' => $now,
             ]);
         });
 
-        return back()->with('success', 'Rapor terbit berhasil dibuka ulang untuk revisi dan tercatat di riwayat perubahan.');
+        return back()->with('success', 'Rapor terbit berhasil dibuka ulang untuk revisi beserta catatan ke guru.');
     }
 }

@@ -1,8 +1,8 @@
 @extends('layouts.panel')
 
-@section('title', 'Dashboard Admin | PAUD Haqqul Yaqin')
+@section('title', 'Dashboard Admin | KB-TK Haquul Yaqin')
 @section('page-title', 'Dashboard Pimpinan')
-@section('page-subtitle', 'Ringkasan akademik, PPDB, dan pengesahan rapor PAUD Haqqul Yaqin')
+@section('page-subtitle', 'Ringkasan akademik, PPDB, dan pengesahan rapor KB-TK Haquul Yaqin')
 
 @section('panel-content')
 
@@ -19,7 +19,7 @@
                     Selamat Datang, <span class="text-orange-600">{{ auth()->user()->nama_lengkap }}</span>
                 </h2>
                 <p class="mt-2 max-w-2xl text-sm text-slate-600 leading-relaxed">
-                    Pantau ringkasan peserta didik, tenaga pendidik, akun wali murid, verifikasi PPDB, serta pengesahan rapor triwulan PAUD Haqqul Yaqin dalam satu panel terpadu.
+                    Pantau ringkasan peserta didik, tenaga pendidik, akun wali murid, verifikasi PPDB, serta pengesahan laporan perkembangan KB-TK Haquul Yaqin dalam satu panel terpadu.
                 </p>
 
                 <div class="mt-5 flex flex-wrap gap-2.5">
@@ -30,7 +30,7 @@
                         @endif
                     </a>
                     <a href="{{ route('rapor.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-900 transition">
-                        Kelola Rapor Triwulan
+                        Kelola Laporan Perkembangan
                         @if($raporMenunggu->count() > 0)
                             <span class="rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-black text-white">{{ $raporMenunggu->count() }}</span>
                         @endif
@@ -47,7 +47,7 @@
             <!-- FOTO SEKOLAH -->
             <div class="relative hidden lg:block lg:col-span-4">
                 <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
-                     alt="Suasana Belajar PAUD Haqqul Yaqin"
+                     alt="Suasana Belajar KB-TK Haquul Yaqin"
                      class="h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-white via-white/25 to-transparent"></div>
             </div>
@@ -78,7 +78,7 @@
         </div>
 
         <div class="rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm transition hover:border-orange-300 hover:shadow-md">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900">Rapor Triwulan</p>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900">Laporan Perkembangan</p>
             <p class="mt-2 text-3xl font-black text-blue-950">{{ $totalRapor }}</p>
             <p class="mt-3 border-t border-orange-100 pt-2.5 text-xs font-medium text-slate-500">Dokumen Penilaian</p>
         </div>
@@ -204,7 +204,7 @@
                     ['route' => 'admin.guru.index', 'title' => 'Guru & Staf', 'desc' => 'Tambah akun pengajar dan atur ulang sandi.'],
                     ['route' => 'admin.periode.index', 'title' => 'Periode Tahun Ajaran', 'desc' => 'Atur semester dan periode triwulan rapor.'],
                     ['route' => 'admin.rapor.index', 'title' => 'Pengesahan Rapor', 'desc' => 'Review, setujui, terbitkan, atau revisi.'],
-                    ['route' => 'rapor.index', 'title' => 'Rapor Triwulan', 'desc' => 'Input, edit, pantau, dan cetak rapor siswa.'],
+                    ['route' => 'rapor.index', 'title' => 'Laporan Perkembangan', 'desc' => 'Input, edit, pantau, dan cetak rapor siswa.'],
                 ] as $card)
                     <a href="{{ route($card['route']) }}" class="group flex items-start justify-between gap-2 rounded-2xl border border-orange-100 bg-[#FFF8ED]/70 p-4 transition hover:border-orange-300 hover:bg-orange-50">
                         <div>

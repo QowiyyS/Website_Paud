@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Tambah Siswa | PAUD Haqqul Yaqin')
+@section('title', 'Tambah Siswa | KB-TK Haquul Yaqin')
 @section('page-title', 'Tambah Siswa Baru')
 
 @section('panel-content')
@@ -10,7 +10,7 @@
 
         <div class="rounded-3xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-orange-200/80">
             <h2 class="text-lg font-black text-blue-950 mb-1">Formulir Peserta Didik Baru</h2>
-            <p class="text-xs text-slate-500 mb-6">Lengkapi data pokok siswa PAUD Haqqul Yaqin untuk keperluan pencatatan dan rapor.</p>
+            <p class="text-xs text-slate-500 mb-6">Lengkapi data pokok siswa KB-TK Haquul Yaqin untuk keperluan pencatatan dan rapor.</p>
 
             @if($errors->any())
                 <div class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-bold text-red-700">

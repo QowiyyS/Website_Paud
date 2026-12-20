@@ -59,6 +59,27 @@ class Pengguna extends Authenticatable
     }
 
     /**
+     * Daftar ID anak yang menjadi tanggung jawab guru ini (untuk panel & notifikasi).
+     */
+    public function anakIdsUntukGuru()
+    {
+        if ($this->isAdmin()) {
+            return Anak::pluck('id_anak');
+        }
+
+        $nama = strtoupper($this->nama_lengkap ?? '');
+        $kelompok = str_contains($nama, 'TATA')
+            ? 'KB'
+            : ((str_contains($nama, 'DEWI') || str_contains($nama, 'ZEDA')) ? 'TK' : null);
+
+        if (!$kelompok) {
+            return collect();
+        }
+
+        return Anak::whereRaw('UPPER(kelompok) LIKE ?', [$kelompok . '%'])->pluck('id_anak');
+    }
+
+    /**
      * Relasi pengguna dengan anak yang terhubung.
      */
     public function anak(): BelongsToMany

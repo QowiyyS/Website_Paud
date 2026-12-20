@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kurikulum | PAUD Haqqul Yaqin')
+@section('title', 'Kurikulum | KB-TK Haquul Yaqin')
 
 @section('content')
 
@@ -150,7 +150,7 @@
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img
                 src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
-                alt="Gedung PAUD Haqqul Yaqin"
+                alt="Gedung KB-TK Haquul Yaqin"
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 style="object-position: center 35%;">
         </div>
@@ -176,7 +176,7 @@
                 </h1>
 
                 <p class="hero-fade-up reveal-item mt-5 text-base leading-relaxed text-blue-100 sm:text-lg" style="animation-delay: .22s;">
-                    PAUD Haqqul Yaqin mengintegrasikan <strong>2 Kurikulum Utama</strong>: Kurikulum Nasional dan Kurikulum Agama Islam. Perpaduan ini membina kecerdasan kognitif, motorik, sosial-emosional, sekaligus menegakkan fondasi aqidah, akhlak mulia, dan kecintaan pada Al-Qur'an sejak usia dini.
+                    KB-TK Haquul Yaqin mengintegrasikan <strong>2 Kurikulum Utama</strong>: Kurikulum Nasional dan Kurikulum Agama Islam. Perpaduan ini membina kecerdasan kognitif, motorik, sosial-emosional, sekaligus menegakkan fondasi aqidah, akhlak mulia, dan kecintaan pada Al-Qur'an sejak usia dini.
                 </p>
 
                 <div class="hero-fade-up reveal-item mt-8 flex flex-wrap items-center gap-4 text-xs font-semibold text-white/90" style="animation-delay: .32s;">
@@ -215,7 +215,7 @@
                     Membina Generasi yang Cerdas, Terampil, dan Berkarakter Qur'ani
                 </h2>
                 <p class="hero-fade-up reveal-item mt-4 text-sm leading-7 text-slate-600 sm:text-base" style="animation-delay: .18s;">
-                    Di PAUD Haqqul Yaqin, anak tidak sekadar belajar membaca atau berhitung, melainkan tumbuh secara utuh melalui perpaduan standar pendidikan anak usia dini nasional dengan nilai-nilai agama Islam yang diterapkan secara hangat, menyenangkan, dan aplikatif.
+                    Di KB-TK Haquul Yaqin, anak tidak sekadar belajar membaca atau berhitung, melainkan tumbuh secara utuh melalui perpaduan standar pendidikan anak usia dini nasional dengan nilai-nilai agama Islam yang diterapkan secara hangat, menyenangkan, dan aplikatif.
                 </p>
             </div>
 
@@ -400,9 +400,9 @@
             <div class="hero-fade-up reveal-item mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl border border-blue-100 bg-[#FFF8ED] p-8 text-center sm:flex-row sm:p-10 sm:text-left" style="animation-delay: .2s;">
                 <div class="max-w-xl">
                     <span class="text-xs font-black uppercase tracking-wider text-orange-600">Informasi Akademik Lainnya</span>
-                    <h3 class="mt-2 text-xl font-black text-blue-950">Lihat Kalender Pendidikan &amp; Jadwal Pelajaran</h3>
+                    <h3 class="mt-2 text-xl font-black text-blue-950">Lihat Kalender Pendidikan &amp; Jadwal Kegiatan</h3>
                     <p class="mt-2 text-sm leading-6 text-slate-600">
-                        Ketahui jadwal belajar mingguan KB &amp; TK serta agenda kegiatan tahunan PAUD Haqqul Yaqin.
+                        Ketahui jadwal belajar mingguan KB &amp; TK serta agenda kegiatan tahunan KB-TK Haquul Yaqin.
                     </p>
                 </div>
                 <div class="flex shrink-0 flex-wrap justify-center gap-3">
@@ -410,7 +410,7 @@
                         Kalender Pendidikan
                     </a>
                     <a href="{{ route('akademik.jadwal') }}" class="rounded-full px-6 py-3 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:text-sm" style="background: linear-gradient(135deg, #245477, #12304a);">
-                        Jadwal Pelajaran →
+                        Jadwal Kegiatan →
                     </a>
                 </div>
             </div>
@@ -423,20 +423,20 @@
     <div class="mx-auto max-w-7xl">
         <div class="flex flex-col items-center justify-between gap-4 border-b border-white/15 pb-8 sm:flex-row">
             <div>
-                <h3 class="text-lg font-black text-white">PAUD HAQQUL YAQIN</h3>
+                <h3 class="text-lg font-black text-white">KB-TK HAQUUL YAQIN</h3>
                 <p class="mt-1 text-xs font-semibold tracking-wider text-orange-300">BELAJAR • BERMAIN • BERTUMBUH</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-blue-100">
                 <a href="{{ route('profil.sekolah') }}" class="transition hover:text-orange-300">Profil Sekolah</a>
                 <a href="{{ route('akademik.kurikulum') }}" class="transition hover:text-orange-300">Kurikulum</a>
                 <a href="{{ route('akademik.kalender') }}" class="transition hover:text-orange-300">Kalender Pendidikan</a>
-                <a href="{{ route('akademik.jadwal') }}" class="transition hover:text-orange-300">Jadwal Pelajaran</a>
+                <a href="{{ route('akademik.jadwal') }}" class="transition hover:text-orange-300">Jadwal Kegiatan</a>
                 <a href="{{ route('kontak') }}" class="transition hover:text-orange-300">Kontak</a>
             </div>
         </div>
 
         <div class="flex flex-col items-center justify-between gap-3 pt-6 text-center text-xs text-blue-300 sm:flex-row">
-            <p>&copy; {{ date('Y') }} PAUD Haqqul Yaqin. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} KB-TK Haquul Yaqin. All rights reserved.</p>
             <p class="font-medium text-blue-200">Belajar • Bermain • Bertumbuh</p>
         </div>
     </div>

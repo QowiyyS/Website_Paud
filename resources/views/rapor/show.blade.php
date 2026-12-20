@@ -181,7 +181,7 @@
 
                 <div class="w-16 shrink-0 sm:w-20">
                     <img src="{{ asset('images/logo-paud.png') }}"
-                         alt="Logo PAUD Haqqul Yaqin"
+                         alt="Logo KB-TK Haquul Yaqin"
                          class="h-16 w-16 object-contain sm:h-20 sm:w-20">
                 </div>
 
@@ -535,7 +535,7 @@
                     </p>
 
                     <p class="mt-0.5 text-[10px] font-semibold text-slate-500">
-                        Pendidik PAUD Haqqul Yaqin
+                        Pendidik KB-TK Haquul Yaqin
                     </p>
 
                 </div>
@@ -547,7 +547,7 @@
 
                 <p class="font-semibold text-slate-800">
                     Mengetahui,<br>
-                    Kepala Sekolah PAUD Haqqul Yaqin
+                    Kepala Sekolah KB-TK Haquul Yaqin
                 </p>
 
                 <div class="mx-auto flex h-20 w-[180px] items-center justify-center">
@@ -573,7 +573,7 @@
                 </p>
 
                 <p class="mt-0.5 text-[10px] font-semibold text-slate-500">
-                    Kepala Sekolah PAUD Haqqul Yaqin
+                    Kepala Sekolah KB-TK Haquul Yaqin
                 </p>
 
             </div>

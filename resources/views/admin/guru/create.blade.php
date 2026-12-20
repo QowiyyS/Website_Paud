@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Tambah Guru | PAUD Haqqul Yaqin')
+@section('title', 'Tambah Guru | KB-TK Haquul Yaqin')
 @section('page-title', 'Tambah Guru / Staf')
 @section('page-subtitle', 'Daftarkan tenaga pendidik baru')
 

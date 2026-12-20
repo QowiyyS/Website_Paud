@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Formulir Pendaftaran Siswa Baru | PAUD Haqqul Yaqin')
+@section('title', 'Formulir Pendaftaran Siswa Baru | KB-TK Haquul Yaqin')
 
 @section('content')
 <div class="min-h-screen bg-[#FFF8ED]">
@@ -11,10 +11,10 @@
             <a href="{{ route('landing') }}" class="group flex min-w-0 items-center gap-2 sm:gap-3">
                 <div class="flex shrink-0 items-center gap-1 rounded-xl bg-white px-1.5 py-1 shadow-sm ring-1 ring-blue-100 sm:gap-1.5 sm:px-2 sm:py-1.5">
                     <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-7 w-7 object-contain sm:h-9 sm:w-9">
-                    <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-7 w-7 object-contain sm:h-9 sm:w-9">
+                    <img src="{{ asset('images/logo-paud.png') }}" alt="Logo KB-TK Haquul Yaqin" class="h-7 w-7 object-contain sm:h-9 sm:w-9">
                 </div>
                 <div class="min-w-0">
-                    <h1 class="truncate text-xs font-black tracking-wide text-blue-900 sm:text-sm">PAUD HAQQUL YAQIN</h1>
+                    <h1 class="truncate text-xs font-black tracking-wide text-blue-900 sm:text-sm">KB-TK HAQUUL YAQIN</h1>
                     <p class="truncate text-[8px] font-bold tracking-widest text-orange-500 uppercase sm:text-[9px]">Formulir Pendaftaran Siswa Baru</p>
                 </div>
             </a>
@@ -466,7 +466,7 @@
     </main>
 
     <footer class="border-t border-orange-200 bg-white py-5 text-center text-xs text-slate-500">
-        <p>© 2026 PAUD Haqqul Yaqin • Yayasan Hidayatullah Haqqul Yaqin</p>
+        <p>© 2026 KB-TK Haquul Yaqin • Yayasan Hidayatullah Haqqul Yaqin</p>
     </footer>
 
 </div>

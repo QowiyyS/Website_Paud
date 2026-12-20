@@ -52,10 +52,10 @@
         <a href="{{ $baseUrl }}#beranda" class="group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 xl:gap-3">
             <span class="flex h-10 w-[74px] shrink-0 items-center justify-center gap-1 rounded-xl bg-white px-1.5 py-1 shadow-md ring-1 ring-blue-100 transition group-hover:rotate-1 sm:h-11 sm:w-[82px] xl:w-[92px] sm:gap-1.5 sm:px-2">
                 <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9">
-                <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9">
+                <img src="{{ asset('images/logo-paud.png') }}" alt="Logo KB-TK Haquul Yaqin" class="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9">
             </span>
             <div class="min-w-0">
-                <span class="block truncate text-xs font-black tracking-wide text-blue-950 sm:text-sm xl:text-base">PAUD HAQQUL YAQIN</span>
+                <span class="block truncate text-xs font-black tracking-wide text-blue-950 sm:text-sm xl:text-base">KB-TK HAQUUL YAQIN</span>
                 <span class="mt-0.5 block truncate text-[8px] font-bold tracking-wider text-orange-500 sm:text-[9px] xl:text-[10px]">BELAJAR • BERMAIN • BERTUMBUH</span>
             </div>
         </a>
@@ -95,7 +95,7 @@
                     <a href="{{ $baseUrl }}#program" class="flex items-center rounded-xl px-3 py-2.5 text-sm font-bold {{ $subInactive }}">Ringkasan Akademik</a>
                     <a href="{{ route('akademik.kurikulum') }}" class="flex items-center rounded-xl px-3 py-2.5 text-sm font-bold {{ $activeSub === 'akademik.kurikulum' ? $subActive : $subInactive }}">Kurikulum</a>
                     <a href="{{ route('akademik.kalender') }}" class="flex items-center rounded-xl px-3 py-2.5 text-sm font-bold {{ $activeSub === 'akademik.kalender' ? $subActive : $subInactive }}">Kalender Pendidikan</a>
-                    <a href="{{ route('akademik.jadwal') }}" class="flex items-center rounded-xl px-3 py-2.5 text-sm font-bold {{ $activeSub === 'akademik.jadwal' ? $subActive : $subInactive }}">Jadwal Pelajaran</a>
+                    <a href="{{ route('akademik.jadwal') }}" class="flex items-center rounded-xl px-3 py-2.5 text-sm font-bold {{ $activeSub === 'akademik.jadwal' ? $subActive : $subInactive }}">Jadwal Kegiatan</a>
                 </div>
             </div>
 
@@ -223,7 +223,7 @@
                     <a href="{{ $baseUrl }}#program" data-mobile-nav-link class="block rounded-lg px-3 py-2 text-xs font-bold text-slate-700 hover:bg-blue-50">Ringkasan Akademik</a>
                     <a href="{{ route('akademik.kurikulum') }}" data-mobile-nav-link class="block rounded-lg px-3 py-2 text-xs font-bold {{ $activeSub === 'akademik.kurikulum' ? 'bg-orange-50 text-orange-600' : 'text-slate-700 hover:bg-blue-50' }}">Kurikulum</a>
                     <a href="{{ route('akademik.kalender') }}" data-mobile-nav-link class="block rounded-lg px-3 py-2 text-xs font-bold {{ $activeSub === 'akademik.kalender' ? 'bg-orange-50 text-orange-600' : 'text-slate-700 hover:bg-blue-50' }}">Kalender Pendidikan</a>
-                    <a href="{{ route('akademik.jadwal') }}" data-mobile-nav-link class="block rounded-lg px-3 py-2 text-xs font-bold {{ $activeSub === 'akademik.jadwal' ? 'bg-orange-50 text-orange-600' : 'text-slate-700 hover:bg-blue-50' }}">Jadwal Pelajaran</a>
+                    <a href="{{ route('akademik.jadwal') }}" data-mobile-nav-link class="block rounded-lg px-3 py-2 text-xs font-bold {{ $activeSub === 'akademik.jadwal' ? 'bg-orange-50 text-orange-600' : 'text-slate-700 hover:bg-blue-50' }}">Jadwal Kegiatan</a>
                 </div>
             </div>
 

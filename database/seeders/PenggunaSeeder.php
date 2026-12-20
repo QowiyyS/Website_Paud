@@ -101,7 +101,7 @@ class PenggunaSeeder extends Seeder
             ]
         );
 
-        // 6. Buat Periode Rapor Triwulan
+        // 6. Buat Periode Laporan Perkembangan
         $periode1 = PeriodeRapor::firstOrCreate(
             ['nama_periode' => 'Triwulan 1', 'tahun_ajaran' => '2026/2027']
         );
@@ -115,7 +115,7 @@ class PenggunaSeeder extends Seeder
             ['nama_periode' => 'Triwulan 4', 'tahun_ajaran' => '2026/2027']
         );
 
-        // 7. Buat Contoh Rapor Triwulan 1 (Status: diajukan oleh Guru, menunggu review & publish Kepala Sekolah)
+        // 7. Buat Contoh Laporan Perkembangan 1 (Status: diajukan oleh Guru, menunggu review & publish Kepala Sekolah)
         $raporRayyan = HeadRaport::firstOrCreate(
             [
                 'id_anak'    => $anak1->id_anak,

@@ -33,6 +33,11 @@ class HeadRaport extends Model
         'tanggal_rapor',
         'karakter',
         'tumbuh_kembang',
+        'bagian_revisi',
+        'catatan_revisi',
+        'revisi_pada',
+        'dibaca_admin_pada',
+        'dibaca_guru_pada',
     ];
 
     protected $casts = [
@@ -164,5 +169,21 @@ class HeadRaport extends Model
     public function riwayat(): HasMany
     {
         return $this->riwayatPerubahan();
+    }
+
+    /**
+     * Apakah rapor berstatus diajukan dan belum dibuka/dicek oleh Admin/Kepala Sekolah.
+     */
+    public function isBelumDibukaAdmin(): bool
+    {
+        return $this->status_rapor === 'diajukan' && empty($this->dibaca_admin_pada);
+    }
+
+    /**
+     * Apakah rapor berstatus perlu revisi dan belum dibuka/dicek oleh Guru.
+     */
+    public function isBelumDibukaGuru(): bool
+    {
+        return $this->status_rapor === 'perlu_revisi' && empty($this->dibaca_guru_pada);
     }
 }

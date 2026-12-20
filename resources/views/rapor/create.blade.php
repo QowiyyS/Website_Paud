@@ -1,5 +1,5 @@
 @extends('layouts.panel')
-@section('title', 'Input Rapor Baru | PAUD Haqqul Yaqin')
+@section('title', 'Input Rapor Baru | KB-TK Haquul Yaqin')
 @section('page-title', 'Input Rapor Baru')
 @section('page-subtitle', 'Isi rapor sesuai perkembangan setiap anak')
 

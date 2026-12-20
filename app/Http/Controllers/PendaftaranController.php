@@ -134,7 +134,7 @@ class PendaftaranController extends Controller
         $namaWali = $pendaftaran->nama_ayah ?: ($pendaftaran->nama_ibu ?: 'Orang Tua / Wali');
         $kontakWali = $pendaftaran->no_hp_ayah ?: ($pendaftaran->no_hp_ibu ?: '-');
 
-        $pesanWa = "Halo Panitia PPDB PAUD Haqqul Yaqin,\n\n"
+        $pesanWa = "Halo Panitia PPDB KB-TK Haquul Yaqin,\n\n"
             . "Saya ingin mengonfirmasi pendaftaran online siswa baru:\n"
             . "• No. Registrasi: {$pendaftaran->nomor_registrasi}\n"
             . "• Nama Anak: {$pendaftaran->nama_lengkap} ({$genderLabel})\n"

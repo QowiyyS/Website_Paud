@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Edit Guru | PAUD Haqqul Yaqin')
+@section('title', 'Edit Guru | KB-TK Haquul Yaqin')
 @section('page-title', 'Edit Data Guru / Staf')
 @section('page-subtitle', 'Perbarui biodata atau reset kata sandi')
 

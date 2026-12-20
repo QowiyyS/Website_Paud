@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda | PAUD Haqqul Yaqin')
+@section('title', 'Beranda | KB-TK Haquul Yaqin')
 
 @section('content')
 
@@ -310,13 +310,13 @@
             <!-- FOTO 1: GEDUNG PAUD -->
             <img
                 src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
-                alt="Gedung PAUD Haqqul Yaqin"
+                alt="Gedung KB-TK Haquul Yaqin"
                 class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-100 transition-opacity duration-1000" style="object-position: center 35%;">
 
             <!-- FOTO 2: KEGIATAN PAUD -->
             <img
                 src="{{ asset('images/famget.jpg') }}"
-                alt="Kegiatan PAUD Haqqul Yaqin"
+                alt="Kegiatan KB-TK Haquul Yaqin"
                 class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-1000" style="object-position: center 50%;">
 
             <!-- INDIKATOR SLIDER -->
@@ -365,7 +365,7 @@
                     </span>
 
                     <span class="text-sm font-bold tracking-wide text-white">
-                        Selamat Datang di PAUD Haqqul Yaqin
+                        Selamat Datang di KB-TK Haquul Yaqin
                     </span>
 
                 </div>
@@ -395,7 +395,7 @@
                     Setiap anak memiliki potensi dan keistimewaan.
 
                     Mari tumbuh, belajar, bermain, dan mengenal dunia
-                    bersama PAUD Haqqul Yaqin dalam suasana belajar
+                    bersama KB-TK Haquul Yaqin dalam suasana belajar
                     yang menyenangkan.
                 </p>
 
@@ -470,7 +470,7 @@
                 </h2>
 
                 <p class="hero-fade-up scroll-replay mt-4 leading-8 text-slate-600" style="animation-delay: .2s;">
-                    PAUD Haqqul Yaqin merupakan lembaga pendidikan
+                    KB-TK Haquul Yaqin merupakan lembaga pendidikan
                     anak usia dini yang menyediakan program Kelompok
                     Bermain dan Taman Kanak-Kanak. Kami menghadirkan
                     lingkungan belajar yang menyenangkan untuk mendukung
@@ -683,7 +683,7 @@
                 </h2>
 
                 <p class="hero-fade-up scroll-replay mx-auto mt-4 max-w-2xl leading-8 text-slate-600" style="animation-delay: .18s;">
-                    PAUD Haqqul Yaqin menyediakan program pendidikan
+                    KB-TK Haquul Yaqin menyediakan program pendidikan
                     untuk mendukung perjalanan belajar anak usia dini.
                 </p>
 
@@ -992,7 +992,7 @@
                     Kegiatan Sekolah
                 </span>
                 <h2 class="hero-fade-up scroll-replay mt-4 text-3xl font-black text-blue-950 sm:text-4xl" style="animation-delay: .12s;">
-                    Galeri Kegiatan PAUD Haqqul Yaqin
+                    Galeri Kegiatan KB-TK Haquul Yaqin
                 </h2>
                 <p class="hero-fade-up scroll-replay mt-3 text-sm leading-7 text-[#45677D] sm:text-base" style="animation-delay: .22s;">
                     Dokumentasi berbagai aktivitas belajar, bermain, dan momen kebersamaan anak-anak di lingkungan sekolah.
@@ -1025,7 +1025,7 @@
                                 'badges' => ['KEGIATAN', 'BERITA FOTO', 'KEBERSAMAAN'],
                                 'judul' => 'Tumbuh dan Belajar Bersama Teman Sebaya',
                                 'deskripsi' => 'Momen kebersamaan di kelas dan halaman sekolah menjadi pengalaman sosial yang hangat untuk membangun kemandirian anak.',
-                                'lokasi' => 'PAUD Haqqul Yaqin',
+                                'lokasi' => 'KB-TK Haquul Yaqin',
                                 'tanggal' => '2026-11-15',
                             ],
                             [
@@ -1033,7 +1033,7 @@
                                 'badges' => ['KEGIATAN', 'BERITA FOTO', 'PENDAMPINGAN'],
                                 'judul' => 'Lingkungan Belajar yang Hangat dan Penuh Kepedulian',
                                 'deskripsi' => 'Para pendidik mendampingi setiap anak dengan penuh perhatian agar si kecil merasa nyaman, aman, dan bersemangat saat belajar.',
-                                'lokasi' => 'PAUD Haqqul Yaqin',
+                                'lokasi' => 'KB-TK Haquul Yaqin',
                                 'tanggal' => '2026-10-29',
                             ],
                             [
@@ -1046,8 +1046,8 @@
                             ],
                             [
                                 'foto' => 'paud-haqqul-yaqin.jpg',
-                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'PAUD HAQQUL YAQIN'],
-                                'judul' => 'Suasana Ceria di Lingkungan PAUD Haqqul Yaqin',
+                                'badges' => ['KEGIATAN', 'BERITA FOTO', 'KB-TK HAQUUL YAQIN'],
+                                'judul' => 'Suasana Ceria di Lingkungan KB-TK Haquul Yaqin',
                                 'deskripsi' => 'Lingkungan sekolah yang ramah anak mendukung proses belajar, bermain, dan bertumbuh bersama setiap hari.',
                                 'lokasi' => 'Mertoyudan, Magelang',
                                 'tanggal' => '2026-09-25',
@@ -1252,7 +1252,7 @@
             <div class="mx-auto max-w-2xl text-center">
                 <span class="hero-fade-up scroll-replay inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">Kabar Sekolah</span>
                 <h2 class="hero-fade-up scroll-replay mt-4 text-3xl font-black text-blue-950 sm:text-4xl" style="animation-delay: .12s;">Berita &amp; Informasi PAUD</h2>
-                <p class="hero-fade-up scroll-replay mt-3 text-sm leading-7 text-slate-600" style="animation-delay: .22s;">Ikuti kabar terbaru, dokumentasi kegiatan, dan informasi penting dari PAUD Haqqul Yaqin.</p>
+                <p class="hero-fade-up scroll-replay mt-3 text-sm leading-7 text-slate-600" style="animation-delay: .22s;">Ikuti kabar terbaru, dokumentasi kegiatan, dan informasi penting dari KB-TK Haquul Yaqin.</p>
             </div>
             <div class="news-grid mt-10">
                 @php
@@ -1260,7 +1260,7 @@
                         [
                             'foto' => 'famget.jpg',
                             'tanggal' => '10 Desember 2026',
-                            'judul' => 'Kebersamaan Hangat dalam Kegiatan Family Gathering PAUD Haqqul Yaqin',
+                            'judul' => 'Kebersamaan Hangat dalam Kegiatan Family Gathering KB-TK Haquul Yaqin',
                             'ringkasan' => 'Orang tua, guru, dan anak-anak mengikuti kegiatan kebersamaan yang penuh keceriaan untuk mempererat silaturahmi keluarga besar sekolah.',
                             'tags' => ['Berita', 'Kebersamaan', 'PAUD'],
                         ],
@@ -1549,13 +1549,13 @@
                     <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1.5">
                         <img
                             src="{{ asset('images/logo-paud.png') }}"
-                            alt="Logo PAUD Haqqul Yaqin"
+                            alt="Logo KB-TK Haquul Yaqin"
                             class="h-full w-full object-contain">
                     </div>
 
                     <div>
                         <h2 class="text-xl font-extrabold text-white">
-                            PAUD Haqqul Yaqin
+                            KB-TK Haquul Yaqin
                         </h2>
 
                         <p class="mt-1 text-sm text-blue-200">
@@ -1608,7 +1608,7 @@
 
                 <p class="mt-2 text-sm leading-6 text-blue-200">
                     Silakan hubungi kami untuk mendapatkan
-                    informasi lebih lanjut mengenai PAUD Haqqul Yaqin.
+                    informasi lebih lanjut mengenai KB-TK Haquul Yaqin.
                 </p>
 
                 <div class="mt-6 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
@@ -1696,7 +1696,7 @@
                 </h3>
 
                 <p class="mt-2 text-sm leading-6 text-blue-200">
-                    Temukan lokasi PAUD Haqqul Yaqin untuk mengenal
+                    Temukan lokasi KB-TK Haquul Yaqin untuk mengenal
                     lingkungan belajar si kecil lebih dekat.
                 </p>
 
@@ -1705,7 +1705,7 @@
 
                     <!-- IKON LOKASI -->
                     <h4 class="mt-5 text-base font-extrabold text-white">
-                        PAUD Haqqul Yaqin
+                        KB-TK Haquul Yaqin
                     </h4>
 
 
@@ -1732,7 +1732,7 @@
         <div class="flex flex-col items-center justify-between gap-3 pt-6 text-center text-xs text-blue-300 sm:flex-row">
 
             <p>
-                &copy; {{ date('Y') }} PAUD Haqqul Yaqin.
+                &copy; {{ date('Y') }} KB-TK Haquul Yaqin.
                 All rights reserved.
             </p>
 

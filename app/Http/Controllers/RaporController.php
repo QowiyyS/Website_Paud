@@ -29,11 +29,20 @@ class RaporController extends Controller
 
         $periodes = PeriodeRapor::orderBy('id_periode', 'asc')->get();
 
-        $query = HeadRaport::with(['anak', 'periode', 'pembuat', 'penyetuju'])
+        $query = HeadRaport::with(['anak', 'periode', 'pembuat', 'pemeriksa', 'penyetuju'])
             ->when(!$user->isAdmin(), function ($query) use ($user) {
-                $query->whereIn('id_anak', $this->anakUntukPengguna($user)->pluck('id_anak'));
+                $anakIds = $this->anakUntukPengguna($user)->pluck('id_anak');
+                $query->where(function ($sub) use ($anakIds, $user) {
+                    $sub->whereIn('id_anak', $anakIds)
+                        ->orWhere('dibuat_oleh', $user->id_pengguna);
+                });
             })
-            ->orderByDesc('dibuat_pada')
+            ->when($user->isAdmin(), function ($query) {
+                $query->orderByRaw("CASE WHEN status_rapor = 'diajukan' AND dibaca_admin_pada IS NULL THEN 0 ELSE 1 END");
+            }, function ($query) {
+                $query->orderByRaw("CASE WHEN status_rapor = 'perlu_revisi' AND dibaca_guru_pada IS NULL THEN 0 ELSE 1 END");
+            })
+            ->orderByDesc(DB::raw("COALESCE(revisi_pada, diajukan_pada, dibuat_pada)"))
             ->orderByDesc('id_rapor');
 
         if ($periodeId) {
@@ -325,6 +334,9 @@ class RaporController extends Controller
             'refleksi_orang_tua' => 'nullable|string',
             'kehadiran' => 'nullable|array',
             'kehadiran.*' => 'nullable|integer|min:0',
+        ], [
+            'catatan_revisi.required_if' => 'Catatan revisi wajib diisi agar guru mengetahui bagian yang perlu diperbaiki.',
+            'catatan_revisi.max' => 'Catatan revisi maksimal 2000 karakter.',
         ]);
 
         // Optional: legacy requests without sections[] keep existing storage flow.
@@ -369,12 +381,15 @@ class RaporController extends Controller
 
             if ($status === 'diajukan') {
                 $rapor->diajukan_pada = now()->format('Y-m-d H:i:s');
+                $rapor->dibaca_admin_pada = null;
             } elseif ($status === 'diterbitkan') {
-                $rapor->diajukan_pada    = now()->format('Y-m-d H:i:s');
+                $now = now()->format('Y-m-d H:i:s');
+                $rapor->diajukan_pada    = $now;
                 $rapor->disetujui_oleh   = $user->id_pengguna;
-                $rapor->disetujui_pada   = now()->format('Y-m-d H:i:s');
+                $rapor->disetujui_pada   = $now;
                 $rapor->diterbitkan_oleh = $user->id_pengguna;
-                $rapor->diterbitkan_pada = now()->format('Y-m-d H:i:s');
+                $rapor->diterbitkan_pada = $now;
+                $rapor->dibaca_admin_pada = $now;
             }
 
             $rapor->penilaian_agama = $request->input('agama', []);
@@ -498,6 +513,7 @@ class RaporController extends Controller
                 $q->orderBy('id_dokumentasi', 'asc');
             },
             'pembuat',
+            'pemeriksa',
             'penyetuju',
         ];
         if (Schema::hasTable('rapor_section')) {
@@ -507,8 +523,21 @@ class RaporController extends Controller
         $rapor = HeadRaport::with($relations)->findOrFail($id);
 
         $user = Auth::user();
-        if (!$user->isAdmin() && !$this->anakUntukPengguna($user)->contains('id_anak', $rapor->id_anak)) {
+        if (!$user->isAdmin() && !$this->anakUntukPengguna($user)->contains('id_anak', $rapor->id_anak) && (int) $rapor->dibuat_oleh !== (int) $user->id_pengguna) {
             abort(403, 'Guru hanya dapat mengakses rapor kelompok siswa yang menjadi tanggung jawabnya.');
+        }
+
+        if ($user->isAdmin() && $rapor->status_rapor === 'diajukan' && empty($rapor->dibaca_admin_pada)) {
+            $rapor->update([
+                'dibaca_admin_pada' => now()->format('Y-m-d H:i:s'),
+                'diperiksa_oleh' => $user->id_pengguna,
+            ]);
+            $rapor->refresh();
+        } elseif (!$user->isAdmin() && $rapor->status_rapor === 'perlu_revisi' && empty($rapor->dibaca_guru_pada)) {
+            $rapor->update([
+                'dibaca_guru_pada' => now()->format('Y-m-d H:i:s'),
+            ]);
+            $rapor->refresh();
         }
 
         $orderedSections = self::buildOrderedSections($rapor);
@@ -768,6 +797,8 @@ class RaporController extends Controller
 
         $request->validate([
             'aksi'     => 'required|in:draf,ajukan,terbitkan,revisi',
+            'bagian_revisi' => 'nullable|string|max:150',
+            'catatan_revisi' => 'required_if:aksi,revisi|nullable|string|max:2000',
             'narasi'   => 'nullable|array',
             'narasi.*' => 'nullable|string',
             'judul'    => 'nullable|array',
@@ -810,6 +841,9 @@ class RaporController extends Controller
             'refleksi_orang_tua' => 'nullable|string',
             'kehadiran' => 'nullable|array',
             'kehadiran.*' => 'nullable|integer|min:0',
+        ], [
+            'catatan_revisi.required_if' => 'Catatan revisi wajib diisi agar guru mengetahui bagian yang perlu diperbaiki.',
+            'catatan_revisi.max' => 'Catatan revisi maksimal 2000 karakter.',
         ]);
 
         // Optional: legacy requests without sections[] keep existing storage flow.
@@ -958,23 +992,64 @@ class RaporController extends Controller
             }
 
             // Atur status berdasarkan aksi yang dipilih
+            $statusSebelumnya = $rapor->status_rapor;
+            $now = now()->format('Y-m-d H:i:s');
+
             if ($request->aksi === 'terbitkan' && $user->isAdmin()) {
                 // Kepala Sekolah menyetujui & menerbitkan rapor
                 $rapor->status_rapor    = 'diterbitkan';
+                $rapor->diperiksa_oleh  = $user->id_pengguna;
                 $rapor->disetujui_oleh  = $user->id_pengguna;
-                $rapor->disetujui_pada  = now()->format('Y-m-d H:i:s');
+                $rapor->disetujui_pada  = $now;
                 $rapor->diterbitkan_oleh = $user->id_pengguna;
-                $rapor->diterbitkan_pada = now()->format('Y-m-d H:i:s');
+                $rapor->diterbitkan_pada = $now;
+                $rapor->dibaca_admin_pada = $now;
                 $pesan = 'Rapor anak berhasil disetujui & dipublikasikan oleh Kepala Sekolah! Sekarang wali murid dapat melihat rapor ini.';
             } elseif ($request->aksi === 'revisi' && $user->isAdmin()) {
-                // Kepala Sekolah meminta guru melakukan revisi
+                // Kepala Sekolah meminta guru melakukan revisi beserta catatan
+                $bagianRevisi = trim((string) $request->input('bagian_revisi')) ?: 'Keseluruhan Rapor';
+                $catatanRevisi = trim((string) $request->input('catatan_revisi'));
+
                 $rapor->status_rapor = 'perlu_revisi';
-                $pesan = 'Status rapor diubah menjadi "Perlu Revisi" dan dikembalikan kepada guru pengampu.';
+                $rapor->diperiksa_oleh = $user->id_pengguna;
+                $rapor->bagian_revisi = $bagianRevisi;
+                $rapor->catatan_revisi = $catatanRevisi;
+                $rapor->revisi_pada = $now;
+                $rapor->dibaca_admin_pada = $now;
+                $rapor->dibaca_guru_pada = null;
+
+                RiwayatPerubahan::create([
+                    'id_rapor' => $rapor->id_rapor,
+                    'id_blok' => null,
+                    'id_pengguna' => $user->id_pengguna,
+                    'isi_sebelum' => 'Status: ' . $statusSebelumnya,
+                    'isi_sesudah' => 'Diminta revisi (' . $bagianRevisi . '): ' . $catatanRevisi,
+                    'waktu_perubahan' => $now,
+                ]);
+
+                $pesan = 'Permintaan revisi beserta catatan telah dikirim kepada guru pengampu.';
             } elseif ($request->aksi === 'ajukan') {
-                // Guru / Kepsek mengajukan rapor
+                // Guru / Kepsek mengajukan (atau mengajukan ulang) rapor
                 $rapor->status_rapor   = 'diajukan';
-                $rapor->diajukan_pada = now()->format('Y-m-d H:i:s');
-                $pesan = 'Rapor berhasil diajukan kepada Kepala Sekolah untuk proses pemeriksaan dan persetujuan.';
+                $rapor->diajukan_pada  = $now;
+                $rapor->dibaca_admin_pada = null;
+                if (!$user->isAdmin()) {
+                    $rapor->dibaca_guru_pada = $now;
+                }
+
+                if ($statusSebelumnya === 'perlu_revisi') {
+                    RiwayatPerubahan::create([
+                        'id_rapor' => $rapor->id_rapor,
+                        'id_blok' => null,
+                        'id_pengguna' => $user->id_pengguna,
+                        'isi_sebelum' => 'Status: perlu_revisi',
+                        'isi_sesudah' => 'Guru mengajukan ulang rapor setelah melakukan revisi.',
+                        'waktu_perubahan' => $now,
+                    ]);
+                    $pesan = 'Revisi rapor berhasil diajukan ulang kepada Kepala Sekolah untuk diperiksa kembali.';
+                } else {
+                    $pesan = 'Rapor berhasil diajukan kepada Kepala Sekolah untuk proses pemeriksaan dan persetujuan.';
+                }
             } else {
                 // Tombol Simpan Draf mengembalikan status ke draf.
                 if ($request->aksi === 'draf') {
@@ -982,7 +1057,7 @@ class RaporController extends Controller
                     $pesan = 'Rapor berhasil disimpan sebagai draf.';
                 } elseif ($rapor->status_rapor === 'perlu_revisi' && !$user->isAdmin()) {
                     // Jika guru mengedit draf revisi
-                    $pesan = 'Perubahan draf berhasil disimpan. Silakan klik "Ajukan ke Kepala Sekolah" jika revisi telah selesai.';
+                    $pesan = 'Perubahan draf berhasil disimpan. Silakan klik "Ajukan Ulang ke Kepala Sekolah" jika revisi telah selesai.';
                 } else {
                     $pesan = 'Perubahan isi rapor berhasil disimpan.';
                 }
@@ -1039,6 +1114,19 @@ class RaporController extends Controller
             if (!$isMyChild) {
                 abort(403, 'Akses Ditolak: Anda hanya berhak melihat rapor buah hati Anda sendiri.');
             }
+        }
+
+        if ($user->isAdmin() && $rapor->status_rapor === 'diajukan' && empty($rapor->dibaca_admin_pada)) {
+            $rapor->update([
+                'dibaca_admin_pada' => now()->format('Y-m-d H:i:s'),
+                'diperiksa_oleh' => $user->id_pengguna,
+            ]);
+            $rapor->refresh();
+        } elseif ($user->isGuru() && !$user->isAdmin() && $rapor->status_rapor === 'perlu_revisi' && empty($rapor->dibaca_guru_pada)) {
+            $rapor->update([
+                'dibaca_guru_pada' => now()->format('Y-m-d H:i:s'),
+            ]);
+            $rapor->refresh();
         }
 
         $orderedSections = self::buildOrderedSections($rapor);

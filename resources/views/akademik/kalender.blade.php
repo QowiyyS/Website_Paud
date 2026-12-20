@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kalender Pendidikan | PAUD Haqqul Yaqin')
+@section('title', 'Kalender Pendidikan | KB-TK Haquul Yaqin')
 
 @section('content')
 
@@ -170,7 +170,7 @@
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img
                 src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
-                alt="Gedung PAUD Haqqul Yaqin"
+                alt="Gedung KB-TK Haquul Yaqin"
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 style="object-position: center 35%;">
         </div>
@@ -192,7 +192,7 @@
 
                 <h1 class="hero-fade-up reveal-item mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl" style="animation-delay: .12s;">
                     Kalender Pendidikan <br>
-                    <span class="text-orange-400">PAUD Haqqul Yaqin</span>
+                    <span class="text-orange-400">KB-TK Haquul Yaqin</span>
                 </h1>
 
                 <p class="hero-fade-up reveal-item mt-5 text-base leading-relaxed text-blue-100 sm:text-lg" style="animation-delay: .22s;">
@@ -503,7 +503,7 @@
                         <span class="text-xs font-black uppercase tracking-wider text-orange-600">Panduan Kategori</span>
                         <h3 class="mt-1 text-xl font-black text-blue-950 sm:text-2xl">Ringkasan Ketentuan Libur &amp; Perayaan</h3>
                     </div>
-                    <p class="text-xs text-slate-500">Acuan resmi kegiatan belajar mengajar PAUD Haqqul Yaqin</p>
+                    <p class="text-xs text-slate-500">Acuan resmi kegiatan belajar mengajar KB-TK Haquul Yaqin</p>
                 </div>
 
                 <div class="mt-6 overflow-x-auto">
@@ -566,7 +566,7 @@
             <div class="no-print hero-fade-up reveal-item mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl border border-blue-100 bg-[#FFF8ED] p-8 text-center sm:flex-row sm:p-10 sm:text-left" style="animation-delay: .15s;">
                 <div class="max-w-xl">
                     <span class="text-xs font-black uppercase tracking-wider text-orange-600">Rangkaian Akademik</span>
-                    <h3 class="mt-2 text-xl font-black text-blue-950">Lihat Kurikulum &amp; Jadwal Pelajaran Harian</h3>
+                    <h3 class="mt-2 text-xl font-black text-blue-950">Lihat Kurikulum &amp; Jadwal Kegiatan Harian</h3>
                     <p class="mt-2 text-sm leading-6 text-slate-600">
                         Pelajari perpaduan dua kurikulum utama serta rutinitas belajar harian siswa KB dan TK.
                     </p>
@@ -576,7 +576,7 @@
                         Kurikulum PAUD
                     </a>
                     <a href="{{ route('akademik.jadwal') }}" class="rounded-full px-6 py-3 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 sm:text-sm" style="background: linear-gradient(135deg, #245477, #12304a);">
-                        Jadwal Pelajaran →
+                        Jadwal Kegiatan →
                     </a>
                 </div>
             </div>
@@ -589,20 +589,20 @@
     <div class="mx-auto max-w-7xl">
         <div class="flex flex-col items-center justify-between gap-4 border-b border-white/15 pb-8 sm:flex-row">
             <div>
-                <h3 class="text-lg font-black text-white">PAUD HAQQUL YAQIN</h3>
+                <h3 class="text-lg font-black text-white">KB-TK HAQUUL YAQIN</h3>
                 <p class="mt-1 text-xs font-semibold tracking-wider text-orange-300">BELAJAR • BERMAIN • BERTUMBUH</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-blue-100">
                 <a href="{{ route('profil.sekolah') }}" class="transition hover:text-orange-300">Profil Sekolah</a>
                 <a href="{{ route('akademik.kurikulum') }}" class="transition hover:text-orange-300">Kurikulum</a>
                 <a href="{{ route('akademik.kalender') }}" class="transition hover:text-orange-300">Kalender Pendidikan</a>
-                <a href="{{ route('akademik.jadwal') }}" class="transition hover:text-orange-300">Jadwal Pelajaran</a>
+                <a href="{{ route('akademik.jadwal') }}" class="transition hover:text-orange-300">Jadwal Kegiatan</a>
                 <a href="{{ route('kontak') }}" class="transition hover:text-orange-300">Kontak</a>
             </div>
         </div>
 
         <div class="flex flex-col items-center justify-between gap-3 pt-6 text-center text-xs text-blue-300 sm:flex-row">
-            <p>&copy; {{ date('Y') }} PAUD Haqqul Yaqin. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} KB-TK Haquul Yaqin. All rights reserved.</p>
             <p class="font-medium text-blue-200">Belajar • Bermain • Bertumbuh</p>
         </div>
     </div>

@@ -17,11 +17,11 @@
                         <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-full w-full object-contain">
                     </div>
                     <div class="flex items-center justify-center rounded-lg bg-white p-1 shadow-sm" style="width: 30px; height: 30px;">
-                        <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD Haqqul Yaqin" class="h-full w-full object-contain">
+                        <img src="{{ asset('images/logo-paud.png') }}" alt="Logo KB-TK Haquul Yaqin" class="h-full w-full object-contain">
                     </div>
                 </div>
                 <div class="min-w-0">
-                    <p class="truncate text-[11px] font-black tracking-wide text-white leading-tight">PAUD HAQQUL YAQIN</p>
+                    <p class="truncate text-[11px] font-black tracking-wide text-white leading-tight">KB-TK HAQUUL YAQIN</p>
                     <p class="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-orange-400">
                         {{ auth()->user()->isAdmin() ? 'Panel Pimpinan' : (auth()->user()->isWali() ? 'Portal Wali Murid' : 'Panel Pendidik') }}
                     </p>
@@ -43,7 +43,7 @@
                         ],
                         'Akademik & Rapor' => [
                             ['label' => 'Pengesahan Rapor', 'url' => route('admin.rapor.index'), 'active' => request()->routeIs('admin.rapor.*'), 'badge' => $raporMenungguCount],
-                            ['label' => 'Rapor Triwulan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
+                            ['label' => 'Laporan Perkembangan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
                             ['label' => 'Periode Rapor', 'url' => route('admin.periode.index'), 'active' => request()->routeIs('admin.periode.*'), 'badge' => null],
                         ],
                         'Master Data' => [
@@ -63,10 +63,18 @@
                         ],
                     ];
                 } else {
+                    $guruUser = auth()->user();
+                    $guruAnakIds = $guruUser->anakIdsUntukGuru();
+                    $raporRevisiCount = \App\Models\HeadRaport::where('status_rapor', 'perlu_revisi')
+                        ->where(function ($q) use ($guruAnakIds, $guruUser) {
+                            $q->whereIn('id_anak', $guruAnakIds)
+                              ->orWhere('dibuat_oleh', $guruUser->id_pengguna);
+                        })
+                        ->count();
                     $menuGroups = [
                         'Menu Pendidik' => [
                             ['label' => 'Dashboard', 'url' => route('guru.dashboard'), 'active' => request()->routeIs('guru.dashboard'), 'badge' => null],
-                            ['label' => 'Rapor Triwulan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => null],
+                            ['label' => 'Laporan Perkembangan', 'url' => route('rapor.index'), 'active' => request()->routeIs('rapor.*'), 'badge' => $raporRevisiCount],
                         ],
                         'Publik' => [
                             ['label' => 'Website Publik', 'url' => route('landing'), 'active' => false, 'badge' => null],

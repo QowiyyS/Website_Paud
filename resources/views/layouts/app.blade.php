@@ -6,9 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="PAUD Haqqul Yaqin - Pendidikan Anak Usia Dini dengan program Kelompok Bermain dan Taman Kanak-Kanak.">
+    <meta name="description" content="KB-TK Haquul Yaqin - Pendidikan Anak Usia Dini dengan program Kelompok Bermain dan Taman Kanak-Kanak.">
 
-    <title>@yield('title', 'PAUD Haqqul Yaqin')</title>
+    <title>@yield('title', 'KB-TK Haquul Yaqin')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

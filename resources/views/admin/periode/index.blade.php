@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Periode Rapor | PAUD Haqqul Yaqin')
+@section('title', 'Periode Rapor | KB-TK Haquul Yaqin')
 @section('page-title', 'Periode Rapor & Tahun Ajaran')
 
 @section('panel-content')
@@ -50,7 +50,7 @@
                                     <a href="{{ route('admin.periode.edit', $p->id_periode) }}" class="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100 transition">
                                         Ubah
                                     </a>
-                                    <form action="{{ route('admin.periode.destroy', $p->id_periode) }}" method="POST" class="inline" onsubmit="return confirm('Hapus periode {{ $p->nama_periode }} {{ $p->tahun_ajaran }}?')">
+                                    <form action="{{ route('admin.periode.destroy', $p->id_periode) }}" method="POST" class="inline" onsubmit="return confirm('Hapus periode {{ addslashes($p->nama_periode) }} {{ addslashes($p->tahun_ajaran) }}?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600 ring-1 ring-red-200 hover:bg-red-100 transition cursor-pointer">

@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Dashboard Guru | PAUD Haqqul Yaqin')
+@section('title', 'Dashboard Guru | KB-TK Haquul Yaqin')
 @section('page-title', 'Dashboard Pendidik')
 @section('page-subtitle', 'Kelola perkembangan anak didik dan penyusunan rapor kelompok ' . $kelompok)
 
@@ -28,13 +28,13 @@
                         Input Rapor Baru
                     </a>
                     <a href="{{ route('rapor.index') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-900 transition">
-                        Daftar Rapor Triwulan
+                        Daftar Laporan Perkembangan
                     </a>
                 </div>
             </div>
 
             <div class="relative hidden lg:block lg:col-span-4">
-                <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Suasana Belajar PAUD Haqqul Yaqin" class="h-full w-full object-cover">
+                <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Suasana Belajar KB-TK Haquul Yaqin" class="h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-white via-white/25 to-transparent"></div>
             </div>
         </div>

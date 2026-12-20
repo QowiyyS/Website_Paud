@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
             ],
         ]);
 
-        // 3. Data Siswa KB (11 Anak) & TK (4 Anak) PAUD Haqqul Yaqin
+        // 3. Data Siswa KB (11 Anak) & TK (4 Anak) KB-TK Haquul Yaqin
         DB::table('anak')->insert([
             // --- KELOMPOK BERMAIN (KB) ---
             [
