@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Periode Rapor | KB-TK Haquul Yaqin')
+@section('title', 'Periode Rapor | KB-TK Haqqul Yaqin')
 @section('page-title', 'Periode Rapor & Tahun Ajaran')
 
 @section('panel-content')

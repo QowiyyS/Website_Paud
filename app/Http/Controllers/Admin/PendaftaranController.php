@@ -62,7 +62,7 @@ class PendaftaranController extends Controller
         $programLabel = $pendaftaran->program === 'KB' ? 'Kelompok Bermain (KB)' : 'Taman Kanak-Kanak (TK)';
 
         $pesanWa = "Halo Bapak/Ibu {$namaWali},\n\n"
-            . "Kami dari pihak Panitia PPDB KB-TK Haquul Yaqin mengonfirmasi pendaftaran ananda *{$namaAnak}* (Program {$programLabel}) dengan No. Registrasi *{$pendaftaran->nomor_registrasi}*.\n\n"
+            . "Kami dari pihak Panitia PPDB KB-TK Haqqul Yaqin mengonfirmasi pendaftaran ananda *{$namaAnak}* (Program {$programLabel}) dengan No. Registrasi *{$pendaftaran->nomor_registrasi}*.\n\n"
             . "Status pendaftaran ananda saat ini: *" . strtoupper($pendaftaran->status) . "*.\n\n"
             . "Terima kasih.";
 

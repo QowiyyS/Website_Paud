@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Jadwal Kegiatan | KB-TK Haquul Yaqin')
+@section('title', 'Jadwal Kegiatan | KB-TK Haqqul Yaqin')
 
 @section('content')
 
@@ -153,7 +153,7 @@
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img
                 src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
-                alt="Gedung KB-TK Haquul Yaqin"
+                alt="Gedung KB-TK Haqqul Yaqin"
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 style="object-position: center 35%;">
         </div>
@@ -175,7 +175,7 @@
 
                 <h1 class="hero-fade-up reveal-item mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl" style="animation-delay: .12s;">
                     Jadwal Kegiatan <br>
-                    <span class="text-orange-400">KB-TK Haquul Yaqin</span>
+                    <span class="text-orange-400">KB-TK Haqqul Yaqin</span>
                 </h1>
 
                 <p class="hero-fade-up reveal-item mt-5 text-base leading-relaxed text-blue-100 sm:text-lg" style="animation-delay: .22s;">
@@ -468,7 +468,7 @@
             <div class="hero-fade-up reveal-item mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl border border-orange-200 bg-gradient-to-r from-[#FFF8ED] via-white to-blue-50/70 p-8 text-center shadow-md sm:flex-row sm:p-10 sm:text-left" style="animation-delay: .18s;">
                 <div class="max-w-xl">
                     <span class="text-xs font-black uppercase tracking-wider text-orange-600">Siap Bergabung Bersama Kami?</span>
-                    <h3 class="mt-2 text-xl font-black text-blue-950 sm:text-2xl">Daftarkan Buah Hati Anda di KB-TK Haquul Yaqin</h3>
+                    <h3 class="mt-2 text-xl font-black text-blue-950 sm:text-2xl">Daftarkan Buah Hati Anda di KB-TK Haqqul Yaqin</h3>
                     <p class="mt-2 text-sm leading-6 text-slate-600">
                         Lihat panduan kurikulum lengkap atau langsung isi formulir pendaftaran siswa baru secara online.
                     </p>
@@ -491,7 +491,7 @@
     <div class="mx-auto max-w-7xl">
         <div class="flex flex-col items-center justify-between gap-4 border-b border-white/15 pb-8 sm:flex-row">
             <div>
-                <h3 class="text-lg font-black text-white">KB-TK HAQUUL YAQIN</h3>
+                <h3 class="text-lg font-black text-white">KB-TK HAQQUL YAQIN</h3>
                 <p class="mt-1 text-xs font-semibold tracking-wider text-orange-300">BELAJAR • BERMAIN • BERTUMBUH</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-blue-100">
@@ -504,7 +504,7 @@
         </div>
 
         <div class="flex flex-col items-center justify-between gap-3 pt-6 text-center text-xs text-blue-300 sm:flex-row">
-            <p>&copy; {{ date('Y') }} KB-TK Haquul Yaqin. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} KB-TK Haqqul Yaqin. All rights reserved.</p>
             <p class="font-medium text-blue-200">Belajar • Bermain • Bertumbuh</p>
         </div>
     </div>

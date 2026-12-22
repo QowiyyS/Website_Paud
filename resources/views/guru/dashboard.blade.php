@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Dashboard Guru | KB-TK Haquul Yaqin')
+@section('title', 'Dashboard Guru | KB-TK Haqqul Yaqin')
 @section('page-title', 'Dashboard Pendidik')
 @section('page-subtitle', 'Kelola perkembangan anak didik dan penyusunan rapor kelompok ' . $kelompok)
 
@@ -34,7 +34,7 @@
             </div>
 
             <div class="relative hidden lg:block lg:col-span-4">
-                <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Suasana Belajar KB-TK Haquul Yaqin" class="h-full w-full object-cover">
+                <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Suasana Belajar KB-TK Haqqul Yaqin" class="h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-white via-white/25 to-transparent"></div>
             </div>
         </div>

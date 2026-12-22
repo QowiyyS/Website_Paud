@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Edit Rapor | KB-TK Haquul Yaqin')
+@section('title', 'Edit Rapor | KB-TK Haqqul Yaqin')
 @section('page-title', 'Edit Laporan Perkembangan')
 @section('page-subtitle', 'Koreksi dan pengesahan laporan perkembangan anak')
 
@@ -70,7 +70,7 @@
             @else
                 <p class="font-black text-orange-900 text-sm">Wewenang Guru / Pendidik</p>
                 <p class="mt-1 text-slate-700">
-                    Anda dapat mengedit catatan perkembangan anak ini. Sesuai kebijakan KB-TK Haquul Yaqin, <strong>guru tidak dapat mempublikasikan rapor langsung ke wali murid</strong>. Silakan tekan <strong>"{{ $rapor->status_rapor === 'perlu_revisi' ? 'Ajukan Ulang ke Kepala Sekolah' : 'Ajukan ke Kepala Sekolah' }}"</strong> agar disahkan.
+                    Anda dapat mengedit catatan perkembangan anak ini. Sesuai kebijakan KB-TK Haqqul Yaqin, <strong>guru tidak dapat mempublikasikan rapor langsung ke wali murid</strong>. Silakan tekan <strong>"{{ $rapor->status_rapor === 'perlu_revisi' ? 'Ajukan Ulang ke Kepala Sekolah' : 'Ajukan ke Kepala Sekolah' }}"</strong> agar disahkan.
                 </p>
             @endif
         </div>

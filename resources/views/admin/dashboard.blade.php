@@ -1,8 +1,8 @@
 @extends('layouts.panel')
 
-@section('title', 'Dashboard Admin | KB-TK Haquul Yaqin')
+@section('title', 'Dashboard Admin | KB-TK Haqqul Yaqin')
 @section('page-title', 'Dashboard Pimpinan')
-@section('page-subtitle', 'Ringkasan akademik, PPDB, dan pengesahan rapor KB-TK Haquul Yaqin')
+@section('page-subtitle', 'Ringkasan akademik, PPDB, dan pengesahan rapor KB-TK Haqqul Yaqin')
 
 @section('panel-content')
 
@@ -19,7 +19,7 @@
                     Selamat Datang, <span class="text-orange-600">{{ auth()->user()->nama_lengkap }}</span>
                 </h2>
                 <p class="mt-2 max-w-2xl text-sm text-slate-600 leading-relaxed">
-                    Pantau ringkasan peserta didik, tenaga pendidik, akun wali murid, verifikasi PPDB, serta pengesahan laporan perkembangan KB-TK Haquul Yaqin dalam satu panel terpadu.
+                    Pantau ringkasan peserta didik, tenaga pendidik, akun wali murid, verifikasi PPDB, serta pengesahan laporan perkembangan KB-TK Haqqul Yaqin dalam satu panel terpadu.
                 </p>
 
                 <div class="mt-5 flex flex-wrap gap-2.5">
@@ -47,7 +47,7 @@
             <!-- FOTO SEKOLAH -->
             <div class="relative hidden lg:block lg:col-span-4">
                 <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}"
-                     alt="Suasana Belajar KB-TK Haquul Yaqin"
+                     alt="Suasana Belajar KB-TK Haqqul Yaqin"
                      class="h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-white via-white/25 to-transparent"></div>
             </div>

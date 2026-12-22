@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Portal Wali Murid | KB-TK Haquul Yaqin')
+@section('title', 'Portal Wali Murid | KB-TK Haqqul Yaqin')
 @section('page-title', 'Beranda Wali Murid')
 @section('page-subtitle', 'Pantau perkembangan ananda, lihat rapor digital, dan perbarui biodata keluarga')
 
@@ -26,7 +26,7 @@
                 </p>
             </div>
             <div class="relative hidden min-h-44 lg:col-span-4 lg:block">
-                <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Gedung KB-TK Haquul Yaqin" class="absolute inset-0 h-full w-full object-cover">
+                <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Gedung KB-TK Haqqul Yaqin" class="absolute inset-0 h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-white via-white/25 to-transparent"></div>
             </div>
         </div>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin KB-TK Haquul Yaqin')</title>
+    <title>@yield('title', 'Admin KB-TK Haqqul Yaqin')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -99,7 +99,7 @@
     <div id="adminSidebar" class="sidebar-paud text-white p-3 vh-100 position-fixed d-flex flex-column justify-content-between">
         <div>
             <div class="px-2 pt-2 pb-3 border-bottom border-white border-opacity-10 mb-3">
-                <h5 class="fw-bold mb-1">KB-TK Haquul Yaqin</h5>
+                <h5 class="fw-bold mb-1">KB-TK Haqqul Yaqin</h5>
                 <span class="brand-sub text-uppercase d-block">Panel Admin / Kepsek</span>
             </div>
             <ul class="nav flex-column gap-1">

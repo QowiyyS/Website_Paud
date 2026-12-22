@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Profil Ananda | KB-TK Haquul Yaqin')
+@section('title', 'Profil Ananda | KB-TK Haqqul Yaqin')
 @section('page-title', 'Profil Ananda')
 @section('page-subtitle', 'Rapor perkembangan dan biodata ' . $anak->nama_anak)
 

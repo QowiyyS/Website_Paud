@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Laporan Perkembangan | KB-TK Haquul Yaqin')
+@section('title', 'Laporan Perkembangan | KB-TK Haqqul Yaqin')
 @section('page-title', 'Laporan Perkembangan')
 @section('page-subtitle', $user->isAdmin() ? 'Kelola, periksa, dan sahkan dokumen rapor perkembangan anak didik' : 'Susun, ubah, dan ajukan laporan perkembangan anak didik')
 

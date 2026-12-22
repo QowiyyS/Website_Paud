@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', 'Pengesahan Rapor | KB-TK Haquul Yaqin')
+@section('title', 'Pengesahan Rapor | KB-TK Haqqul Yaqin')
 @section('page-title', 'Pemeriksaan & Pengesahan Rapor')
 @section('page-subtitle', 'Verifikasi dan penerbitan laporan perkembangan oleh Kepala Sekolah')
 

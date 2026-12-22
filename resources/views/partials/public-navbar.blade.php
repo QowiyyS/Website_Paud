@@ -52,10 +52,10 @@
         <a href="{{ $baseUrl }}#beranda" class="group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 xl:gap-3">
             <span class="flex h-10 w-[74px] shrink-0 items-center justify-center gap-1 rounded-xl bg-white px-1.5 py-1 shadow-md ring-1 ring-blue-100 transition group-hover:rotate-1 sm:h-11 sm:w-[82px] xl:w-[92px] sm:gap-1.5 sm:px-2">
                 <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan Hidayatullah Haqqul Yaqin" class="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9">
-                <img src="{{ asset('images/logo-paud.png') }}" alt="Logo KB-TK Haquul Yaqin" class="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9">
+                <img src="{{ asset('images/logo-paud.png') }}" alt="Logo KB-TK Haqqul Yaqin" class="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9">
             </span>
             <div class="min-w-0">
-                <span class="block truncate text-xs font-black tracking-wide text-blue-950 sm:text-sm xl:text-base">KB-TK HAQUUL YAQIN</span>
+                <span class="block truncate text-xs font-black tracking-wide text-blue-950 sm:text-sm xl:text-base">KB-TK HAQQUL YAQIN</span>
                 <span class="mt-0.5 block truncate text-[8px] font-bold tracking-wider text-orange-500 sm:text-[9px] xl:text-[10px]">BELAJAR • BERMAIN • BERTUMBUH</span>
             </div>
         </a>

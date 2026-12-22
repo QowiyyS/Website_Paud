@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login Masuk | KB-TK Haquul Yaqin')
+@section('title', 'Login Masuk | KB-TK Haqqul Yaqin')
 
 @section('content')
 <style>
@@ -20,7 +20,7 @@
 
 <div class="paud-auth-wrapper">
     <div class="paud-auth-left">
-        <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Suasana Belajar KB-TK Haquul Yaqin" style="opacity: .42;" class="absolute inset-0 h-full w-full object-cover object-center">
+        <img src="{{ asset('images/paud-haqqul-yaqin.jpg') }}" alt="Suasana Belajar KB-TK Haqqul Yaqin" style="opacity: .42;" class="absolute inset-0 h-full w-full object-cover object-center">
         <div class="absolute inset-0 bg-gradient-to-br from-blue-950/90 via-blue-900/75 to-orange-950/50"></div>
 
         <div class="relative z-10 flex items-center justify-between">
@@ -30,7 +30,7 @@
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD" class="h-9 w-9 object-contain">
                 </div>
                 <div>
-                    <span class="block text-base font-black tracking-tight text-white">KB-TK Haquul Yaqin</span>
+                    <span class="block text-base font-black tracking-tight text-white">KB-TK Haqqul Yaqin</span>
                     <span class="block text-xs font-medium text-blue-200">Yayasan Hidayatullah Haqqul Yaqin</span>
                 </div>
             </a>
@@ -53,7 +53,7 @@
                 <a href="{{ route('landing') }}" class="inline-flex items-center gap-2.5">
                     <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-10 w-10 object-contain">
                     <img src="{{ asset('images/logo-paud.png') }}" alt="Logo PAUD" class="h-10 w-10 object-contain">
-                    <span class="text-sm font-black text-blue-950">KB-TK Haquul Yaqin</span>
+                    <span class="text-sm font-black text-blue-950">KB-TK Haqqul Yaqin</span>
                 </a>
                 <a href="{{ route('landing') }}" class="text-xs font-bold text-slate-500 transition hover:text-orange-600">← Beranda</a>
             </div>
@@ -100,7 +100,7 @@
                 </div>
             </div>
 
-            <div class="mt-6 text-center"><a href="{{ route('landing') }}" class="text-xs font-bold text-slate-400 transition hover:text-blue-950">← Kembali ke Halaman Utama KB-TK Haquul Yaqin</a></div>
+            <div class="mt-6 text-center"><a href="{{ route('landing') }}" class="text-xs font-bold text-slate-400 transition hover:text-blue-950">← Kembali ke Halaman Utama KB-TK Haqqul Yaqin</a></div>
         </div>
     </div>
 </div>

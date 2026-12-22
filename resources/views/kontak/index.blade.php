@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak | KB-TK Haquul Yaqin')
+@section('title', 'Kontak | KB-TK Haqqul Yaqin')
 
 @section('content')
 
@@ -123,7 +123,7 @@
 
             <p class="hero-fade-up scroll-replay mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base" style="animation-delay: .14s;">
                 Silakan hubungi kami melalui informasi kontak berikut
-                atau kunjungi lokasi KB-TK Haquul Yaqin.
+                atau kunjungi lokasi KB-TK Haqqul Yaqin.
             </p>
         </div>
 
@@ -161,7 +161,7 @@
                     </a>
 
                     <!-- INSTAGRAM -->
-                    <a href="https://www.instagram.com/paudhaqqulyaqin/" target="_blank" rel="noopener noreferrer" aria-label="Buka akun Instagram KB-TK Haquul Yaqin" class="contact-item flex items-center gap-4 rounded-xl px-3 py-4 transition hover:bg-orange-50 focus:outline-none focus:ring-2 focus:ring-orange-400">
+                    <a href="https://www.instagram.com/paudhaqqulyaqin/" target="_blank" rel="noopener noreferrer" aria-label="Buka akun Instagram KB-TK Haqqul Yaqin" class="contact-item flex items-center gap-4 rounded-xl px-3 py-4 transition hover:bg-orange-50 focus:outline-none focus:ring-2 focus:ring-orange-400">
 
                         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-700">
                             <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
@@ -178,7 +178,7 @@
                     </a>
 
                     <!-- TIKTOK -->
-                    <a href="https://www.tiktok.com/@paudhaqqulyaqin" target="_blank" rel="noopener noreferrer" aria-label="Buka akun TikTok KB-TK Haquul Yaqin" class="contact-item flex items-center gap-4 rounded-xl px-3 py-4 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <a href="https://www.tiktok.com/@paudhaqqulyaqin" target="_blank" rel="noopener noreferrer" aria-label="Buka akun TikTok KB-TK Haqqul Yaqin" class="contact-item flex items-center gap-4 rounded-xl px-3 py-4 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-400">
 
                         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
                             <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
@@ -240,7 +240,7 @@
                     </h3>
 
                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                        KB-TK Haquul Yaqin
+                        KB-TK Haqqul Yaqin
                     </p>
 
                     <p class="mt-2 text-sm leading-7 text-slate-600">
@@ -251,7 +251,7 @@
 
                 <div class="map-frame mx-6 mb-6 overflow-hidden rounded-xl border border-slate-200 sm:mx-8 sm:mb-8">
                     <iframe
-                        title="Peta lokasi KB-TK Haquul Yaqin"
+                        title="Peta lokasi KB-TK Haqqul Yaqin"
                         src="https://maps.google.com/maps?q=PAUD%20Haqqul%20Yaqin%20Mertoyudan%20Magelang&t=&z=15&ie=UTF8&iwloc=&output=embed"
                         width="100%"
                         height="100%"
@@ -283,7 +283,7 @@
 <footer class="m-0 bg-blue-950 px-6 py-6 text-center text-xs text-blue-300">
     <div class="hero-fade-up scroll-replay">
         <p>
-            &copy; {{ date('Y') }} KB-TK Haquul Yaqin. All rights reserved.
+            &copy; {{ date('Y') }} KB-TK Haqqul Yaqin. All rights reserved.
         </p>
         <p class="mt-2 font-medium text-blue-200">
             Belajar • Bermain • Bertumbuh

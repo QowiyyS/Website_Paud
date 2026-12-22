@@ -17,11 +17,11 @@
                         <img src="{{ asset('images/logo-yayasan.png') }}" alt="Logo Yayasan" class="h-full w-full object-contain">
                     </div>
                     <div class="flex items-center justify-center rounded-lg bg-white p-1 shadow-sm" style="width: 30px; height: 30px;">
-                        <img src="{{ asset('images/logo-paud.png') }}" alt="Logo KB-TK Haquul Yaqin" class="h-full w-full object-contain">
+                        <img src="{{ asset('images/logo-paud.png') }}" alt="Logo KB-TK Haqqul Yaqin" class="h-full w-full object-contain">
                     </div>
                 </div>
                 <div class="min-w-0">
-                    <p class="truncate text-[11px] font-black tracking-wide text-white leading-tight">KB-TK HAQUUL YAQIN</p>
+                    <p class="truncate text-[11px] font-black tracking-wide text-white leading-tight">KB-TK HAQQUL YAQIN</p>
                     <p class="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-orange-400">
                         {{ auth()->user()->isAdmin() ? 'Panel Pimpinan' : (auth()->user()->isWali() ? 'Portal Wali Murid' : 'Panel Pendidik') }}
                     </p>
